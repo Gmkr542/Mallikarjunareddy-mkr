@@ -12,11 +12,12 @@ const PORTFOLIO_DATA = {
     bio:
       "Computer Science and Engineering developer experienced in Python, FastAPI, React, REST APIs, PostgreSQL, Supabase, and Groq LLM services with validated structured JSON outputs and deterministic fallback scoring.",
     location: "Tadipatri, Andhra Pradesh",
-    college: "Tadipatri Engineering College (JNTUA)",
     email: "gmkrs2003@gmail.com",
     phone: "+91 9392476668",
     githubHandle: "github.com/Gmkr542",
     githubUrl: "https://github.com/Gmkr542",
+    linkedinLabel: "mallikarjunareddy-g",
+    linkedinUrl: "https://www.linkedin.com/in/mallikarjunareddy-g-245748223",
     education: [
       {
         degree: "B.Tech in Computer Science & Engineering",
@@ -506,6 +507,7 @@ class ProfileExplorerApp {
     if (!this.dom.mainCanvas) return;
     const p = this.data.personal;
     const githubHref = sanitizeUrl(p.githubUrl);
+    const linkedinHref = sanitizeUrl(p.linkedinUrl);
 
     this.dom.mainCanvas.innerHTML = `
       <div class="canvas-container">
@@ -518,27 +520,24 @@ class ProfileExplorerApp {
             </div>
             <div class="hero-actions">
               ${
+                linkedinHref
+                  ? `<a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">LinkedIn &#8599;</a>`
+                  : ""
+              }
+              ${
                 githubHref
-                  ? `<a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub &#8599;</a>`
+                  ? `<a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub &#8599;</a>`
                   : ""
               }
               <button type="button" class="btn btn-glass" data-view="project" data-id="factygo">Projects &#8594;</button>
-              <button type="button" class="btn btn-glass" id="printOverviewBtn">Print PDF</button>
             </div>
           </div>
 
-          <div class="hero-meta-strip" aria-label="Contact and Academic Details">
+          <div class="hero-meta-strip" aria-label="Contact and Social Details">
             <div class="meta-cell">
               <span class="meta-label">Location</span>
               <div class="meta-value-row">
                 <span class="meta-value-text" title="${escapeHtml(p.location)}">${escapeHtml(p.location)}</span>
-              </div>
-            </div>
-
-            <div class="meta-cell">
-              <span class="meta-label">Institution</span>
-              <div class="meta-value-row">
-                <span class="meta-value-text" title="${escapeHtml(p.college)}">${escapeHtml(p.college)}</span>
               </div>
             </div>
 
@@ -555,6 +554,14 @@ class ProfileExplorerApp {
               <div class="meta-value-row">
                 <a href="tel:${escapeHtml(p.phone.replace(/\s+/g, ""))}">${escapeHtml(p.phone)}</a>
                 <button type="button" class="copy-chip" data-copy="${escapeHtml(p.phone)}" data-label="phone">Copy</button>
+              </div>
+            </div>
+
+            <div class="meta-cell">
+              <span class="meta-label">LinkedIn</span>
+              <div class="meta-value-row">
+                <a href="${escapeHtml(linkedinHref || "#")}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(p.linkedinUrl)}">${escapeHtml(p.linkedinLabel)} &#8599;</a>
+                <button type="button" class="copy-chip" data-copy="${escapeHtml(p.linkedinUrl)}" data-label="LinkedIn URL">Copy</button>
               </div>
             </div>
           </div>
@@ -752,11 +759,6 @@ class ProfileExplorerApp {
     });
 
     document.addEventListener("click", (e) => {
-      if (e.target.closest("#printOverviewBtn")) {
-        window.print();
-        return;
-      }
-
       const navTrigger = e.target.closest("[data-view]");
       if (navTrigger) {
         const view = navTrigger.dataset.view;
