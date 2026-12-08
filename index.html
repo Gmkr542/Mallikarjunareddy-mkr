@@ -7,12 +7,12 @@
   <title>Gangi Reddy Malli Karjuna Reddy (@Gmkr542) — Portfolio</title>
   <meta
     name="description"
-    content="Interactive portfolio and resume of Gangi Reddy Malli Karjuna Reddy — B.Tech CSE, Full-Stack & AI Engineer."
+    content="Interactive portfolio of Gangi Reddy Malli Karjuna Reddy — B.Tech CSE, Full-Stack & AI Engineer."
   />
   <meta property="og:title" content="Gangi Reddy Malli Karjuna Reddy — Portfolio" />
   <meta
     property="og:description"
-    content="Explore live projects (Factygo, Chatly, BugFalse), technical skills, education, and achievements."
+    content="Explore personal profile, clickable skills, and live AI & full-stack projects (Factygo, Chatly, BugFalse)."
   />
   <meta property="og:type" content="website" />
   <link
@@ -23,15 +23,15 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <a href="#tileGrid" class="skip-link">Skip to portfolio tiles</a>
+  <a href="#mainCanvas" class="skip-link">Skip to main content</a>
 
   <div class="app-shell">
-    <aside class="profile-sidebar" aria-label="Curriculum Vitae">
-      <div class="resume-sheet">
-        <div class="resume-top-bar">
+    <aside class="profile-sidebar" aria-label="Personal Profile and Explorer">
+      <div class="sidebar-inner">
+        <div class="sidebar-top-row">
           <div class="status-badge">
             <span class="status-dot" aria-hidden="true"></span>
-            <span id="resumeAvailability">Open to Software &amp; AI Roles</span>
+            <span id="sidebarAvailability">Open to Software &amp; AI Roles</span>
           </div>
           <button
             id="themeToggleBtn"
@@ -44,108 +44,44 @@
           </button>
         </div>
 
-        <header class="resume-header">
-          <div class="resume-identity">
+        <div class="profile-identity">
+          <button type="button" class="identity-home-btn" id="overviewBtn" aria-current="page">
             <div class="avatar-ring" aria-hidden="true">
-              <div class="avatar" id="resumeMonogram">GR</div>
+              <div class="avatar" id="sidebarMonogram">GR</div>
             </div>
-            <div>
-              <h1 class="dev-name" id="resumeName">Gangi Reddy Malli Karjuna Reddy</h1>
-              <p class="dev-role" id="resumeRole">Software &amp; AI Developer &bull; @Gmkr542</p>
+            <div class="identity-text">
+              <h1 class="dev-name" id="sidebarName">Gangi Reddy Malli Karjuna Reddy</h1>
+              <p class="dev-role" id="sidebarRole">Software &amp; AI Developer &bull; @Gmkr542</p>
             </div>
+          </button>
+          <p class="dev-tagline" id="sidebarTagline"></p>
+        </div>
+
+        <nav class="sidebar-section" aria-label="Projects">
+          <div class="sidebar-section-head">
+            <h2 class="sidebar-heading">Projects</h2>
+            <span class="sidebar-hint">Click to explore</span>
           </div>
+          <ul class="project-nav-list" id="sidebarProjectsList"></ul>
+        </nav>
 
-          <div class="contact-strip" id="resumeContacts"></div>
-        </header>
-
-        <section class="resume-block">
-          <h2 class="resume-heading">Summary</h2>
-          <p class="resume-text" id="resumeSummary"></p>
-        </section>
-
-        <section class="resume-block">
-          <div class="resume-heading-row">
-            <h2 class="resume-heading">Core Stack</h2>
-            <span class="resume-hint">Click to filter</span>
+        <nav class="sidebar-section" aria-label="Skills">
+          <div class="sidebar-section-head">
+            <h2 class="sidebar-heading">Skills</h2>
+            <span class="sidebar-hint">Click to explore</span>
           </div>
-          <div class="resume-chips" id="resumeCoreStack"></div>
-        </section>
+          <div class="skill-word-cloud" id="sidebarSkillsList"></div>
+        </nav>
 
-        <section class="resume-block">
-          <h2 class="resume-heading">Featured Projects</h2>
-          <ul class="resume-list" id="resumeProjects"></ul>
-        </section>
-
-        <section class="resume-block">
-          <h2 class="resume-heading">Education</h2>
-          <div class="resume-edu" id="resumeEducation"></div>
-        </section>
-
-        <section class="resume-block">
-          <h2 class="resume-heading">Highlights</h2>
-          <ul class="resume-bullets" id="resumeHighlights"></ul>
-        </section>
-
-        <div class="resume-footer">
-          <a
-            id="resumeGithubLink"
-            href="https://github.com/Gmkr542"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary"
-          >
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-          <button id="printResumeBtn" type="button" class="btn btn-secondary">Print / PDF</button>
+        <div class="sidebar-footer">
+          <button type="button" class="btn btn-secondary btn-full" id="backToOverviewFooterBtn">
+            Personal Overview
+          </button>
         </div>
       </div>
     </aside>
 
-    <main class="workspace">
-      <div class="workspace-toolbar">
-        <div class="category-pills" role="tablist" aria-label="Portfolio Categories">
-          <button type="button" class="pill-btn active" data-category="all" role="tab" aria-selected="true">All</button>
-          <button type="button" class="pill-btn" data-category="projects" role="tab" aria-selected="false">Projects</button>
-          <button type="button" class="pill-btn" data-category="skills" role="tab" aria-selected="false">Skills</button>
-          <button type="button" class="pill-btn" data-category="education" role="tab" aria-selected="false">Education</button>
-          <button type="button" class="pill-btn" data-category="achievements" role="tab" aria-selected="false">Achievements</button>
-        </div>
-
-        <div class="search-box">
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Search tiles, stacks, apps..."
-            aria-label="Search portfolio tiles"
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <button
-            type="button"
-            id="clearSearchBtn"
-            class="clear-search-btn"
-            aria-label="Clear search"
-            title="Clear search"
-            hidden
-          >
-            &times;
-          </button>
-          <kbd class="kbd-hint" aria-hidden="true">/</kbd>
-        </div>
-      </div>
-
-      <div class="workspace-body">
-        <section class="tile-viewport" aria-labelledby="sectionTitle">
-          <div class="section-header">
-            <h2 id="sectionTitle">All Portfolio Tiles</h2>
-            <span id="itemCount" class="item-count" aria-live="polite">12 tiles</span>
-          </div>
-          <div id="tileGrid" class="tile-grid" role="listbox" aria-label="Portfolio items"></div>
-        </section>
-
-        <aside id="inspectorPanel" class="inspector-panel" aria-label="Tile Inspector" aria-live="polite"></aside>
-      </div>
-    </main>
+    <main id="mainCanvas" class="main-canvas" aria-live="polite"></main>
   </div>
 
   <div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>

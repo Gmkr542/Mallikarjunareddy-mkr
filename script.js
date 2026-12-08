@@ -1,234 +1,249 @@
 "use strict";
 
-const PROFILE_CONFIG = {
-  monogram: "GR",
-  name: "Gangi Reddy Malli Karjuna Reddy",
-  role: "Software & AI Developer • @Gmkr542",
-  availability: "Open to Software & AI Roles",
-  location: "Tadipatri, Andhra Pradesh, India",
-  email: "gmkrs2003@gmail.com",
-  phone: "+91 9392476668",
-  githubHandle: "github.com/Gmkr542",
-  githubUrl: "https://github.com/Gmkr542",
-  summary:
-    "Computer Science and Engineering developer experienced in Python, FastAPI, React, REST APIs, PostgreSQL, Supabase, and Groq LLM workflows with validated structured JSON outputs and deterministic scoring.",
-  coreStack: [
-    "Python",
-    "JavaScript",
-    "FastAPI",
-    "React",
-    "Groq API",
-    "Pydantic",
-    "PostgreSQL",
-    "Supabase",
-    "Docker",
-    "pytest"
+const PORTFOLIO_DATA = {
+  personal: {
+    monogram: "GR",
+    name: "Gangi Reddy Malli Karjuna Reddy",
+    role: "Software & AI Developer • @Gmkr542",
+    availability: "Open to Software & AI Roles",
+    tagline:
+      "Full-stack web developer & AI engineer building modular FastAPI backends, React apps, and deterministic LLM workflows.",
+    bio:
+      "Computer Science and Engineering developer experienced in Python, FastAPI, React, REST APIs, PostgreSQL, Supabase, and Groq LLM services with validated structured JSON outputs and deterministic scoring.",
+    location: "Tadipatri, Andhra Pradesh, India",
+    college: "Tadipatri Engineering College (JNTUA)",
+    email: "gmkrs2003@gmail.com",
+    phone: "+91 9392476668",
+    githubHandle: "github.com/Gmkr542",
+    githubUrl: "https://github.com/Gmkr542",
+    education: [
+      {
+        degree: "B.Tech in Computer Science & Engineering",
+        institution: "Tadipatri Engineering College (Affiliated to JNTUA)",
+        period: "2022 – 2026",
+        details: "Core Focus: Data Structures & Algorithms, Cloud Computing, Full-Stack & AI Systems"
+      },
+      {
+        degree: "Intermediate (MPC)",
+        institution: "Narayana Junior College, Anantapur",
+        period: "2019 – 2021",
+        details: "Mathematics, Physics, and Chemistry"
+      },
+      {
+        degree: "Secondary School Certificate (SSC)",
+        institution: "Narayana E-Techno School, Tadipatri",
+        period: "2018 – 2019",
+        details: "10th Grade"
+      }
+    ],
+    achievements: [
+      {
+        title: "NPTEL Cloud Computing Certification",
+        subtitle: "Cloud architecture, virtualization, and distributed computing systems"
+      },
+      {
+        title: "50+ DSA Problems Solved",
+        subtitle: "Data structures and algorithmic problem solving across LeetCode and HackerRank"
+      },
+      {
+        title: "Inter-College Hackathon Prototype",
+        subtitle: "Interactive web portal prototype for student collaboration and project sharing"
+      },
+      {
+        title: "Production CI/CD & Open-Source Workflows",
+        subtitle: "Git branching, pull requests, regression test suites, Docker builds, and GitHub Actions"
+      }
+    ]
+  },
+
+  projects: [
+    {
+      id: "factygo",
+      title: "Factygo",
+      subtitle: "Evidence-First AI Investigation Workspace",
+      status: "LIVE",
+      summary:
+        "Evidence-first AI verification and citation auditor that verifies claims against live primary sources, checks math and timelines, and audits AI citations with deterministic confidence scoring.",
+      highlights: [
+        "Auto-detects DOIs, PMIDs, arXiv IDs, and URLs with live web retrieval and article parsing.",
+        "Classifies sources as supporting, contradicting, or contextual with evidence strength scores.",
+        "Modular FastAPI backend (search_service, evidence_service, citation_auditor, verdict_service) with validated Pydantic JSON outputs.",
+        "Deterministic fallback scoring returns UNVERIFIED or INSUFFICIENT_EVIDENCE instead of guessing, backed by pytest suites."
+      ],
+      skills: ["Python", "FastAPI", "Next.js", "Groq API", "Pydantic", "pytest", "Render"],
+      liveUrl: "https://factygo-web.onrender.com/",
+      githubUrl: "https://github.com/Gmkr542/Factygo"
+    },
+    {
+      id: "chatly",
+      title: "Chatly",
+      subtitle: "Connect and Share — Realtime Social App",
+      status: "LIVE",
+      summary:
+        "Responsive social network and real-time messaging platform hardened with PostgreSQL Row-Level Security (RLS), Group AI Insights, and automated CI/CD pipelines.",
+      highlights: [
+        "Email/password and OAuth sign-in, public/private profiles, follow requests, likes, comments, and bookmarks.",
+        "Real-time direct and group chat with replies, message editing, delivery/read receipts, and Group AI Insights edge function.",
+        "Incremental SQL migrations with PostgreSQL Row-Level Security (RLS) policies and RPC functions.",
+        "Automated GitHub Actions workflow running Node.js regression tests, Vite production builds, and Docker verification."
+      ],
+      skills: ["React", "Vite", "JavaScript", "Supabase", "PostgreSQL", "RLS", "Docker", "GitHub Actions"],
+      liveUrl: "https://chatly-vc54.onrender.com/",
+      githubUrl: "https://github.com/Gmkr542/chatly"
+    },
+    {
+      id: "bugfalse",
+      title: "BugFalse — ErrorHunter",
+      subtitle: "AI-Powered Developer Debugging Workspace",
+      status: "LIVE",
+      summary:
+        "Developer debugging workspace that analyzes Python code, explains runtime failures, generates corrected code, and surfaces practical code improvements.",
+      highlights: [
+        "Structured 5-step debugging loop: Detect -> Understand -> Diagnose -> Fix -> Verify.",
+        "FastAPI endpoints supporting runtime code execution, GitHub repository URL imports, and Groq LLM inference.",
+        "Graceful backend connection handling with reload-free live web preview."
+      ],
+      skills: ["Python", "FastAPI", "Groq API", "JavaScript", "HTML5", "CSS3"],
+      liveUrl: "https://bugfalse.github.io/",
+      githubUrl: "https://github.com/Gmkr542/Bugfalse"
+    }
   ],
-  education: {
-    degree: "B.Tech — Computer Science & Engineering",
-    period: "2022–2026",
-    institution: "Tadipatri Engineering College (Affiliated to JNTUA)"
-  },
-  resumeHighlights: [
-    "NPTEL Cloud Computing Certification",
-    "50+ DSA Problems Solved (LeetCode & HackerRank)",
-    "Inter-College Hackathon Collaboration Portal Prototype"
+
+  skills: [
+    {
+      id: "python",
+      name: "Python",
+      category: "Programming Language",
+      summary:
+        "Primary backend and AI engineering language used for modular REST services, data parsing, deterministic scoring pipelines, and automated pytest test suites.",
+      capabilities: [
+        "Designing clean, modular service layers (search, parsing, evidence scoring, and verdict engines).",
+        "Type-safe data modeling and runtime validation with Pydantic schemas.",
+        "Writing unit and integration test suites using pytest."
+      ]
+    },
+    {
+      id: "fastapi",
+      name: "FastAPI",
+      category: "Backend Framework",
+      summary:
+        "High-performance asynchronous Python web framework used to build structured REST APIs, rate-limited endpoints, and AI workflow pipelines.",
+      capabilities: [
+        "Building modular routers, dependency-injected services, and OpenAPI-documented endpoints.",
+        "Implementing quota tracking, rate limiting, and graceful error/fallback responses.",
+        "Deploying containerized FastAPI backends to Render."
+      ]
+    },
+    {
+      id: "react",
+      name: "React",
+      category: "Frontend Library",
+      summary:
+        "Component-driven UI engineering for responsive web applications, interactive workspaces, and real-time social feeds.",
+      capabilities: [
+        "Building stateful, responsive interfaces with React and Vite.",
+        "Integrating real-time subscriptions, optimistic UI updates, and REST API clients."
+      ]
+    },
+    {
+      id: "javascript",
+      name: "JavaScript",
+      category: "Programming Language",
+      summary:
+        "Modern ES6+ JavaScript used across interactive browser interfaces, asynchronous API integrations, and regression testing.",
+      capabilities: [
+        "DOM architecture, event delegation, state management, and accessible keyboard navigation.",
+        "Node.js scripting and automated regression test execution."
+      ]
+    },
+    {
+      id: "groq-api",
+      name: "Groq API",
+      category: "AI & LLM Integration",
+      summary:
+        "Low-latency LLM inference integrated into deterministic, schema-validated AI workflows rather than unconstrained black-box prompts.",
+      capabilities: [
+        "Structured JSON output generation with strict schema validation and heuristic fallbacks.",
+        "Evidence stance classification, citation auditing, and step-by-step code failure diagnosis."
+      ]
+    },
+    {
+      id: "pydantic",
+      name: "Pydantic",
+      category: "Data Validation",
+      summary:
+        "Runtime schema enforcement ensuring LLM responses and API payloads conform to strict, predictable contracts.",
+      capabilities: [
+        "Validating structured JSON outputs from Groq LLM pipelines.",
+        "Request/response serialization and boundary validation in FastAPI."
+      ]
+    },
+    {
+      id: "postgresql",
+      name: "PostgreSQL",
+      category: "Relational Database",
+      summary:
+        "Relational schema design, incremental SQL migrations, RPC functions, and database-level access control.",
+      capabilities: [
+        "Authoring incremental SQL migrations and security audit scripts.",
+        "Writing PostgreSQL RPC functions for atomic operations and view tracking."
+      ]
+    },
+    {
+      id: "supabase",
+      name: "Supabase",
+      category: "Backend-as-a-Service",
+      summary:
+        "Managed PostgreSQL, Authentication, Edge Functions, and Realtime subscriptions powering social and messaging features.",
+      capabilities: [
+        "Configuring Email/Password and OAuth authentication flows.",
+        "Building real-time direct and group messaging channels and edge functions."
+      ]
+    },
+    {
+      id: "rls",
+      name: "RLS",
+      category: "Database Security",
+      summary:
+        "PostgreSQL Row-Level Security policies protecting private user profiles, follow requests, and group chat messages.",
+      capabilities: [
+        "Enforcing fine-grained read/write authorization directly at the database layer.",
+        "Verifying policy isolation with dedicated SQL security audits."
+      ]
+    },
+    {
+      id: "docker",
+      name: "Docker",
+      category: "Containerization & DevOps",
+      summary:
+        "Packaging full-stack and backend services into reproducible containers verified in CI pipelines.",
+      capabilities: [
+        "Writing Dockerfiles for Python/FastAPI and Node/Vite applications.",
+        "Automating container image build checks inside GitHub Actions."
+      ]
+    },
+    {
+      id: "pytest",
+      name: "pytest",
+      category: "Automated Testing",
+      summary:
+        "Automated verification of backend services, deterministic fallback logic, and API endpoints.",
+      capabilities: [
+        "Testing edge cases such as insufficient evidence, malformed citations, and rate limits.",
+        "Maintaining reliable regression coverage before deployment."
+      ]
+    },
+    {
+      id: "github-actions",
+      name: "GitHub Actions",
+      category: "CI/CD Automation",
+      summary:
+        "Continuous integration pipelines running automated tests, frontend production builds, and Docker checks on every push.",
+      capabilities: [
+        "Configuring multi-step CI workflows for regression testing and build verification."
+      ]
+    }
   ]
-};
-
-const PORTFOLIO_TILES = [
-  {
-    id: "factygo",
-    category: "projects",
-    categoryLabel: "Project",
-    title: "Factygo",
-    subtitle: "Evidence-First AI Investigation Workspace",
-    shortResumeDesc:
-      "Evidence-first AI verification & citation auditor with DOI/PMID/arXiv detection and deterministic verdict scoring.",
-    badge: "LIVE",
-    live: true,
-    featured: true,
-    description:
-      "Evidence-first AI verification and citation auditor that verifies claims against live primary sources, checks math and timelines, and audits AI citations with deterministic confidence scoring.",
-    highlights: [
-      "Auto-detects DOIs, PMIDs, arXiv IDs, and URLs with live web retrieval and article parsing.",
-      "Classifies sources as supporting, contradicting, or contextual with strength scores.",
-      "Modular FastAPI backend (search_service, evidence_service, citation_auditor, verdict_service) with validated Pydantic JSON outputs and pytest suites."
-    ],
-    tags: ["FastAPI", "Next.js", "Groq API", "Pydantic", "pytest", "Render"],
-    liveUrl: "https://factygo-web.onrender.com/",
-    githubUrl: "https://github.com/Gmkr542/Factygo"
-  },
-  {
-    id: "chatly",
-    category: "projects",
-    categoryLabel: "Project",
-    title: "Chatly",
-    subtitle: "Connect and Share — Realtime Social App",
-    shortResumeDesc:
-      "Real-time social network & messaging app hardened with PostgreSQL Row-Level Security and Group AI Insights.",
-    badge: "LIVE",
-    live: true,
-    featured: true,
-    description:
-      "Responsive social network and real-time messaging platform with PostgreSQL Row-Level Security hardening, Group AI Insights, and automated CI/CD pipelines.",
-    highlights: [
-      "Email/password and OAuth sign-in, public/private profiles, follow requests, likes, comments, and bookmarks.",
-      "Real-time direct and group chat with replies, message editing, delivery/read receipts, and Group AI Insights edge function.",
-      "Incremental SQL migrations with PostgreSQL Row-Level Security (RLS), RPC functions, regression tests, and GitHub Actions."
-    ],
-    tags: ["React", "Vite", "Supabase", "PostgreSQL", "RLS", "Docker"],
-    liveUrl: "https://chatly-vc54.onrender.com/",
-    githubUrl: "https://github.com/Gmkr542/chatly"
-  },
-  {
-    id: "bugfalse",
-    category: "projects",
-    categoryLabel: "Project",
-    title: "BugFalse — ErrorHunter",
-    subtitle: "AI-Powered Developer Debugging Workspace",
-    shortResumeDesc:
-      "AI debugging workspace running a 5-step Detect-to-Verify pipeline with FastAPI and Groq inference.",
-    badge: "LIVE",
-    live: true,
-    featured: true,
-    description:
-      "Developer debugging workspace that analyzes Python code, explains runtime failures, generates corrected code, and surfaces practical code improvements.",
-    highlights: [
-      "Structured 5-step debugging loop: Detect -> Understand -> Diagnose -> Fix -> Verify.",
-      "FastAPI routes supporting runtime code execution, GitHub repository URL imports, and Groq LLM inference.",
-      "Graceful backend connection handling with reload-free live web preview."
-    ],
-    tags: ["Python", "FastAPI", "Groq API", "JavaScript", "HTML5", "CSS3"],
-    liveUrl: "https://bugfalse.github.io/",
-    githubUrl: "https://github.com/Gmkr542/Bugfalse"
-  },
-  {
-    id: "skill-fullstack",
-    category: "skills",
-    categoryLabel: "Skill",
-    title: "Full-Stack Web Engineering",
-    subtitle: "Python, JavaScript, FastAPI, React & Node.js",
-    badge: "STACK",
-    description:
-      "End-to-end application development pairing modular FastAPI and Node.js REST backends with responsive React and Vite interfaces.",
-    highlights: [
-      "Languages: Python, JavaScript (ES6+), SQL, C.",
-      "Backend: FastAPI, Pydantic, Node.js, Express.js, REST APIs, Supabase.",
-      "Frontend: React.js, Vite, HTML5, CSS3, Bootstrap, Responsive Layouts."
-    ],
-    tags: ["Python", "JavaScript", "FastAPI", "React", "Vite", "Node.js", "Pydantic"]
-  },
-  {
-    id: "skill-ai-data",
-    category: "skills",
-    categoryLabel: "Skill",
-    title: "Deterministic AI & Databases",
-    subtitle: "Groq API, Structured JSON, PostgreSQL & RLS",
-    badge: "AI & DB",
-    description:
-      "Hallucination-resistant LLM workflows backed by strict JSON schema validation, heuristic fallbacks, and Row-Level Security databases.",
-    highlights: [
-      "AI Workflows: Groq API, Prompt Engineering, Structured JSON Outputs, Output Validation, LangChain.",
-      "Databases: PostgreSQL, SQL, MongoDB, Row-Level Security (RLS), RPC Functions."
-    ],
-    tags: ["Groq API", "Structured JSON", "PostgreSQL", "Supabase", "MongoDB", "RLS"]
-  },
-  {
-    id: "skill-devops",
-    category: "skills",
-    categoryLabel: "Skill",
-    title: "Testing, DevOps & Cloud",
-    subtitle: "Docker, GitHub Actions, pytest & Render",
-    badge: "OPS",
-    description:
-      "Automated regression testing, containerization, Git collaboration workflows, and production cloud deployment.",
-    highlights: [
-      "Testing & QA: pytest, API validation with Postman, regression test suites.",
-      "Cloud & CI/CD: Docker, Git, GitHub, GitHub Actions, Linux CLI, Render."
-    ],
-    tags: ["Docker", "GitHub Actions", "pytest", "Git", "Render", "Linux CLI"]
-  },
-  {
-    id: "edu-btech",
-    category: "education",
-    categoryLabel: "Education",
-    title: "B.Tech in Computer Science & Engineering",
-    subtitle: "Tadipatri Engineering College (JNTUA)",
-    badge: "2022–2026",
-    description:
-      "Bachelor of Technology in Computer Science and Engineering affiliated to Jawaharlal Nehru Technological University Anantapur (JNTUA).",
-    highlights: [
-      "Institution: Tadipatri Engineering College (JNTUA)",
-      "Coursework: 2022 – 2026",
-      "Core Areas: Data Structures & Algorithms, Cloud Computing, Full-Stack & AI Systems"
-    ]
-  },
-  {
-    id: "edu-inter",
-    category: "education",
-    categoryLabel: "Education",
-    title: "Intermediate (MPC)",
-    subtitle: "Narayana Junior College, Anantapur",
-    badge: "2019–2021",
-    description:
-      "Higher Secondary Education in Mathematics, Physics, and Chemistry.",
-    highlights: [
-      "Institution: Narayana Junior College, Anantapur",
-      "Duration: 2019 – 2021"
-    ]
-  },
-  {
-    id: "edu-ssc",
-    category: "education",
-    categoryLabel: "Education",
-    title: "Secondary School Certificate (SSC)",
-    subtitle: "Narayana E-Techno School, Tadipatri",
-    badge: "2018–2019",
-    description: "Secondary School Certificate (10th Grade).",
-    highlights: [
-      "Institution: Narayana E-Techno School, Tadipatri",
-      "Duration: 2018 – 2019"
-    ]
-  },
-  {
-    id: "cert-nptel",
-    category: "achievements",
-    categoryLabel: "Certification",
-    title: "NPTEL Cloud Computing",
-    subtitle: "Cloud Architecture & Virtualization",
-    badge: "NPTEL",
-    description:
-      "Completed NPTEL SWAYAM certification covering cloud architecture, virtualization, and distributed computing systems."
-  },
-  {
-    id: "ach-hackathon",
-    category: "achievements",
-    categoryLabel: "Achievement",
-    title: "Inter-College Hackathon Prototype",
-    subtitle: "Student Collaboration Web Portal",
-    badge: "EVENT",
-    description:
-      "Built an interactive web portal prototype enabling inter-college student collaboration and project sharing."
-  },
-  {
-    id: "ach-dsa",
-    category: "achievements",
-    categoryLabel: "Milestone",
-    title: "50+ DSA Problems Solved",
-    subtitle: "LeetCode & HackerRank",
-    badge: "50+",
-    description:
-      "Solved 50+ data structures and algorithmic problem-solving challenges across LeetCode and HackerRank."
-  }
-];
-
-const CATEGORY_TITLES = {
-  all: "All Portfolio Tiles",
-  projects: "Live Projects",
-  skills: "Technical Skills",
-  education: "Education",
-  achievements: "Certifications & Achievements"
 };
 
 function escapeHtml(value) {
@@ -253,51 +268,25 @@ function sanitizeUrl(url) {
   return null;
 }
 
-class TilePortfolioApp {
-  constructor(profile, tiles) {
-    this.profile = profile;
-    this.tiles = tiles.map((tile) => ({
-      ...tile,
-      _corpus: [
-        tile.title,
-        tile.subtitle,
-        tile.description,
-        tile.categoryLabel,
-        tile.badge,
-        ...(tile.tags || []),
-        ...(tile.highlights || [])
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase()
-    }));
-
+class ProfileExplorerApp {
+  constructor(data) {
+    this.data = data;
     this.state = {
-      category: "all",
-      searchQuery: "",
-      selectedId: "factygo",
+      viewType: "overview", // "overview" | "project" | "skill"
+      activeId: null,
       theme: this.resolveInitialTheme()
     };
 
     this.dom = {
-      tileGrid: document.getElementById("tileGrid"),
-      sectionTitle: document.getElementById("sectionTitle"),
-      itemCount: document.getElementById("itemCount"),
-      inspectorPanel: document.getElementById("inspectorPanel"),
-      searchInput: document.getElementById("searchInput"),
-      clearSearchBtn: document.getElementById("clearSearchBtn"),
-      printResumeBtn: document.getElementById("printResumeBtn"),
+      sidebarTagline: document.getElementById("sidebarTagline"),
+      sidebarProjectsList: document.getElementById("sidebarProjectsList"),
+      sidebarSkillsList: document.getElementById("sidebarSkillsList"),
+      mainCanvas: document.getElementById("mainCanvas"),
+      overviewBtn: document.getElementById("overviewBtn"),
+      backToOverviewFooterBtn: document.getElementById("backToOverviewFooterBtn"),
       themeToggleBtn: document.getElementById("themeToggleBtn"),
       themeIcon: document.getElementById("themeIcon"),
-      toastRegion: document.getElementById("toastRegion"),
-      pillButtons: Array.from(document.querySelectorAll(".pill-btn")),
-      resumeContacts: document.getElementById("resumeContacts"),
-      resumeSummary: document.getElementById("resumeSummary"),
-      resumeCoreStack: document.getElementById("resumeCoreStack"),
-      resumeProjects: document.getElementById("resumeProjects"),
-      resumeEducation: document.getElementById("resumeEducation"),
-      resumeHighlights: document.getElementById("resumeHighlights"),
-      resumeGithubLink: document.getElementById("resumeGithubLink")
+      toastRegion: document.getElementById("toastRegion")
     };
   }
 
@@ -306,7 +295,7 @@ class TilePortfolioApp {
       const saved = localStorage.getItem("gmkr_portfolio_theme");
       if (saved === "light" || saved === "dark") return saved;
     } catch (_) {
-      // Ignore storage access restrictions
+      // Ignore storage restrictions
     }
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
       ? "light"
@@ -322,117 +311,106 @@ class TilePortfolioApp {
     try {
       localStorage.setItem("gmkr_portfolio_theme", theme);
     } catch (_) {
-      // Ignore storage access restrictions
+      // Ignore storage restrictions
     }
   }
 
   init() {
     this.applyTheme(this.state.theme);
-    this.renderResumeSidebar();
+    this.renderSidebar();
     this.applyHashState();
     this.bindEvents();
     this.render();
   }
 
-  renderResumeSidebar() {
-    const p = this.profile;
-
-    if (this.dom.resumeContacts) {
-      const githubHref = sanitizeUrl(p.githubUrl);
-      this.dom.resumeContacts.innerHTML = `
-        <span class="contact-item">${escapeHtml(p.location)}</span>
-        <div class="contact-item">
-          <a href="mailto:${escapeHtml(p.email)}">${escapeHtml(p.email)}</a>
-          <button type="button" class="copy-chip" data-copy="${escapeHtml(p.email)}" data-label="email" aria-label="Copy email">Copy</button>
-        </div>
-        <div class="contact-item">
-          <a href="tel:${escapeHtml(p.phone.replace(/\s+/g, ""))}">${escapeHtml(p.phone)}</a>
-          <button type="button" class="copy-chip" data-copy="${escapeHtml(p.phone)}" data-label="phone" aria-label="Copy phone">Copy</button>
-        </div>
-        ${
-          githubHref
-            ? `<div class="contact-item">
-                <a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.githubHandle)} <span aria-hidden="true">&#8599;</span></a>
-              </div>`
-            : ""
-        }
-      `;
+  renderSidebar() {
+    if (this.dom.sidebarTagline) {
+      this.dom.sidebarTagline.textContent = this.data.personal.tagline;
     }
 
-    if (this.dom.resumeSummary) {
-      this.dom.resumeSummary.textContent = p.summary;
-    }
-
-    if (this.dom.resumeCoreStack) {
-      this.dom.resumeCoreStack.innerHTML = p.coreStack
+    if (this.dom.sidebarProjectsList) {
+      this.dom.sidebarProjectsList.innerHTML = this.data.projects
         .map(
-          (skill) =>
-            `<button type="button" class="r-chip" data-filter-tag="${escapeHtml(skill)}">${escapeHtml(skill)}</button>`
+          (proj) => `
+          <li>
+            <button
+              type="button"
+              class="project-nav-btn"
+              data-view="project"
+              data-id="${escapeHtml(proj.id)}"
+            >
+              <span>
+                <span class="project-nav-title">${escapeHtml(proj.title)}</span>
+                <span class="project-nav-sub">${escapeHtml(proj.subtitle)}</span>
+              </span>
+              <span class="project-nav-arrow" aria-hidden="true">&#8594;</span>
+            </button>
+          </li>
+        `
         )
         .join("");
     }
 
-    if (this.dom.resumeProjects) {
-      const featuredProjects = this.tiles.filter((t) => t.category === "projects" && t.featured);
-      this.dom.resumeProjects.innerHTML = featuredProjects
-        .map((proj) => {
-          const liveHref = sanitizeUrl(proj.liveUrl);
-          return `
-            <li>
-              <div class="resume-item-head">
-                <button type="button" class="resume-project-btn" data-select-tile="${escapeHtml(proj.id)}">${escapeHtml(proj.title)}</button>
-                ${
-                  liveHref
-                    ? `<a href="${escapeHtml(liveHref)}" target="_blank" rel="noopener noreferrer">Live &#8599;</a>`
-                    : ""
-                }
-              </div>
-              <p>${escapeHtml(proj.shortResumeDesc || proj.subtitle)}</p>
-            </li>
-          `;
-        })
+    if (this.dom.sidebarSkillsList) {
+      this.dom.sidebarSkillsList.innerHTML = this.data.skills
+        .map(
+          (skill) => `
+          <button
+            type="button"
+            class="skill-word-btn"
+            data-view="skill"
+            data-id="${escapeHtml(skill.id)}"
+          >${escapeHtml(skill.name)}</button>
+        `
+        )
         .join("");
-    }
-
-    if (this.dom.resumeEducation) {
-      this.dom.resumeEducation.innerHTML = `
-        <div class="resume-item-head">
-          <strong>${escapeHtml(p.education.degree)}</strong>
-          <span class="resume-year">${escapeHtml(p.education.period)}</span>
-        </div>
-        <p>${escapeHtml(p.education.institution)}</p>
-      `;
-    }
-
-    if (this.dom.resumeHighlights) {
-      this.dom.resumeHighlights.innerHTML = p.resumeHighlights
-        .map((item) => `<li>${escapeHtml(item)}</li>`)
-        .join("");
-    }
-
-    if (this.dom.resumeGithubLink) {
-      const githubHref = sanitizeUrl(p.githubUrl);
-      if (githubHref) this.dom.resumeGithubLink.href = githubHref;
     }
   }
 
   applyHashState() {
     const raw = window.location.hash.replace(/^#/, "");
-    if (!raw) return;
-    const [catPart, tilePart] = raw.split("/");
-    if (catPart && CATEGORY_TITLES[catPart]) {
-      this.state.category = catPart;
+    if (!raw || raw === "overview") {
+      this.state.viewType = "overview";
+      this.state.activeId = null;
+      return;
     }
-    if (tilePart && this.tiles.some((t) => t.id === tilePart)) {
-      this.state.selectedId = tilePart;
+    const [type, id] = raw.split("/");
+    if (type === "project" && this.data.projects.some((p) => p.id === id)) {
+      this.state.viewType = "project";
+      this.state.activeId = id;
+    } else if (type === "skill" && this.data.skills.some((s) => s.id === id)) {
+      this.state.viewType = "skill";
+      this.state.activeId = id;
+    } else {
+      this.state.viewType = "overview";
+      this.state.activeId = null;
     }
   }
 
   syncHash() {
-    const nextHash = `#${this.state.category}/${this.state.selectedId}`;
+    const nextHash =
+      this.state.viewType === "overview"
+        ? "#overview"
+        : `#${this.state.viewType}/${this.state.activeId}`;
     if (window.location.hash !== nextHash) {
       history.replaceState(null, "", nextHash);
     }
+  }
+
+  navigate(viewType, id = null, scrollOnMobile = true) {
+    this.state.viewType = viewType;
+    this.state.activeId = id;
+    this.syncHash();
+    this.render();
+
+    if (scrollOnMobile && window.innerWidth <= 860 && this.dom.mainCanvas) {
+      this.dom.mainCanvas.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  findSkillByName(name) {
+    const target = String(name || "").trim().toLowerCase();
+    return this.data.skills.find((s) => s.name.toLowerCase() === target) || null;
   }
 
   showToast(message) {
@@ -466,255 +444,247 @@ class TilePortfolioApp {
     }
   }
 
-  getFilteredTiles() {
-    const q = this.state.searchQuery.trim().toLowerCase();
-    const terms = q ? q.split(/\s+/).filter(Boolean) : [];
-
-    return this.tiles.filter((tile) => {
-      const categoryMatch =
-        this.state.category === "all" || tile.category === this.state.category;
-      if (!categoryMatch) return false;
-      if (terms.length === 0) return true;
-      return terms.every((term) => tile._corpus.includes(term));
-    });
-  }
-
-  setCategory(category) {
-    if (!CATEGORY_TITLES[category]) return;
-    this.state.category = category;
-    this.render();
-  }
-
-  filterByTag(tag) {
-    const current = this.state.searchQuery.trim().toLowerCase();
-    const next = current === tag.toLowerCase() ? "" : tag;
-    this.state.category = "all";
-    this.state.searchQuery = next;
-    if (this.dom.searchInput) this.dom.searchInput.value = next;
-    this.render();
-  }
-
-  selectTile(id) {
-    const item = this.tiles.find((t) => t.id === id);
-    if (!item) return;
-
-    this.state.selectedId = id;
-    this.syncHash();
-
-    // Targeted DOM update without re-rendering the entire tile grid
-    const tileEls = this.dom.tileGrid?.querySelectorAll(".tile") || [];
-    let foundInDom = false;
-    tileEls.forEach((el) => {
-      const isMatch = el.dataset.id === id;
-      if (isMatch) foundInDom = true;
-      el.classList.toggle("selected", isMatch);
-      el.setAttribute("aria-selected", isMatch ? "true" : "false");
-    });
-
-    if (!foundInDom) {
-      this.state.category = "all";
-      this.state.searchQuery = "";
-      if (this.dom.searchInput) this.dom.searchInput.value = "";
-      this.render();
-      return;
+  updateSidebarActiveStates() {
+    const isOverview = this.state.viewType === "overview";
+    if (this.dom.overviewBtn) {
+      this.dom.overviewBtn.setAttribute("aria-current", isOverview ? "page" : "false");
     }
 
-    this.renderInspector(item);
+    document.querySelectorAll(".project-nav-btn").forEach((btn) => {
+      const active =
+        this.state.viewType === "project" && btn.dataset.id === this.state.activeId;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-current", active ? "true" : "false");
+    });
+
+    document.querySelectorAll(".skill-word-btn").forEach((btn) => {
+      const active =
+        this.state.viewType === "skill" && btn.dataset.id === this.state.activeId;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
   }
 
   render() {
-    this.updateCategoryPills();
-    this.updateActiveSkillChips();
-    if (this.dom.clearSearchBtn) {
-      this.dom.clearSearchBtn.hidden = !this.state.searchQuery.trim();
+    this.updateSidebarActiveStates();
+
+    if (this.state.viewType === "project") {
+      const project = this.data.projects.find((p) => p.id === this.state.activeId);
+      if (project) {
+        this.renderProjectDetail(project);
+        return;
+      }
     }
 
-    const visibleTiles = this.renderTiles();
-    const selected =
-      visibleTiles.find((t) => t.id === this.state.selectedId) ||
-      visibleTiles[0] ||
-      null;
-
-    if (selected) {
-      this.state.selectedId = selected.id;
-      this.syncHash();
-      this.renderInspector(selected);
-    } else {
-      this.renderEmptyInspector();
+    if (this.state.viewType === "skill") {
+      const skill = this.data.skills.find((s) => s.id === this.state.activeId);
+      if (skill) {
+        this.renderSkillDetail(skill);
+        return;
+      }
     }
+
+    this.renderPersonalOverview();
   }
 
-  updateCategoryPills() {
-    this.dom.pillButtons.forEach((btn) => {
-      const isActive = btn.dataset.category === this.state.category;
-      btn.classList.toggle("active", isActive);
-      btn.setAttribute("aria-selected", isActive ? "true" : "false");
-    });
-  }
+  renderPersonalOverview() {
+    if (!this.dom.mainCanvas) return;
+    const p = this.data.personal;
+    const githubHref = sanitizeUrl(p.githubUrl);
 
-  updateActiveSkillChips() {
-    const activeQuery = this.state.searchQuery.trim().toLowerCase();
-    this.dom.resumeCoreStack?.querySelectorAll(".r-chip").forEach((chip) => {
-      const tag = (chip.dataset.filterTag || "").toLowerCase();
-      chip.classList.toggle("active", Boolean(activeQuery) && tag === activeQuery);
-    });
-  }
+    this.dom.mainCanvas.innerHTML = `
+      <div class="canvas-container">
+        <section class="hero-card">
+          <div class="eyebrow">Personal Profile</div>
+          <h2 class="hero-title">${escapeHtml(p.name)}</h2>
+          <p class="hero-subtitle">${escapeHtml(p.bio)}</p>
+          <div class="hero-actions">
+            ${
+              githubHref
+                ? `<a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Profile &#8599;</a>`
+                : ""
+            }
+            <button type="button" class="btn btn-secondary" data-view="project" data-id="factygo">Explore Projects &#8594;</button>
+          </div>
+        </section>
 
-  renderTiles() {
-    if (!this.dom.tileGrid) return [];
-    const q = this.state.searchQuery.trim();
-    const baseTitle = CATEGORY_TITLES[this.state.category] || "Portfolio Tiles";
-
-    if (this.dom.sectionTitle) {
-      this.dom.sectionTitle.textContent = q ? `${baseTitle} — "${q}"` : baseTitle;
-    }
-
-    const items = this.getFilteredTiles();
-
-    if (this.dom.itemCount) {
-      this.dom.itemCount.textContent = `${items.length} tile${items.length === 1 ? "" : "s"}`;
-    }
-
-    if (items.length === 0) {
-      this.dom.tileGrid.innerHTML = `
-        <div class="empty-state">
-          <h3>No matching tiles</h3>
-          <p>No portfolio tiles matched "${escapeHtml(q)}". Try another keyword or reset filters.</p>
-          <button type="button" class="btn btn-secondary" id="clearFilterBtn">Reset Filters</button>
-        </div>
-      `;
-      return items;
-    }
-
-    const activeId = items.some((t) => t.id === this.state.selectedId)
-      ? this.state.selectedId
-      : items[0].id;
-
-    this.dom.tileGrid.innerHTML = items
-      .map((item) => {
-        const isSelected = activeId === item.id;
-        const liveUrl = sanitizeUrl(item.liveUrl);
-        const githubUrl = sanitizeUrl(item.githubUrl);
-
-        return `
-          <article
-            class="tile ${isSelected ? "selected" : ""}"
-            data-id="${escapeHtml(item.id)}"
-            role="option"
-            aria-selected="${isSelected ? "true" : "false"}"
-            tabindex="0"
-          >
-            <div>
-              <div class="tile-top">
-                <span class="tile-category ${item.category === "projects" ? "is-project" : ""}">${escapeHtml(item.categoryLabel)}</span>
-                <span class="tile-badge ${item.live ? "live" : ""}">${escapeHtml(item.badge)}</span>
-              </div>
-              <h3 class="tile-title">${escapeHtml(item.title)}</h3>
-              <p class="tile-subtitle">${escapeHtml(item.subtitle)}</p>
+        <section class="info-grid" aria-label="Contact and Academic Details">
+          <div class="info-box">
+            <span class="info-label">Location</span>
+            <div class="info-value-row">
+              <span>${escapeHtml(p.location)}</span>
             </div>
+          </div>
 
-            <div class="tile-bottom">
-              ${
-                Array.isArray(item.tags) && item.tags.length > 0
-                  ? `<div class="tile-tags">${item.tags
-                      .slice(0, 3)
-                      .map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`)
-                      .join("")}</div>`
-                  : ""
-              }
-              ${
-                liveUrl || githubUrl
-                  ? `<div class="tile-launch-row">
-                      ${
-                        liveUrl
-                          ? `<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="tile-launch-btn" data-external-link="true">Launch &#8599;</a>`
-                          : ""
-                      }
-                      ${
-                        githubUrl
-                          ? `<a href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener noreferrer" class="tile-source-btn" data-external-link="true">Source &#8599;</a>`
-                          : ""
-                      }
-                    </div>`
-                  : ""
-              }
+          <div class="info-box">
+            <span class="info-label">Institution</span>
+            <div class="info-value-row">
+              <span>${escapeHtml(p.college)}</span>
             </div>
-          </article>
-        `;
-      })
-      .join("");
+          </div>
 
-    return items;
-  }
+          <div class="info-box">
+            <span class="info-label">Email</span>
+            <div class="info-value-row">
+              <a href="mailto:${escapeHtml(p.email)}">${escapeHtml(p.email)}</a>
+              <button type="button" class="copy-chip" data-copy="${escapeHtml(p.email)}" data-label="email">Copy</button>
+            </div>
+          </div>
 
-  renderEmptyInspector() {
-    if (!this.dom.inspectorPanel) return;
-    this.dom.inspectorPanel.innerHTML = `
-      <div class="inspector-empty">
-        <h3>Select a Tile</h3>
-        <p>Click any tile to view full details, highlights, and launch links.</p>
+          <div class="info-box">
+            <span class="info-label">Phone</span>
+            <div class="info-value-row">
+              <a href="tel:${escapeHtml(p.phone.replace(/\s+/g, ""))}">${escapeHtml(p.phone)}</a>
+              <button type="button" class="copy-chip" data-copy="${escapeHtml(p.phone)}" data-label="phone">Copy</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-card">
+          <h3 class="section-heading">Education</h3>
+          <div class="timeline-list">
+            ${p.education
+              .map(
+                (edu) => `
+                <div class="timeline-item">
+                  <div class="timeline-head">
+                    <span class="timeline-title">${escapeHtml(edu.degree)}</span>
+                    <span class="timeline-badge">${escapeHtml(edu.period)}</span>
+                  </div>
+                  <p class="timeline-sub">${escapeHtml(edu.institution)} &bull; ${escapeHtml(edu.details)}</p>
+                </div>
+              `
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <section class="detail-card">
+          <h3 class="section-heading">Certifications &amp; Milestones</h3>
+          <div class="timeline-list">
+            ${p.achievements
+              .map(
+                (ach) => `
+                <div class="timeline-item">
+                  <div class="timeline-head">
+                    <span class="timeline-title">${escapeHtml(ach.title)}</span>
+                  </div>
+                  <p class="timeline-sub">${escapeHtml(ach.subtitle)}</p>
+                </div>
+              `
+              )
+              .join("")}
+          </div>
+        </section>
       </div>
     `;
   }
 
-  renderInspector(item) {
-    if (!this.dom.inspectorPanel) return;
-    const liveUrl = sanitizeUrl(item.liveUrl);
-    const githubUrl = sanitizeUrl(item.githubUrl);
+  renderProjectDetail(project) {
+    if (!this.dom.mainCanvas) return;
+    const liveHref = sanitizeUrl(project.liveUrl);
+    const githubHref = sanitizeUrl(project.githubUrl);
 
-    this.dom.inspectorPanel.innerHTML = `
-      <div class="inspector-header">
-        <div class="inspector-title">${escapeHtml(item.title)}</div>
-        <div class="inspector-type">${escapeHtml(item.categoryLabel.toUpperCase())} &bull; ${escapeHtml(item.badge)}</div>
-      </div>
+    this.dom.mainCanvas.innerHTML = `
+      <div class="canvas-container">
+        <div class="top-nav-crumb">
+          <button type="button" class="back-btn" data-view="overview">&#8592; Back to Personal Details</button>
+          <span class="timeline-badge live">${escapeHtml(project.status)}</span>
+        </div>
 
-      <p class="inspector-desc">${escapeHtml(item.description || item.subtitle)}</p>
+        <section class="hero-card">
+          <div class="eyebrow">Project Case Study</div>
+          <h2 class="hero-title">${escapeHtml(project.title)}</h2>
+          <p class="hero-subtitle">${escapeHtml(project.summary)}</p>
+          <div class="hero-actions">
+            ${
+              liveHref
+                ? `<a href="${escapeHtml(liveHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Live App &#8599;</a>`
+                : ""
+            }
+            ${
+              githubHref
+                ? `<a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View GitHub Source &#8599;</a>`
+                : ""
+            }
+          </div>
+        </section>
 
-      ${
-        Array.isArray(item.highlights) && item.highlights.length > 0
-          ? `
-        <div class="inspector-section">
-          <h4>Highlights</h4>
+        <section class="detail-card">
+          <h3 class="section-heading">Architecture &amp; Key Highlights</h3>
           <ul class="bullet-list">
-            ${item.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+            ${project.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
           </ul>
-        </div>`
-          : ""
-      }
+        </section>
 
-      ${
-        Array.isArray(item.tags) && item.tags.length > 0
-          ? `
-        <div class="inspector-section">
-          <h4>Tech Stack</h4>
+        <section class="detail-card">
+          <h3 class="section-heading">Technologies Used (Click any skill to inspect)</h3>
           <div class="chip-wrap">
-            ${item.tags
-              .map(
-                (t) =>
-                  `<button type="button" class="chip" data-filter-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`
-              )
+            ${project.skills
+              .map((skillName) => {
+                const matchedSkill = this.findSkillByName(skillName);
+                if (matchedSkill) {
+                  return `<button type="button" class="inline-skill-chip" data-view="skill" data-id="${escapeHtml(matchedSkill.id)}">${escapeHtml(skillName)}</button>`;
+                }
+                return `<span class="inline-skill-chip">${escapeHtml(skillName)}</span>`;
+              })
               .join("")}
           </div>
-        </div>`
-          : ""
-      }
+        </section>
+      </div>
+    `;
+  }
 
-      ${
-        liveUrl || githubUrl
-          ? `<div class="inspector-actions">
-              ${
-                liveUrl
-                  ? `<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Live App &#8599;</a>`
-                  : ""
-              }
-              ${
-                githubUrl
-                  ? `<a href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View GitHub Source &#8599;</a>`
-                  : ""
-              }
-            </div>`
-          : ""
-      }
+  renderSkillDetail(skill) {
+    if (!this.dom.mainCanvas) return;
+    const relatedProjects = this.data.projects.filter((proj) =>
+      proj.skills.some((s) => s.toLowerCase() === skill.name.toLowerCase())
+    );
+
+    this.dom.mainCanvas.innerHTML = `
+      <div class="canvas-container">
+        <div class="top-nav-crumb">
+          <button type="button" class="back-btn" data-view="overview">&#8592; Back to Personal Details</button>
+          <span class="timeline-badge">${escapeHtml(skill.category)}</span>
+        </div>
+
+        <section class="hero-card">
+          <div class="eyebrow">Technical Skill</div>
+          <h2 class="hero-title">${escapeHtml(skill.name)}</h2>
+          <p class="hero-subtitle">${escapeHtml(skill.summary)}</p>
+        </section>
+
+        <section class="detail-card">
+          <h3 class="section-heading">Applied Capabilities</h3>
+          <ul class="bullet-list">
+            ${skill.capabilities.map((cap) => `<li>${escapeHtml(cap)}</li>`).join("")}
+          </ul>
+        </section>
+
+        ${
+          relatedProjects.length > 0
+            ? `
+          <section class="detail-card">
+            <h3 class="section-heading">Projects Built With ${escapeHtml(skill.name)}</h3>
+            <div class="related-grid">
+              ${relatedProjects
+                .map(
+                  (proj) => `
+                  <button type="button" class="related-card" data-view="project" data-id="${escapeHtml(proj.id)}">
+                    <div>
+                      <div class="related-card-title">${escapeHtml(proj.title)}</div>
+                      <p class="related-card-desc">${escapeHtml(proj.subtitle)}</p>
+                    </div>
+                    <span class="related-card-cta">Open Project &#8594;</span>
+                  </button>
+                `
+                )
+                .join("")}
+            </div>
+          </section>`
+            : ""
+        }
+      </div>
     `;
   }
 
@@ -725,104 +695,26 @@ class TilePortfolioApp {
       this.showToast(`Switched to ${next} theme`);
     });
 
-    this.dom.printResumeBtn?.addEventListener("click", () => window.print());
-
-    this.dom.pillButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (btn.dataset.category) {
-          this.setCategory(btn.dataset.category);
-        }
-      });
+    this.dom.overviewBtn?.addEventListener("click", () => {
+      this.navigate("overview", null);
     });
 
-    this.dom.searchInput?.addEventListener("input", (e) => {
-      this.state.searchQuery = e.target.value;
-      this.render();
-    });
-
-    this.dom.clearSearchBtn?.addEventListener("click", () => {
-      this.state.searchQuery = "";
-      if (this.dom.searchInput) {
-        this.dom.searchInput.value = "";
-        this.dom.searchInput.focus();
-      }
-      this.render();
-    });
-
-    this.dom.tileGrid?.addEventListener("click", (e) => {
-      if (e.target.closest("[data-external-link]")) return;
-      if (e.target.closest("#clearFilterBtn")) {
-        this.state.category = "all";
-        this.state.searchQuery = "";
-        if (this.dom.searchInput) this.dom.searchInput.value = "";
-        this.render();
-        return;
-      }
-      const tileEl = e.target.closest(".tile");
-      if (tileEl && tileEl.dataset.id) {
-        this.selectTile(tileEl.dataset.id);
-      }
-    });
-
-    this.dom.tileGrid?.addEventListener("dblclick", (e) => {
-      if (e.target.closest("[data-external-link]")) return;
-      const tileEl = e.target.closest(".tile");
-      if (!tileEl) return;
-      const item = this.tiles.find((t) => t.id === tileEl.dataset.id);
-      const targetUrl = sanitizeUrl(item?.liveUrl || item?.githubUrl);
-      if (targetUrl) {
-        window.open(targetUrl, "_blank", "noopener,noreferrer");
-      }
-    });
-
-    this.dom.tileGrid?.addEventListener("keydown", (e) => {
-      const tileEl = e.target.closest(".tile");
-      if (!tileEl) return;
-      const tiles = Array.from(this.dom.tileGrid.querySelectorAll(".tile"));
-      const currentIndex = tiles.indexOf(tileEl);
-
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        const item = this.tiles.find((t) => t.id === tileEl.dataset.id);
-        if (!item) return;
-        this.selectTile(item.id);
-        if (e.key === "Enter") {
-          const targetUrl = sanitizeUrl(item.liveUrl || item.githubUrl);
-          if (targetUrl) {
-            window.open(targetUrl, "_blank", "noopener,noreferrer");
-          }
-        }
-        return;
-      }
-
-      if (["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)) {
-        e.preventDefault();
-        const delta = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1;
-        const nextIndex = (currentIndex + delta + tiles.length) % tiles.length;
-        const nextTile = tiles[nextIndex];
-        if (nextTile && nextTile.dataset.id) {
-          nextTile.focus();
-          this.selectTile(nextTile.dataset.id);
-        }
-      }
+    this.dom.backToOverviewFooterBtn?.addEventListener("click", () => {
+      this.navigate("overview", null);
     });
 
     document.addEventListener("click", (e) => {
+      const navTrigger = e.target.closest("[data-view]");
+      if (navTrigger) {
+        const view = navTrigger.dataset.view;
+        const id = navTrigger.dataset.id || null;
+        this.navigate(view, id);
+        return;
+      }
+
       const copyBtn = e.target.closest("[data-copy]");
       if (copyBtn) {
         this.copyText(copyBtn.dataset.copy, copyBtn.dataset.label || "text");
-        return;
-      }
-
-      const tagBtn = e.target.closest("[data-filter-tag]");
-      if (tagBtn) {
-        this.filterByTag(tagBtn.dataset.filterTag);
-        return;
-      }
-
-      const selectBtn = e.target.closest("[data-select-tile]");
-      if (selectBtn) {
-        this.selectTile(selectBtn.dataset.selectTile);
       }
     });
 
@@ -832,30 +724,14 @@ class TilePortfolioApp {
     });
 
     document.addEventListener("keydown", (e) => {
-      const targetTag = document.activeElement?.tagName;
-      const isTyping = targetTag === "INPUT" || targetTag === "TEXTAREA";
-
-      if (e.key === "/" && !isTyping) {
-        e.preventDefault();
-        this.dom.searchInput?.focus();
-        this.dom.searchInput?.select();
-        return;
-      }
-
-      if (e.key === "Escape") {
-        if (this.state.searchQuery) {
-          this.state.searchQuery = "";
-          if (this.dom.searchInput) this.dom.searchInput.value = "";
-          this.render();
-        } else if (isTyping) {
-          document.activeElement.blur();
-        }
+      if (e.key === "Escape" && this.state.viewType !== "overview") {
+        this.navigate("overview", null, false);
       }
     });
   }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const app = new TilePortfolioApp(PROFILE_CONFIG, PORTFOLIO_TILES);
+  const app = new ProfileExplorerApp(PORTFOLIO_DATA);
   app.init();
 });
