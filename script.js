@@ -11,7 +11,7 @@ const PORTFOLIO_DATA = {
     heroHeadline: "Full-Stack & AI Engineer Building Deterministic LLM Systems",
     bio:
       "Computer Science and Engineering developer experienced in Python, FastAPI, React, REST APIs, PostgreSQL, Supabase, and Groq LLM services with validated structured JSON outputs and deterministic fallback scoring.",
-    location: "Tadipatri, Andhra Pradesh, India",
+    location: "Tadipatri, Andhra Pradesh",
     college: "Tadipatri Engineering College (JNTUA)",
     email: "gmkrs2003@gmail.com",
     phone: "+91 9392476668",
@@ -20,7 +20,7 @@ const PORTFOLIO_DATA = {
     education: [
       {
         degree: "B.Tech in Computer Science & Engineering",
-        institution: "Tadipatri Engineering College (Affiliated to JNTUA)",
+        institution: "Tadipatri Engineering College (JNTUA)",
         period: "2022 – 2026",
         details: "Data Structures & Algorithms, Cloud Computing, Full-Stack & AI Systems"
       },
@@ -273,7 +273,7 @@ class ProfileExplorerApp {
   constructor(data) {
     this.data = data;
     this.state = {
-      viewType: "overview", // "overview" | "project" | "skill"
+      viewType: "overview",
       activeId: null,
       theme: this.resolveInitialTheme()
     };
@@ -510,55 +510,62 @@ class ProfileExplorerApp {
     this.dom.mainCanvas.innerHTML = `
       <div class="canvas-container">
         <section class="hero-card">
-          <div class="eyebrow">Personal Overview</div>
-          <h2 class="hero-title">${escapeHtml(p.heroHeadline)}</h2>
-          <p class="hero-subtitle">${escapeHtml(p.bio)}</p>
-          <div class="hero-actions">
-            ${
-              githubHref
-                ? `<a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Profile &#8599;</a>`
-                : ""
-            }
-            <button type="button" class="btn btn-secondary" data-view="project" data-id="factygo">Explore Projects &#8594;</button>
-            <button type="button" class="btn btn-secondary" id="printOverviewBtn">Print / Save PDF</button>
+          <div class="hero-top-split">
+            <div class="hero-copy">
+              <div class="eyebrow">Personal Overview</div>
+              <h2 class="hero-title">${escapeHtml(p.heroHeadline)}</h2>
+              <p class="hero-subtitle">${escapeHtml(p.bio)}</p>
+            </div>
+            <div class="hero-actions">
+              ${
+                githubHref
+                  ? `<a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub &#8599;</a>`
+                  : ""
+              }
+              <button type="button" class="btn btn-glass" data-view="project" data-id="factygo">Projects &#8594;</button>
+              <button type="button" class="btn btn-glass" id="printOverviewBtn">Print PDF</button>
+            </div>
+          </div>
+
+          <div class="hero-meta-strip" aria-label="Contact and Academic Details">
+            <div class="meta-cell">
+              <span class="meta-label">Location</span>
+              <div class="meta-value-row">
+                <span class="meta-value-text" title="${escapeHtml(p.location)}">${escapeHtml(p.location)}</span>
+              </div>
+            </div>
+
+            <div class="meta-cell">
+              <span class="meta-label">Institution</span>
+              <div class="meta-value-row">
+                <span class="meta-value-text" title="${escapeHtml(p.college)}">${escapeHtml(p.college)}</span>
+              </div>
+            </div>
+
+            <div class="meta-cell">
+              <span class="meta-label">Email</span>
+              <div class="meta-value-row">
+                <a href="mailto:${escapeHtml(p.email)}" title="${escapeHtml(p.email)}">${escapeHtml(p.email)}</a>
+                <button type="button" class="copy-chip" data-copy="${escapeHtml(p.email)}" data-label="email">Copy</button>
+              </div>
+            </div>
+
+            <div class="meta-cell">
+              <span class="meta-label">Phone</span>
+              <div class="meta-value-row">
+                <a href="tel:${escapeHtml(p.phone.replace(/\s+/g, ""))}">${escapeHtml(p.phone)}</a>
+                <button type="button" class="copy-chip" data-copy="${escapeHtml(p.phone)}" data-label="phone">Copy</button>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section class="info-grid" aria-label="Contact and Academic Details">
-          <div class="info-box">
-            <span class="info-label">Location</span>
-            <div class="info-value-row">
-              <span>${escapeHtml(p.location)}</span>
-            </div>
-          </div>
-
-          <div class="info-box">
-            <span class="info-label">Institution</span>
-            <div class="info-value-row">
-              <span>${escapeHtml(p.college)}</span>
-            </div>
-          </div>
-
-          <div class="info-box">
-            <span class="info-label">Email</span>
-            <div class="info-value-row">
-              <a href="mailto:${escapeHtml(p.email)}">${escapeHtml(p.email)}</a>
-              <button type="button" class="copy-chip" data-copy="${escapeHtml(p.email)}" data-label="email">Copy</button>
-            </div>
-          </div>
-
-          <div class="info-box">
-            <span class="info-label">Phone</span>
-            <div class="info-value-row">
-              <a href="tel:${escapeHtml(p.phone.replace(/\s+/g, ""))}">${escapeHtml(p.phone)}</a>
-              <button type="button" class="copy-chip" data-copy="${escapeHtml(p.phone)}" data-label="phone">Copy</button>
-            </div>
-          </div>
-        </section>
-
-        <div class="overview-two-col">
+        <div class="bento-two-col">
           <section class="detail-card">
-            <h3 class="section-heading">Education</h3>
+            <div class="card-header-row">
+              <h3 class="section-heading">Education</h3>
+              <span class="section-count">${p.education.length} records</span>
+            </div>
             <div class="timeline-list">
               ${p.education
                 .map(
@@ -577,7 +584,10 @@ class ProfileExplorerApp {
           </section>
 
           <section class="detail-card">
-            <h3 class="section-heading">Certifications &amp; Milestones</h3>
+            <div class="card-header-row">
+              <h3 class="section-heading">Certifications &amp; Milestones</h3>
+              <span class="section-count">${p.achievements.length} items</span>
+            </div>
             <div class="timeline-list">
               ${p.achievements
                 .map(
@@ -611,44 +621,56 @@ class ProfileExplorerApp {
         </div>
 
         <section class="hero-card">
-          <div class="eyebrow">Project Case Study</div>
-          <h2 class="hero-title">${escapeHtml(project.title)}</h2>
-          <p class="hero-subtitle">${escapeHtml(project.summary)}</p>
-          <div class="hero-actions">
-            ${
-              liveHref
-                ? `<a href="${escapeHtml(liveHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Live App &#8599;</a>`
-                : ""
-            }
-            ${
-              githubHref
-                ? `<a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View GitHub Source &#8599;</a>`
-                : ""
-            }
+          <div class="hero-top-split">
+            <div class="hero-copy">
+              <div class="eyebrow">Project Case Study</div>
+              <h2 class="hero-title">${escapeHtml(project.title)}</h2>
+              <p class="hero-subtitle">${escapeHtml(project.summary)}</p>
+            </div>
+            <div class="hero-actions">
+              ${
+                liveHref
+                  ? `<a href="${escapeHtml(liveHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Live App &#8599;</a>`
+                  : ""
+              }
+              ${
+                githubHref
+                  ? `<a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub Source &#8599;</a>`
+                  : ""
+              }
+            </div>
           </div>
         </section>
 
-        <section class="detail-card">
-          <h3 class="section-heading">Architecture &amp; Key Highlights</h3>
-          <ul class="bullet-list">
-            ${project.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
-          </ul>
-        </section>
+        <div class="bento-two-col">
+          <section class="detail-card">
+            <div class="card-header-row">
+              <h3 class="section-heading">Architecture &amp; Highlights</h3>
+              <span class="section-count">${project.highlights.length} points</span>
+            </div>
+            <ul class="bullet-list">
+              ${project.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+            </ul>
+          </section>
 
-        <section class="detail-card">
-          <h3 class="section-heading">Technologies Used (Click any skill to inspect)</h3>
-          <div class="chip-wrap">
-            ${project.skills
-              .map((skillName) => {
-                const matchedSkill = this.findSkillByName(skillName);
-                if (matchedSkill) {
-                  return `<button type="button" class="inline-skill-chip" data-view="skill" data-id="${escapeHtml(matchedSkill.id)}">${escapeHtml(skillName)}</button>`;
-                }
-                return `<span class="inline-skill-chip">${escapeHtml(skillName)}</span>`;
-              })
-              .join("")}
-          </div>
-        </section>
+          <section class="detail-card">
+            <div class="card-header-row">
+              <h3 class="section-heading">Technologies Used</h3>
+              <span class="section-count">Click skill to inspect</span>
+            </div>
+            <div class="chip-wrap">
+              ${project.skills
+                .map((skillName) => {
+                  const matchedSkill = this.findSkillByName(skillName);
+                  if (matchedSkill) {
+                    return `<button type="button" class="inline-skill-chip" data-view="skill" data-id="${escapeHtml(matchedSkill.id)}">${escapeHtml(skillName)}</button>`;
+                  }
+                  return `<span class="inline-skill-chip">${escapeHtml(skillName)}</span>`;
+                })
+                .join("")}
+            </div>
+          </section>
+        </div>
       </div>
     `;
   }
@@ -672,36 +694,44 @@ class ProfileExplorerApp {
           <p class="hero-subtitle">${escapeHtml(skill.summary)}</p>
         </section>
 
-        <section class="detail-card">
-          <h3 class="section-heading">Applied Capabilities</h3>
-          <ul class="bullet-list">
-            ${skill.capabilities.map((cap) => `<li>${escapeHtml(cap)}</li>`).join("")}
-          </ul>
-        </section>
-
-        ${
-          relatedProjects.length > 0
-            ? `
+        <div class="bento-two-col">
           <section class="detail-card">
-            <h3 class="section-heading">Projects Built With ${escapeHtml(skill.name)}</h3>
-            <div class="related-grid">
-              ${relatedProjects
-                .map(
-                  (proj) => `
-                  <button type="button" class="related-card" data-view="project" data-id="${escapeHtml(proj.id)}">
-                    <div>
-                      <div class="related-card-title">${escapeHtml(proj.title)}</div>
-                      <p class="related-card-desc">${escapeHtml(proj.subtitle)}</p>
-                    </div>
-                    <span class="related-card-cta">Open Project &#8594;</span>
-                  </button>
-                `
-                )
-                .join("")}
+            <div class="card-header-row">
+              <h3 class="section-heading">Applied Capabilities</h3>
+              <span class="section-count">${skill.capabilities.length} items</span>
             </div>
-          </section>`
-            : ""
-        }
+            <ul class="bullet-list">
+              ${skill.capabilities.map((cap) => `<li>${escapeHtml(cap)}</li>`).join("")}
+            </ul>
+          </section>
+
+          ${
+            relatedProjects.length > 0
+              ? `
+            <section class="detail-card">
+              <div class="card-header-row">
+                <h3 class="section-heading">Projects Built With ${escapeHtml(skill.name)}</h3>
+                <span class="section-count">${relatedProjects.length} app${relatedProjects.length === 1 ? "" : "s"}</span>
+              </div>
+              <div class="related-grid">
+                ${relatedProjects
+                  .map(
+                    (proj) => `
+                    <button type="button" class="related-card" data-view="project" data-id="${escapeHtml(proj.id)}">
+                      <div>
+                        <div class="related-card-title">${escapeHtml(proj.title)}</div>
+                        <p class="related-card-desc">${escapeHtml(proj.subtitle)}</p>
+                      </div>
+                      <span class="related-card-cta">Open Case Study &#8594;</span>
+                    </button>
+                  `
+                  )
+                  .join("")}
+              </div>
+            </section>`
+              : ""
+          }
+        </div>
       </div>
     `;
   }
@@ -710,7 +740,7 @@ class ProfileExplorerApp {
     this.dom.themeToggleBtn?.addEventListener("click", () => {
       const next = this.state.theme === "dark" ? "light" : "dark";
       this.applyTheme(next);
-      this.showToast(`Switched to ${next} theme`);
+      this.showToast(`Switched to ${next} glass theme`);
     });
 
     this.dom.overviewBtn?.addEventListener("click", () => {
