@@ -1,3 +1,5 @@
+"use strict";
+
 const FILE_SYSTEM = {
   root: {
     name: "Home Directory",
@@ -55,7 +57,7 @@ const FILE_SYSTEM = {
         subtitle: "Software & AI Developer CV",
         badge: "CV",
         description:
-          "Computer Science and Engineering graduate (2022–2026) experienced in Python, FastAPI, React, REST APIs, PostgreSQL, Supabase, and Groq LLM services with structured JSON outputs.",
+          "Computer Science and Engineering developer experienced in Python, FastAPI, React, REST APIs, PostgreSQL, Supabase, and Groq LLM services with structured JSON outputs.",
         highlights: [
           "Name: Gangi Reddy Malli Karjuna Reddy",
           "Education: B.Tech CSE, Tadipatri Engineering College (JNTUA), 2022–2026",
@@ -432,255 +434,640 @@ const FILE_SYSTEM = {
   }
 };
 
-let currentPath = "root";
-let historyStack = ["root"];
-let selectedItem = null;
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
-const tileGrid = document.getElementById("tileGrid");
-const breadcrumbs = document.getElementById("breadcrumbs");
-const folderTitle = document.getElementById("folderTitle");
-const itemCount = document.getElementById("itemCount");
-const statusPath = document.getElementById("statusPath");
-const inspectorPanel = document.getElementById("inspectorPanel");
-const searchInput = document.getElementById("searchInput");
-const backBtn = document.getElementById("backBtn");
-const upBtn = document.getElementById("upBtn");
+function sanitizeUrl(url) {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url, window.location.origin);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.href;
+    }
+  } catch (_) {
+    return null;
+  }
+  return null;
+}
 
-function navigateTo(path, pushHistory = true) {
-  if (!FILE_SYSTEM[path]) return;
-  currentPath = path;
-  selectedItem = null;
-  if (searchInput) searchInput.value = "";
+class DeveloperOSExplorer {
+  constructor(fileSystem) {
+    this.fs = fileSystem;
+    this.state = {
+      currentPath: "root",
+      history: ["root"],
+      historyIndex: 0,
+      selectedId: null,
+      searchQuery: "",
+      globalSearch: true,
+      theme: this.resolveInitialTheme()
+    };
 
-  if (pushHistory && historyStack[historyStack.length - 1] !== path) {
-    historyStack.push(path);
+    this.dom = {
+      tileGrid: document.getElementById("tileGrid"),
+      breadcrumbs: document.getElementById("breadcrumbs"),
+      folderTitle: document.getElementById("folderTitle"),
+      searchBadge: document.getElementById("searchBadge"),
+      itemCount: document.getElementById("itemCount"),
+      statusPath: document.getElementById("statusPath"),
+      inspectorPanel: document.getElementById("inspectorPanel"),
+      searchInput: document.getElementById("searchInput"),
+      globalSearchToggle: document.getElementById("globalSearchToggle"),
+      backBtn: document.getElementById("backBtn"),
+      forwardBtn: document.getElementById("forwardBtn"),
+      upBtn: document.getElementById("upBtn"),
+      openResumeBtn: document.getElementById("openResumeBtn"),
+      themeToggleBtn: document.getElementById("themeToggleBtn"),
+      themeIcon: document.getElementById("themeIcon"),
+      toastRegion: document.getElementById("toastRegion"),
+      navItems: Array.from(document.querySelectorAll(".nav-item")),
+      copyButtons: Array.from(document.querySelectorAll(".copy-chip"))
+    };
+
+    this.searchIndex = this.buildSearchIndex();
   }
 
-  updateNavButtons();
-  updateSidebarActive();
-  renderBreadcrumbs();
-  renderTiles();
-  renderEmptyInspector();
-}
-
-function updateNavButtons() {
-  if (backBtn) backBtn.disabled = historyStack.length <= 1;
-  if (upBtn) upBtn.disabled = !FILE_SYSTEM[currentPath].parent;
-}
-
-function updateSidebarActive() {
-  document.querySelectorAll(".nav-item").forEach((btn) => {
-    const target = btn.dataset.path;
-    btn.classList.toggle(
-      "active",
-      currentPath === target || currentPath.startsWith(target + "/")
-    );
-  });
-}
-
-function renderBreadcrumbs() {
-  if (!breadcrumbs) return;
-  const parts = currentPath.split("/");
-  let acc = "";
-  breadcrumbs.innerHTML = parts
-    .map((part, idx) => {
-      acc = idx === 0 ? part : `${acc}/${part}`;
-      const label = FILE_SYSTEM[acc]?.name || part;
-      const isLast = idx === parts.length - 1;
-      return `
-        <span class="crumb ${isLast ? "current" : ""}" data-path="${acc}">${label}</span>
-        ${!isLast ? "<span>/</span>" : ""}
-      `;
-    })
-    .join("");
-
-  breadcrumbs.querySelectorAll(".crumb").forEach((el) => {
-    el.addEventListener("click", () => navigateTo(el.dataset.path));
-  });
-
-  if (statusPath) {
-    statusPath.textContent = `~/${currentPath.replace("root", "Gmkr542")}`;
-  }
-}
-
-function renderTiles(filterQuery = "") {
-  if (!tileGrid) return;
-  const folder = FILE_SYSTEM[currentPath];
-  if (folderTitle) folderTitle.textContent = folder.name;
-
-  const q = filterQuery.trim().toLowerCase();
-  const filtered = folder.items.filter((item) => {
-    if (!q) return true;
-    const tagText = (item.tags || []).join(" ").toLowerCase();
-    return (
-      item.title.toLowerCase().includes(q) ||
-      item.subtitle.toLowerCase().includes(q) ||
-      tagText.includes(q)
-    );
-  });
-
-  if (itemCount) {
-    itemCount.textContent = `${filtered.length} item${filtered.length === 1 ? "" : "s"}`;
+  resolveInitialTheme() {
+    try {
+      const saved = localStorage.getItem("gmkr_os_theme");
+      if (saved === "light" || saved === "dark") return saved;
+    } catch (_) {
+      // Ignore storage access restrictions
+    }
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+      ? "light"
+      : "dark";
   }
 
-  tileGrid.innerHTML = filtered
-    .map(
-      (item) => `
-      <div class="tile ${selectedItem?.id === item.id ? "selected" : ""}" data-id="${item.id}" role="listitem" tabindex="0">
-        <div>
-          <div class="tile-top">
-            <span class="tile-kind ${item.type === "folder" ? "is-folder" : ""}">[${item.kindLabel}]</span>
-            <span class="tile-badge ${item.live ? "live" : ""}">${item.badge}</span>
-          </div>
-          <div class="tile-title">${item.title}</div>
-          <div class="tile-subtitle">${item.subtitle}</div>
+  applyTheme(theme) {
+    this.state.theme = theme;
+    document.documentElement.setAttribute("data-theme", theme);
+    if (this.dom.themeIcon) {
+      this.dom.themeIcon.innerHTML = theme === "dark" ? "&#9788;" : "&#9790;";
+    }
+    try {
+      localStorage.setItem("gmkr_os_theme", theme);
+    } catch (_) {
+      // Ignore storage access restrictions
+    }
+  }
+
+  buildSearchIndex() {
+    const entries = [];
+    Object.entries(this.fs).forEach(([folderPath, folder]) => {
+      folder.items.forEach((item) => {
+        const corpus = [
+          item.title,
+          item.subtitle,
+          item.description,
+          item.kindLabel,
+          item.badge,
+          ...(item.tags || []),
+          ...(item.highlights || [])
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+
+        entries.push({
+          ...item,
+          _folderPath: folderPath,
+          _folderName: folder.name,
+          _corpus: corpus
+        });
+      });
+    });
+    return entries;
+  }
+
+  init() {
+    this.applyTheme(this.state.theme);
+    this.bindEvents();
+
+    const initialHash = this.parseHash();
+    if (initialHash && this.fs[initialHash.path]) {
+      this.navigateTo(initialHash.path, {
+        pushHistory: false,
+        updateHash: false,
+        preselectId: initialHash.itemId
+      });
+    } else {
+      this.navigateTo("root", { pushHistory: false, updateHash: false });
+    }
+  }
+
+  parseHash() {
+    const raw = window.location.hash.replace(/^#/, "");
+    if (!raw) return null;
+    const [pathPart, queryPart] = raw.split("?");
+    const decodedPath = decodeURIComponent(pathPart || "");
+    if (!this.fs[decodedPath]) return null;
+    const params = new URLSearchParams(queryPart || "");
+    return {
+      path: decodedPath,
+      itemId: params.get("item") || null
+    };
+  }
+
+  syncHash() {
+    const encodedPath = encodeURIComponent(this.state.currentPath).replace(/%2F/g, "/");
+    const suffix = this.state.selectedId
+      ? `?item=${encodeURIComponent(this.state.selectedId)}`
+      : "";
+    const nextHash = `#${encodedPath}${suffix}`;
+    if (window.location.hash !== nextHash) {
+      history.replaceState(null, "", nextHash);
+    }
+  }
+
+  showToast(message) {
+    if (!this.dom.toastRegion) return;
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = message;
+    this.dom.toastRegion.appendChild(toast);
+    window.setTimeout(() => {
+      toast.remove();
+    }, 2400);
+  }
+
+  async copyText(text, label) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand("copy");
+        helper.remove();
+      }
+      this.showToast(`Copied ${label}: ${text}`);
+    } catch (_) {
+      this.showToast(`Unable to copy ${label}`);
+    }
+  }
+
+  navigateTo(path, options = {}) {
+    const {
+      pushHistory = true,
+      updateHash = true,
+      preselectId = null,
+      preserveSearch = false
+    } = options;
+
+    if (!this.fs[path]) return;
+
+    this.state.currentPath = path;
+    this.state.selectedId = preselectId;
+
+    if (!preserveSearch) {
+      this.state.searchQuery = "";
+      if (this.dom.searchInput) this.dom.searchInput.value = "";
+    }
+
+    if (pushHistory) {
+      this.state.history = this.state.history.slice(0, this.state.historyIndex + 1);
+      if (this.state.history[this.state.history.length - 1] !== path) {
+        this.state.history.push(path);
+        this.state.historyIndex = this.state.history.length - 1;
+      }
+    }
+
+    this.render();
+    if (updateHash) this.syncHash();
+  }
+
+  goBack() {
+    if (this.state.historyIndex > 0) {
+      this.state.historyIndex -= 1;
+      this.navigateTo(this.state.history[this.state.historyIndex], {
+        pushHistory: false
+      });
+    }
+  }
+
+  goForward() {
+    if (this.state.historyIndex < this.state.history.length - 1) {
+      this.state.historyIndex += 1;
+      this.navigateTo(this.state.history[this.state.historyIndex], {
+        pushHistory: false
+      });
+    }
+  }
+
+  goUp() {
+    const parent = this.fs[this.state.currentPath]?.parent;
+    if (parent) {
+      this.navigateTo(parent);
+    }
+  }
+
+  getVisibleItems() {
+    const q = this.state.searchQuery.trim().toLowerCase();
+    if (!q) {
+      return this.fs[this.state.currentPath].items.map((item) => ({
+        ...item,
+        _folderPath: this.state.currentPath,
+        _folderName: this.fs[this.state.currentPath].name
+      }));
+    }
+
+    const terms = q.split(/\s+/).filter(Boolean);
+    const pool = this.state.globalSearch
+      ? this.searchIndex
+      : this.searchIndex.filter((entry) => entry._folderPath === this.state.currentPath);
+
+    return pool.filter((entry) => terms.every((term) => entry._corpus.includes(term)));
+  }
+
+  render() {
+    this.updateNavButtons();
+    this.updateSidebarActive();
+    this.renderBreadcrumbs();
+    const visibleItems = this.renderTiles();
+    const selected =
+      visibleItems.find((i) => i.id === this.state.selectedId) ||
+      this.searchIndex.find((i) => i.id === this.state.selectedId) ||
+      null;
+
+    if (selected) {
+      this.renderInspector(selected);
+    } else {
+      this.renderEmptyInspector();
+    }
+  }
+
+  updateNavButtons() {
+    if (this.dom.backBtn) {
+      this.dom.backBtn.disabled = this.state.historyIndex <= 0;
+    }
+    if (this.dom.forwardBtn) {
+      this.dom.forwardBtn.disabled =
+        this.state.historyIndex >= this.state.history.length - 1;
+    }
+    if (this.dom.upBtn) {
+      this.dom.upBtn.disabled = !this.fs[this.state.currentPath]?.parent;
+    }
+  }
+
+  updateSidebarActive() {
+    const activePath = this.state.currentPath;
+    this.dom.navItems.forEach((btn) => {
+      const target = btn.dataset.path;
+      const isMatch =
+        target === "root"
+          ? activePath === "root"
+          : activePath === target || activePath.startsWith(`${target}/`);
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-current", isMatch ? "page" : "false");
+    });
+  }
+
+  renderBreadcrumbs() {
+    if (!this.dom.breadcrumbs) return;
+    const parts = this.state.currentPath.split("/");
+    let acc = "";
+
+    this.dom.breadcrumbs.innerHTML = parts
+      .map((part, idx) => {
+        acc = idx === 0 ? part : `${acc}/${part}`;
+        const label = escapeHtml(this.fs[acc]?.name || part);
+        const isLast = idx === parts.length - 1;
+        return `
+          <button
+            type="button"
+            class="crumb ${isLast ? "current" : ""}"
+            data-path="${escapeHtml(acc)}"
+            ${isLast ? 'aria-current="location"' : ""}
+          >${label}</button>
+          ${!isLast ? '<span class="crumb-sep" aria-hidden="true">/</span>' : ""}
+        `;
+      })
+      .join("");
+
+    if (this.dom.statusPath) {
+      const q = this.state.searchQuery.trim();
+      const base = `~/${this.state.currentPath.replace(/^root/, "Gmkr542")}`;
+      this.dom.statusPath.textContent = q ? `${base} [filter: "${q}"]` : base;
+    }
+  }
+
+  renderTiles() {
+    if (!this.dom.tileGrid) return [];
+    const folder = this.fs[this.state.currentPath];
+    const q = this.state.searchQuery.trim();
+    const isGlobalQuery = Boolean(q && this.state.globalSearch);
+
+    if (this.dom.folderTitle) {
+      this.dom.folderTitle.textContent = isGlobalQuery
+        ? `Search Results for "${q}"`
+        : folder.name;
+    }
+
+    if (this.dom.searchBadge) {
+      this.dom.searchBadge.hidden = !isGlobalQuery;
+    }
+
+    const items = this.getVisibleItems();
+
+    if (this.dom.itemCount) {
+      this.dom.itemCount.textContent = `${items.length} item${items.length === 1 ? "" : "s"}`;
+    }
+
+    if (items.length === 0) {
+      this.dom.tileGrid.innerHTML = `
+        <div class="empty-state">
+          <h3>No matching files or folders</h3>
+          <p>No items matched "${escapeHtml(q)}". Try another keyword or clear the active filter.</p>
+          <button type="button" class="btn btn-secondary" id="clearFilterBtn">Clear Filter</button>
         </div>
+      `;
+      return items;
+    }
+
+    this.dom.tileGrid.innerHTML = items
+      .map((item) => {
+        const isSelected = this.state.selectedId === item.id;
+        const showLocation = isGlobalQuery && item._folderPath !== this.state.currentPath;
+        const locationLabel = `~/${item._folderPath.replace(/^root/, "Gmkr542")}`;
+
+        return `
+          <div
+            class="tile ${isSelected ? "selected" : ""}"
+            data-id="${escapeHtml(item.id)}"
+            data-folder="${escapeHtml(item._folderPath)}"
+            role="option"
+            aria-selected="${isSelected ? "true" : "false"}"
+            tabindex="0"
+          >
+            <div>
+              <div class="tile-top">
+                <span class="tile-kind ${item.type === "folder" ? "is-folder" : ""}">[${escapeHtml(item.kindLabel)}]</span>
+                <span class="tile-badge ${item.live ? "live" : ""}">${escapeHtml(item.badge)}</span>
+              </div>
+              <div class="tile-title">${escapeHtml(item.title)}</div>
+              <div class="tile-subtitle">${escapeHtml(item.subtitle)}</div>
+              ${showLocation ? `<div class="tile-location">${escapeHtml(locationLabel)}</div>` : ""}
+            </div>
+            ${
+              Array.isArray(item.tags) && item.tags.length > 0
+                ? `<div class="tile-tags">${item.tags
+                    .slice(0, 3)
+                    .map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`)
+                    .join("")}</div>`
+                : ""
+            }
+          </div>
+        `;
+      })
+      .join("");
+
+    return items;
+  }
+
+  renderEmptyInspector() {
+    if (!this.dom.inspectorPanel) return;
+    this.dom.inspectorPanel.innerHTML = `
+      <div class="inspector-empty">
+        <h3>Select a File or Folder</h3>
+        <p>Click any tile to inspect details, or double-click folders to explore inside.</p>
+      </div>
+    `;
+  }
+
+  renderInspector(item) {
+    if (!this.dom.inspectorPanel) return;
+    const liveUrl = sanitizeUrl(item.liveUrl);
+    const githubUrl = sanitizeUrl(item.githubUrl);
+
+    this.dom.inspectorPanel.innerHTML = `
+      <div class="inspector-header">
+        <div class="inspector-title">${escapeHtml(item.title)}</div>
+        <div class="inspector-type">${escapeHtml(item.type.toUpperCase())} &bull; ${escapeHtml(item.badge)}</div>
+      </div>
+
+      <p class="inspector-desc">${escapeHtml(item.description || item.subtitle)}</p>
+
+      ${
+        Array.isArray(item.highlights) && item.highlights.length > 0
+          ? `
+        <div class="inspector-section">
+          <h4>Key Highlights</h4>
+          <ul class="bullet-list">
+            ${item.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+          </ul>
+        </div>`
+          : ""
+      }
+
+      ${
+        Array.isArray(item.tags) && item.tags.length > 0
+          ? `
+        <div class="inspector-section">
+          <h4>Tech Stack</h4>
+          <div class="chip-wrap">
+            ${item.tags.map((t) => `<span class="chip">${escapeHtml(t)}</span>`).join("")}
+          </div>
+        </div>`
+          : ""
+      }
+
+      <div class="inspector-actions">
         ${
-          item.tags
-            ? `<div class="tile-tags">${item.tags
-                .slice(0, 3)
-                .map((t) => `<span class="mini-tag">${t}</span>`)
-                .join("")}</div>`
+          item.type === "folder" && item.targetPath
+            ? `<button type="button" class="btn btn-primary" data-open-folder="${escapeHtml(item.targetPath)}">Open Folder &#8594;</button>`
+            : ""
+        }
+        ${
+          liveUrl
+            ? `<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Live App &#8599;</a>`
+            : ""
+        }
+        ${
+          githubUrl
+            ? `<a href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View GitHub Source &#8599;</a>`
             : ""
         }
       </div>
-    `
-    )
-    .join("");
+    `;
+  }
 
-  tileGrid.querySelectorAll(".tile").forEach((tileEl) => {
-    const item = filtered.find((i) => i.id === tileEl.dataset.id);
+  selectItem(item) {
+    if (!item) return;
+    this.state.selectedId = item.id;
+    this.render();
+    this.syncHash();
+  }
 
-    tileEl.addEventListener("click", () => {
-      selectedItem = item;
-      renderTiles(searchInput ? searchInput.value : "");
-      renderInspector(item);
+  bindEvents() {
+    this.dom.backBtn?.addEventListener("click", () => this.goBack());
+    this.dom.forwardBtn?.addEventListener("click", () => this.goForward());
+    this.dom.upBtn?.addEventListener("click", () => this.goUp());
+
+    this.dom.themeToggleBtn?.addEventListener("click", () => {
+      const next = this.state.theme === "dark" ? "light" : "dark";
+      this.applyTheme(next);
+      this.showToast(`Switched to ${next} theme`);
     });
 
-    tileEl.addEventListener("dblclick", () => {
-      if (item.type === "folder" && item.targetPath) {
-        navigateTo(item.targetPath);
+    this.dom.globalSearchToggle?.addEventListener("change", (e) => {
+      this.state.globalSearch = Boolean(e.target.checked);
+      this.render();
+    });
+
+    this.dom.searchInput?.addEventListener("input", (e) => {
+      this.state.searchQuery = e.target.value;
+      this.render();
+    });
+
+    this.dom.breadcrumbs?.addEventListener("click", (e) => {
+      const crumb = e.target.closest(".crumb");
+      if (crumb && !crumb.classList.contains("current") && crumb.dataset.path) {
+        this.navigateTo(crumb.dataset.path);
       }
     });
 
-    tileEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        if (item.type === "folder" && item.targetPath) {
-          navigateTo(item.targetPath);
+    this.dom.tileGrid?.addEventListener("click", (e) => {
+      if (e.target.closest("#clearFilterBtn")) {
+        this.state.searchQuery = "";
+        if (this.dom.searchInput) this.dom.searchInput.value = "";
+        this.render();
+        return;
+      }
+      const tileEl = e.target.closest(".tile");
+      if (!tileEl) return;
+      const item = this.searchIndex.find((entry) => entry.id === tileEl.dataset.id);
+      if (item) {
+        this.selectItem(item);
+      }
+    });
+
+    this.dom.tileGrid?.addEventListener("dblclick", (e) => {
+      const tileEl = e.target.closest(".tile");
+      if (!tileEl) return;
+      const item = this.searchIndex.find((entry) => entry.id === tileEl.dataset.id);
+      if (!item) return;
+      if (item.type === "folder" && item.targetPath) {
+        this.navigateTo(item.targetPath);
+      } else if (item._folderPath && item._folderPath !== this.state.currentPath) {
+        this.navigateTo(item._folderPath, { preselectId: item.id });
+      }
+    });
+
+    this.dom.tileGrid?.addEventListener("keydown", (e) => {
+      const tileEl = e.target.closest(".tile");
+      if (!tileEl) return;
+      const tiles = Array.from(this.dom.tileGrid.querySelectorAll(".tile"));
+      const currentIndex = tiles.indexOf(tileEl);
+
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        const item = this.searchIndex.find((entry) => entry.id === tileEl.dataset.id);
+        if (!item) return;
+        if (e.key === "Enter" && item.type === "folder" && item.targetPath) {
+          this.navigateTo(item.targetPath);
         } else {
-          selectedItem = item;
-          renderTiles(searchInput ? searchInput.value : "");
-          renderInspector(item);
+          this.selectItem(item);
+        }
+        return;
+      }
+
+      if (["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)) {
+        e.preventDefault();
+        const delta = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1;
+        const nextIndex = (currentIndex + delta + tiles.length) % tiles.length;
+        const nextTile = tiles[nextIndex];
+        if (nextTile) {
+          nextTile.focus();
+          const nextItem = this.searchIndex.find((entry) => entry.id === nextTile.dataset.id);
+          if (nextItem) this.selectItem(nextItem);
         }
       }
     });
-  });
-}
 
-function renderEmptyInspector() {
-  if (!inspectorPanel) return;
-  inspectorPanel.innerHTML = `
-    <div class="inspector-empty">
-      <h3>Select a File or Folder</h3>
-      <p>Click any tile to inspect details, or double-click folders to explore inside.</p>
-    </div>
-  `;
-}
-
-function renderInspector(item) {
-  if (!inspectorPanel) return;
-  inspectorPanel.innerHTML = `
-    <div class="inspector-header">
-      <div class="inspector-title">${item.title}</div>
-      <div class="inspector-type">${item.type.toUpperCase()} • ${item.badge}</div>
-    </div>
-
-    <p class="inspector-desc">${item.description || item.subtitle}</p>
-
-    ${
-      item.highlights
-        ? `
-      <div class="inspector-section">
-        <h4>Key Highlights</h4>
-        <ul class="bullet-list">
-          ${item.highlights.map((h) => `<li>${h}</li>`).join("")}
-        </ul>
-      </div>`
-        : ""
-    }
-
-    ${
-      item.tags
-        ? `
-      <div class="inspector-section">
-        <h4>Tech Stack</h4>
-        <div class="chip-wrap">
-          ${item.tags.map((t) => `<span class="chip">${t}</span>`).join("")}
-        </div>
-      </div>`
-        : ""
-    }
-
-    <div class="inspector-actions">
-      ${
-        item.type === "folder" && item.targetPath
-          ? `<button type="button" class="btn btn-primary" id="openFolderAction">Open Folder &#8594;</button>`
-          : ""
+    this.dom.inspectorPanel?.addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-open-folder]");
+      if (openBtn) {
+        this.navigateTo(openBtn.dataset.openFolder);
       }
-      ${
-        item.liveUrl
-          ? `<a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Live App ↗</a>`
-          : ""
-      }
-      ${
-        item.githubUrl
-          ? `<a href="${item.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View GitHub Source ↗</a>`
-          : ""
-      }
-    </div>
-  `;
+    });
 
-  const openBtn = document.getElementById("openFolderAction");
-  if (openBtn) {
-    openBtn.addEventListener("click", () => navigateTo(item.targetPath));
+    this.dom.navItems.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.path) this.navigateTo(btn.dataset.path);
+      });
+    });
+
+    this.dom.openResumeBtn?.addEventListener("click", () => {
+      this.navigateTo("root", { preselectId: "resume-file" });
+    });
+
+    this.dom.copyButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const value = btn.dataset.copy;
+        const label = value && value.includes("@") ? "email" : "phone";
+        if (value) this.copyText(value, label);
+      });
+    });
+
+    window.addEventListener("hashchange", () => {
+      const parsed = this.parseHash();
+      if (parsed) {
+        this.navigateTo(parsed.path, {
+          pushHistory: false,
+          updateHash: false,
+          preselectId: parsed.itemId
+        });
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const targetTag = document.activeElement?.tagName;
+      const isTyping = targetTag === "INPUT" || targetTag === "TEXTAREA";
+
+      if (e.key === "/" && !isTyping) {
+        e.preventDefault();
+        this.dom.searchInput?.focus();
+        this.dom.searchInput?.select();
+        return;
+      }
+
+      if (e.key === "Escape") {
+        if (this.state.searchQuery) {
+          this.state.searchQuery = "";
+          if (this.dom.searchInput) this.dom.searchInput.value = "";
+          this.render();
+        } else if (isTyping) {
+          document.activeElement.blur();
+        }
+        return;
+      }
+
+      if (e.altKey && e.key === "ArrowLeft") {
+        e.preventDefault();
+        this.goBack();
+      } else if (e.altKey && e.key === "ArrowRight") {
+        e.preventDefault();
+        this.goForward();
+      } else if (e.key === "Backspace" && !isTyping) {
+        e.preventDefault();
+        this.goUp();
+      }
+    });
   }
 }
 
-if (backBtn) {
-  backBtn.addEventListener("click", () => {
-    if (historyStack.length > 1) {
-      historyStack.pop();
-      navigateTo(historyStack[historyStack.length - 1], false);
-    }
-  });
-}
-
-if (upBtn) {
-  upBtn.addEventListener("click", () => {
-    const parent = FILE_SYSTEM[currentPath].parent;
-    if (parent) navigateTo(parent);
-  });
-}
-
-if (searchInput) {
-  searchInput.addEventListener("input", (e) => {
-    renderTiles(e.target.value);
-  });
-}
-
-document.querySelectorAll(".nav-item").forEach((btn) => {
-  btn.addEventListener("click", () => navigateTo(btn.dataset.path));
+document.addEventListener("DOMContentLoaded", () => {
+  const explorer = new DeveloperOSExplorer(FILE_SYSTEM);
+  explorer.init();
 });
-
-const openResumeBtn = document.getElementById("openResumeBtn");
-if (openResumeBtn) {
-  openResumeBtn.addEventListener("click", () => {
-    navigateTo("root");
-    const resume = FILE_SYSTEM.root.items.find((i) => i.id === "resume-file");
-    selectedItem = resume;
-    renderTiles();
-    renderInspector(resume);
-  });
-}
-
-navigateTo("root", false);

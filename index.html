@@ -1,118 +1,196 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
   <title>Gangi Reddy Malli Karjuna Reddy (@Gmkr542) — Developer OS Portfolio</title>
   <meta
     name="description"
-    content="Interactive tile-based file and folder explorer portfolio of Gangi Reddy Malli Karjuna Reddy — B.Tech CSE Graduate, Full-Stack & AI Engineer."
+    content="Interactive Developer OS file and folder explorer portfolio of Gangi Reddy Malli Karjuna Reddy — B.Tech CSE, Full-Stack & AI Engineer."
   />
-  <meta property="og:title" content="Gangi Reddy Malli Karjuna Reddy — Developer Portfolio" />
-  <meta property="og:description" content="Explore projects (Factygo, Chatly, BugFalse), technical skills, education, and resume in an interactive file explorer." />
+  <meta property="og:title" content="Gangi Reddy Malli Karjuna Reddy — Developer OS Portfolio" />
+  <meta
+    property="og:description"
+    content="Explore production-deployed AI & full-stack apps (Factygo, Chatly, BugFalse), technical skills, education, and resume."
+  />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a href="#tileGrid" class="skip-link">Skip to file explorer</a>
+
   <header class="live-deployments-bar" aria-label="Live Project Deployments">
     <div class="bar-left">
-      <span class="live-dot"></span>
-      <span>~/Gmkr542/live-deployments</span>
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="bar-path">~/Gmkr542/live-deployments</span>
     </div>
-    <nav class="bar-links">
-      <a href="https://factygo-web.onrender.com/" target="_blank" rel="noopener noreferrer">Factygo ↗</a>
-      <a href="https://chatly-vc54.onrender.com/" target="_blank" rel="noopener noreferrer">Chatly ↗</a>
-      <a href="https://bugfalse.github.io/" target="_blank" rel="noopener noreferrer">BugFalse ↗</a>
-      <a href="https://github.com/Gmkr542" target="_blank" rel="noopener noreferrer" class="github-link">GitHub (@Gmkr542) ↗</a>
+    <nav class="bar-links" aria-label="Deployed Applications">
+      <a href="https://factygo-web.onrender.com/" target="_blank" rel="noopener noreferrer">Factygo <span aria-hidden="true">↗</span></a>
+      <a href="https://chatly-vc54.onrender.com/" target="_blank" rel="noopener noreferrer">Chatly <span aria-hidden="true">↗</span></a>
+      <a href="https://bugfalse.github.io/" target="_blank" rel="noopener noreferrer">BugFalse <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Gmkr542" target="_blank" rel="noopener noreferrer" class="github-link">GitHub (@Gmkr542) <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
   <div class="app-shell">
-    <aside class="profile-sidebar">
+    <aside class="profile-sidebar" aria-label="Developer Profile and Directory Shortcuts">
       <section class="profile-card">
-        <div class="status-badge">
-          <span class="status-dot"></span>
-          <span>Open to Software &amp; AI Roles</span>
+        <div class="profile-top-row">
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to Software &amp; AI Roles</span>
+          </div>
+          <button
+            id="themeToggleBtn"
+            type="button"
+            class="icon-btn theme-btn"
+            title="Toggle color theme"
+            aria-label="Toggle color theme"
+          >
+            <span id="themeIcon" aria-hidden="true">&#9788;</span>
+          </button>
         </div>
 
-        <div class="avatar-ring">
+        <div class="avatar-ring" aria-hidden="true">
           <div class="avatar">GR</div>
         </div>
 
         <h1 class="dev-name">Gangi Reddy Malli Karjuna Reddy</h1>
-        <p class="dev-handle">@Gmkr542 • B.Tech CSE (2022–2026)</p>
+        <p class="dev-handle">@Gmkr542 &bull; B.Tech CSE (JNTUA)</p>
         <p class="dev-bio">
-          Computer Science and Engineering graduate building full-stack web apps, modular FastAPI backends, and hallucination-resistant AI workflows with structured JSON outputs.
+          Computer Science and Engineering developer building full-stack web apps, modular FastAPI backends, and deterministic AI workflows with structured JSON outputs.
         </p>
 
-        <div class="meta-list">
+        <dl class="meta-list">
           <div class="meta-item">
-            <span class="meta-label">Location</span>
-            <span>Tadipatri, Andhra Pradesh, India</span>
+            <dt class="meta-label">Location</dt>
+            <dd>Tadipatri, Andhra Pradesh, India</dd>
           </div>
           <div class="meta-item">
-            <span class="meta-label">College</span>
-            <span>Tadipatri Engineering College (JNTUA)</span>
+            <dt class="meta-label">College</dt>
+            <dd>Tadipatri Engineering College (JNTUA)</dd>
           </div>
           <div class="meta-item">
-            <span class="meta-label">Email</span>
-            <a href="mailto:gmkrs2003@gmail.com">gmkrs2003@gmail.com</a>
+            <dt class="meta-label">Email</dt>
+            <dd>
+              <div class="copy-row">
+                <a href="mailto:gmkrs2003@gmail.com">gmkrs2003@gmail.com</a>
+                <button
+                  type="button"
+                  class="copy-chip"
+                  data-copy="gmkrs2003@gmail.com"
+                  aria-label="Copy email address"
+                  title="Copy email"
+                >
+                  Copy
+                </button>
+              </div>
+            </dd>
           </div>
           <div class="meta-item">
-            <span class="meta-label">Phone</span>
-            <a href="tel:+919392476668">+91 9392476668</a>
+            <dt class="meta-label">Phone</dt>
+            <dd>
+              <div class="copy-row">
+                <a href="tel:+919392476668">+91 9392476668</a>
+                <button
+                  type="button"
+                  class="copy-chip"
+                  data-copy="+919392476668"
+                  aria-label="Copy phone number"
+                  title="Copy phone"
+                >
+                  Copy
+                </button>
+              </div>
+            </dd>
           </div>
-        </div>
+        </dl>
 
         <div class="quick-links">
-          <a href="https://github.com/Gmkr542" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Profile ↗</a>
+          <a href="https://github.com/Gmkr542" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Profile <span aria-hidden="true">↗</span></a>
           <button id="openResumeBtn" type="button" class="btn btn-secondary">Inspect Resume</button>
         </div>
       </section>
 
       <nav class="quick-nav" aria-label="Directory Quick Access">
         <div class="nav-title">QUICK ACCESS</div>
-        <button type="button" class="nav-item active" data-path="root">Home Directory</button>
-        <button type="button" class="nav-item" data-path="root/projects">Projects (3)</button>
-        <button type="button" class="nav-item" data-path="root/skills">Technical Skills</button>
-        <button type="button" class="nav-item" data-path="root/education">Education</button>
-        <button type="button" class="nav-item" data-path="root/achievements">Certifications &amp; Awards</button>
+        <button type="button" class="nav-item active" data-path="root">
+          <span>Home Directory</span>
+          <span class="nav-count">5</span>
+        </button>
+        <button type="button" class="nav-item" data-path="root/projects">
+          <span>Projects</span>
+          <span class="nav-count">3</span>
+        </button>
+        <button type="button" class="nav-item" data-path="root/skills">
+          <span>Technical Skills</span>
+          <span class="nav-count">6</span>
+        </button>
+        <button type="button" class="nav-item" data-path="root/education">
+          <span>Education</span>
+          <span class="nav-count">3</span>
+        </button>
+        <button type="button" class="nav-item" data-path="root/achievements">
+          <span>Certifications &amp; Awards</span>
+          <span class="nav-count">4</span>
+        </button>
       </nav>
     </aside>
 
     <main class="explorer-window">
       <div class="explorer-toolbar">
-        <div class="nav-controls">
-          <button id="backBtn" type="button" class="icon-btn" title="Back" disabled>&#8592;</button>
-          <button id="upBtn" type="button" class="icon-btn" title="Up one level" disabled>&#8593;</button>
+        <div class="nav-controls" role="group" aria-label="History and Directory Navigation">
+          <button id="backBtn" type="button" class="icon-btn" title="Back (Alt + Left)" aria-label="Navigate back" disabled>&#8592;</button>
+          <button id="forwardBtn" type="button" class="icon-btn" title="Forward (Alt + Right)" aria-label="Navigate forward" disabled>&#8594;</button>
+          <button id="upBtn" type="button" class="icon-btn" title="Up one level (Backspace)" aria-label="Navigate up one directory" disabled>&#8593;</button>
         </div>
 
-        <div id="breadcrumbs" class="breadcrumbs" aria-label="Breadcrumb navigation"></div>
+        <nav id="breadcrumbs" class="breadcrumbs" aria-label="Breadcrumb navigation"></nav>
 
-        <div class="search-box">
-          <input type="search" id="searchInput" placeholder="Filter tiles, stacks, files..." aria-label="Filter files and folders" />
+        <div class="toolbar-actions">
+          <label class="scope-toggle" title="Search across all directories or current folder only">
+            <input type="checkbox" id="globalSearchToggle" checked />
+            <span>Global</span>
+          </label>
+          <div class="search-box">
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Filter or press / to search..."
+              aria-label="Filter files and folders"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+          </div>
         </div>
       </div>
 
       <div class="explorer-body">
-        <section class="tile-viewport">
+        <section class="tile-viewport" aria-labelledby="folderTitle">
           <div class="section-header">
-            <h2 id="folderTitle">Home Directory</h2>
-            <span id="itemCount" class="item-count">5 items</span>
+            <div class="section-title-group">
+              <h2 id="folderTitle">Home Directory</h2>
+              <span id="searchBadge" class="search-badge" hidden>Global Search</span>
+            </div>
+            <span id="itemCount" class="item-count" aria-live="polite">5 items</span>
           </div>
-          <div id="tileGrid" class="tile-grid" role="list"></div>
+          <div id="tileGrid" class="tile-grid" role="listbox" aria-label="Directory contents"></div>
         </section>
 
-        <aside id="inspectorPanel" class="inspector-panel" aria-live="polite"></aside>
+        <aside id="inspectorPanel" class="inspector-panel" aria-label="Item Details Inspector" aria-live="polite"></aside>
       </div>
 
       <footer class="status-bar">
         <span id="statusPath">~/Gmkr542</span>
-        <span>Click to inspect • Double-click folders to open</span>
+        <span class="status-hints">Arrows: Navigate &bull; Enter: Open/Inspect &bull; /: Search &bull; Esc: Clear</span>
       </footer>
     </main>
   </div>
 
-  <script src="script.js"></script>
+  <div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
