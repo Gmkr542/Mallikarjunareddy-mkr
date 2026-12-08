@@ -6,10 +6,11 @@ const PORTFOLIO_DATA = {
     name: "Gangi Reddy Malli Karjuna Reddy",
     role: "Software & AI Developer • @Gmkr542",
     availability: "Open to Software & AI Roles",
-    tagline:
-      "Full-stack web developer & AI engineer building modular FastAPI backends, React apps, and deterministic LLM workflows.",
+    sidebarTagline:
+      "B.Tech CSE • Building deterministic AI workflows, modular FastAPI backends & React apps.",
+    heroHeadline: "Full-Stack & AI Engineer Building Deterministic LLM Systems",
     bio:
-      "Computer Science and Engineering developer experienced in Python, FastAPI, React, REST APIs, PostgreSQL, Supabase, and Groq LLM services with validated structured JSON outputs and deterministic scoring.",
+      "Computer Science and Engineering developer experienced in Python, FastAPI, React, REST APIs, PostgreSQL, Supabase, and Groq LLM services with validated structured JSON outputs and deterministic fallback scoring.",
     location: "Tadipatri, Andhra Pradesh, India",
     college: "Tadipatri Engineering College (JNTUA)",
     email: "gmkrs2003@gmail.com",
@@ -21,7 +22,7 @@ const PORTFOLIO_DATA = {
         degree: "B.Tech in Computer Science & Engineering",
         institution: "Tadipatri Engineering College (Affiliated to JNTUA)",
         period: "2022 – 2026",
-        details: "Core Focus: Data Structures & Algorithms, Cloud Computing, Full-Stack & AI Systems"
+        details: "Data Structures & Algorithms, Cloud Computing, Full-Stack & AI Systems"
       },
       {
         degree: "Intermediate (MPC)",
@@ -325,29 +326,42 @@ class ProfileExplorerApp {
 
   renderSidebar() {
     if (this.dom.sidebarTagline) {
-      this.dom.sidebarTagline.textContent = this.data.personal.tagline;
+      this.dom.sidebarTagline.textContent = this.data.personal.sidebarTagline;
     }
 
     if (this.dom.sidebarProjectsList) {
       this.dom.sidebarProjectsList.innerHTML = this.data.projects
-        .map(
-          (proj) => `
-          <li>
-            <button
-              type="button"
-              class="project-nav-btn"
-              data-view="project"
-              data-id="${escapeHtml(proj.id)}"
-            >
-              <span>
-                <span class="project-nav-title">${escapeHtml(proj.title)}</span>
-                <span class="project-nav-sub">${escapeHtml(proj.subtitle)}</span>
-              </span>
-              <span class="project-nav-arrow" aria-hidden="true">&#8594;</span>
-            </button>
-          </li>
-        `
-        )
+        .map((proj) => {
+          const liveHref = sanitizeUrl(proj.liveUrl);
+          return `
+            <li class="project-nav-item" data-project-row="${escapeHtml(proj.id)}">
+              <button
+                type="button"
+                class="project-nav-btn"
+                data-view="project"
+                data-id="${escapeHtml(proj.id)}"
+              >
+                <span>
+                  <span class="project-nav-title">${escapeHtml(proj.title)}</span>
+                  <span class="project-nav-sub">${escapeHtml(proj.subtitle)}</span>
+                </span>
+                <span class="project-nav-arrow" aria-hidden="true">&#8594;</span>
+              </button>
+              ${
+                liveHref
+                  ? `<a
+                      href="${escapeHtml(liveHref)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="project-ext-link"
+                      title="Launch ${escapeHtml(proj.title)} live"
+                      aria-label="Launch ${escapeHtml(proj.title)} in new tab"
+                    >&#8599;</a>`
+                  : ""
+              }
+            </li>
+          `;
+        })
         .join("");
     }
 
@@ -450,11 +464,12 @@ class ProfileExplorerApp {
       this.dom.overviewBtn.setAttribute("aria-current", isOverview ? "page" : "false");
     }
 
-    document.querySelectorAll(".project-nav-btn").forEach((btn) => {
+    document.querySelectorAll(".project-nav-item").forEach((row) => {
       const active =
-        this.state.viewType === "project" && btn.dataset.id === this.state.activeId;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-current", active ? "true" : "false");
+        this.state.viewType === "project" && row.dataset.projectRow === this.state.activeId;
+      row.classList.toggle("active", active);
+      const btn = row.querySelector(".project-nav-btn");
+      if (btn) btn.setAttribute("aria-current", active ? "true" : "false");
     });
 
     document.querySelectorAll(".skill-word-btn").forEach((btn) => {
@@ -495,8 +510,8 @@ class ProfileExplorerApp {
     this.dom.mainCanvas.innerHTML = `
       <div class="canvas-container">
         <section class="hero-card">
-          <div class="eyebrow">Personal Profile</div>
-          <h2 class="hero-title">${escapeHtml(p.name)}</h2>
+          <div class="eyebrow">Personal Overview</div>
+          <h2 class="hero-title">${escapeHtml(p.heroHeadline)}</h2>
           <p class="hero-subtitle">${escapeHtml(p.bio)}</p>
           <div class="hero-actions">
             ${
@@ -505,6 +520,7 @@ class ProfileExplorerApp {
                 : ""
             }
             <button type="button" class="btn btn-secondary" data-view="project" data-id="factygo">Explore Projects &#8594;</button>
+            <button type="button" class="btn btn-secondary" id="printOverviewBtn">Print / Save PDF</button>
           </div>
         </section>
 
@@ -540,42 +556,44 @@ class ProfileExplorerApp {
           </div>
         </section>
 
-        <section class="detail-card">
-          <h3 class="section-heading">Education</h3>
-          <div class="timeline-list">
-            ${p.education
-              .map(
-                (edu) => `
-                <div class="timeline-item">
-                  <div class="timeline-head">
-                    <span class="timeline-title">${escapeHtml(edu.degree)}</span>
-                    <span class="timeline-badge">${escapeHtml(edu.period)}</span>
+        <div class="overview-two-col">
+          <section class="detail-card">
+            <h3 class="section-heading">Education</h3>
+            <div class="timeline-list">
+              ${p.education
+                .map(
+                  (edu) => `
+                  <div class="timeline-item">
+                    <div class="timeline-head">
+                      <span class="timeline-title">${escapeHtml(edu.degree)}</span>
+                      <span class="timeline-badge">${escapeHtml(edu.period)}</span>
+                    </div>
+                    <p class="timeline-sub">${escapeHtml(edu.institution)} &bull; ${escapeHtml(edu.details)}</p>
                   </div>
-                  <p class="timeline-sub">${escapeHtml(edu.institution)} &bull; ${escapeHtml(edu.details)}</p>
-                </div>
-              `
-              )
-              .join("")}
-          </div>
-        </section>
+                `
+                )
+                .join("")}
+            </div>
+          </section>
 
-        <section class="detail-card">
-          <h3 class="section-heading">Certifications &amp; Milestones</h3>
-          <div class="timeline-list">
-            ${p.achievements
-              .map(
-                (ach) => `
-                <div class="timeline-item">
-                  <div class="timeline-head">
-                    <span class="timeline-title">${escapeHtml(ach.title)}</span>
+          <section class="detail-card">
+            <h3 class="section-heading">Certifications &amp; Milestones</h3>
+            <div class="timeline-list">
+              ${p.achievements
+                .map(
+                  (ach) => `
+                  <div class="timeline-item">
+                    <div class="timeline-head">
+                      <span class="timeline-title">${escapeHtml(ach.title)}</span>
+                    </div>
+                    <p class="timeline-sub">${escapeHtml(ach.subtitle)}</p>
                   </div>
-                  <p class="timeline-sub">${escapeHtml(ach.subtitle)}</p>
-                </div>
-              `
-              )
-              .join("")}
-          </div>
-        </section>
+                `
+                )
+                .join("")}
+            </div>
+          </section>
+        </div>
       </div>
     `;
   }
@@ -588,7 +606,7 @@ class ProfileExplorerApp {
     this.dom.mainCanvas.innerHTML = `
       <div class="canvas-container">
         <div class="top-nav-crumb">
-          <button type="button" class="back-btn" data-view="overview">&#8592; Back to Personal Details</button>
+          <button type="button" class="back-btn" data-view="overview">&#8592; Back to Personal Overview</button>
           <span class="timeline-badge live">${escapeHtml(project.status)}</span>
         </div>
 
@@ -644,7 +662,7 @@ class ProfileExplorerApp {
     this.dom.mainCanvas.innerHTML = `
       <div class="canvas-container">
         <div class="top-nav-crumb">
-          <button type="button" class="back-btn" data-view="overview">&#8592; Back to Personal Details</button>
+          <button type="button" class="back-btn" data-view="overview">&#8592; Back to Personal Overview</button>
           <span class="timeline-badge">${escapeHtml(skill.category)}</span>
         </div>
 
@@ -704,6 +722,11 @@ class ProfileExplorerApp {
     });
 
     document.addEventListener("click", (e) => {
+      if (e.target.closest("#printOverviewBtn")) {
+        window.print();
+        return;
+      }
+
       const navTrigger = e.target.closest("[data-view]");
       if (navTrigger) {
         const view = navTrigger.dataset.view;
