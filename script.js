@@ -6,29 +6,29 @@ const FILE_SYSTEM = {
       {
         id: "projects",
         type: "folder",
-        icon: "📁",
+        kindLabel: "DIR",
         title: "Projects",
         subtitle: "3 Live Full-Stack & AI Apps",
         badge: "3 items",
         targetPath: "root/projects",
         description:
-          "Production-deployed full-stack web apps and modular AI systems built with FastAPI, React, Next.js, Supabase, and Groq LLM pipelines."
+          "Production-deployed full-stack web applications and modular AI systems built with FastAPI, React, Next.js, Supabase, and Groq LLM pipelines."
       },
       {
         id: "skills",
         type: "folder",
-        icon: "🛠️",
+        kindLabel: "DIR",
         title: "Technical Skills",
         subtitle: "Languages, AI/LLM, Backend & Cloud",
         badge: "6 modules",
         targetPath: "root/skills",
         description:
-          "Core engineering stack covering Python, JavaScript, FastAPI, React, PostgreSQL with Row-Level Security, and Groq LLM integrations."
+          "Core engineering stack covering Python, JavaScript (ES6+), FastAPI, React, PostgreSQL with Row-Level Security, and Groq LLM integrations."
       },
       {
         id: "education",
         type: "folder",
-        icon: "🎓",
+        kindLabel: "DIR",
         title: "Education",
         subtitle: "B.Tech CSE • JNTUA (2022–2026)",
         badge: "3 records",
@@ -39,7 +39,7 @@ const FILE_SYSTEM = {
       {
         id: "achievements",
         type: "folder",
-        icon: "🏆",
+        kindLabel: "DIR",
         title: "Certifications & Awards",
         subtitle: "NPTEL, Hackathon, 50+ DSA",
         badge: "4 items",
@@ -50,19 +50,20 @@ const FILE_SYSTEM = {
       {
         id: "resume-file",
         type: "file",
-        icon: "📄",
+        kindLabel: "PDF",
         title: "Resume_GangiReddy.pdf",
         subtitle: "Software & AI Developer CV",
-        badge: "PDF",
+        badge: "CV",
         description:
           "Computer Science and Engineering graduate (2022–2026) experienced in Python, FastAPI, React, REST APIs, PostgreSQL, Supabase, and Groq LLM services with structured JSON outputs.",
         highlights: [
+          "Name: Gangi Reddy Malli Karjuna Reddy",
+          "Education: B.Tech CSE, Tadipatri Engineering College (JNTUA), 2022–2026",
+          "Contact: gmkrs2003@gmail.com | +91 9392476668",
           "Location: Tadipatri, Andhra Pradesh, India",
-          "Email: gmkrs2003@gmail.com | Phone: +91 9392476668",
-          "GitHub: github.com/Gmkr542",
-          "Focus: Maintainable, well-tested full-stack & AI engineering"
+          "GitHub: github.com/Gmkr542"
         ],
-        tags: ["Python", "FastAPI", "React", "Supabase", "Groq API", "Docker"],
+        tags: ["Python", "FastAPI", "React", "Supabase", "Groq API", "PostgreSQL", "Docker"],
         githubUrl: "https://github.com/Gmkr542"
       }
     ]
@@ -75,7 +76,7 @@ const FILE_SYSTEM = {
       {
         id: "factygo",
         type: "folder",
-        icon: "🔍",
+        kindLabel: "APP",
         title: "Factygo",
         subtitle: "Evidence-First AI Investigation Workspace",
         badge: "LIVE",
@@ -95,7 +96,7 @@ const FILE_SYSTEM = {
       {
         id: "chatly",
         type: "folder",
-        icon: "💬",
+        kindLabel: "APP",
         title: "Chatly",
         subtitle: "Connect and Share — Realtime Social App",
         badge: "LIVE",
@@ -115,7 +116,7 @@ const FILE_SYSTEM = {
       {
         id: "bugfalse",
         type: "folder",
-        icon: "🐞",
+        kindLabel: "APP",
         title: "BugFalse — ErrorHunter",
         subtitle: "AI-Powered Developer Debugging Workspace",
         badge: "LIVE",
@@ -142,10 +143,10 @@ const FILE_SYSTEM = {
       {
         id: "factygo-overview",
         type: "file",
-        icon: "📘",
+        kindLabel: "DOC",
         title: "README.md",
         subtitle: "Evidence Over Assumption Architecture",
-        badge: "DOC",
+        badge: "MD",
         description:
           "Factygo investigates claims and audits AI outputs against live primary sources with capped confidence scoring.",
         highlights: [
@@ -160,10 +161,10 @@ const FILE_SYSTEM = {
       {
         id: "factygo-services",
         type: "file",
-        icon: "⚙️",
+        kindLabel: "PY",
         title: "backend/app/services/",
         subtitle: "Modular Investigation Engine",
-        badge: "PY",
+        badge: "CODE",
         description:
           "Core backend pipeline organized into independent, testable Python modules.",
         highlights: [
@@ -185,10 +186,10 @@ const FILE_SYSTEM = {
       {
         id: "chatly-overview",
         type: "file",
-        icon: "📘",
+        kindLabel: "DOC",
         title: "README.md",
         subtitle: "Social Feed & Realtime Messaging",
-        badge: "DOC",
+        badge: "MD",
         description:
           "Full-featured social media and group messaging platform powered by React, Vite, and Supabase.",
         highlights: [
@@ -203,10 +204,10 @@ const FILE_SYSTEM = {
       {
         id: "chatly-db",
         type: "file",
-        icon: "🗄️",
+        kindLabel: "SQL",
         title: "supabase/migrations/",
         subtitle: "PostgreSQL Schema & RLS Policies",
-        badge: "SQL",
+        badge: "DB",
         description:
           "Database security hardening and incremental schema migrations.",
         highlights: [
@@ -228,10 +229,10 @@ const FILE_SYSTEM = {
       {
         id: "bugfalse-overview",
         type: "file",
-        icon: "📘",
+        kindLabel: "DOC",
         title: "README.md",
         subtitle: "ErrorHunter AI Debugging Workflow",
-        badge: "DOC",
+        badge: "MD",
         description:
           "Turns confusing Python errors into actionable fixes with structured explanations and improved code.",
         highlights: [
@@ -253,184 +254,188 @@ const FILE_SYSTEM = {
       {
         id: "skill-lang",
         type: "file",
-        icon: "💻",
+        kindLabel: "JSON",
         title: "Languages.json",
-subtitle: "Python, JavaScript (ES6+), SQL, C",
-badge: "CORE",
-description:
-"Primary programming languages used across backend APIs, frontend interfaces, and database queries.",
-tags: ["Python", "JavaScript (ES6+)", "SQL", "C"]
-},
-{
-id: "skill-ai",
-type: "file",
-icon: "🤖",
-title: "AI_and_LLM.json",
-subtitle: "Groq API, Structured JSON, LangChain",
-badge: "AI",
-description:
-"Building reliable LLM pipelines with schema validation and deterministic fallbacks.",
-tags: [
-"Groq API",
-"Prompt Engineering",
-"Structured JSON Outputs",
-"Output Validation",
-"LangChain"
-]
-},
-{
-id: "skill-backend",
-type: "file",
-icon: "🔌",
-title: "Backend_APIs.json",
-subtitle: "FastAPI, Pydantic, Node.js, Supabase",
-badge: "API",
-description:
-"Designing modular REST APIs, realtime backends, and authentication workflows.",
-tags: ["FastAPI", "Pydantic", "Node.js", "Express.js", "REST APIs", "Supabase"]
-},
-{
-id: "skill-frontend",
-type: "file",
-icon: "🎨",
-title: "Frontend_UI.json",
-subtitle: "React.js, Vite, HTML5, CSS3",
-badge: "UI",
-description:
-"Creating clean, responsive, component-driven web interfaces.",
-tags: ["React.js", "Vite", "HTML5", "CSS3", "Bootstrap", "Responsive Layouts"]
-},
-{
-id: "skill-db",
-type: "file",
-icon: "🗃️",
-title: "Databases.json",
-subtitle: "PostgreSQL, MongoDB, RLS",
-badge: "DB",
-description:
-"Relational and document data modeling with Row-Level Security enforcement.",
-tags: ["PostgreSQL", "SQL", "MongoDB", "Row-Level Security (RLS)"]
-},
-{
-id: "skill-devops",
-type: "file",
-icon: "🚀",
-title: "DevOps_and_Tools.json",
-subtitle: "Docker, GitHub Actions, pytest, Render",
-badge: "OPS",
-description:
-"Automated testing, containerization, version control, and cloud deployment.",
-tags: [
-"pytest",
-"Git",
-"GitHub",
-"GitHub Actions",
-"Docker",
-"Postman",
-"Linux CLI",
-"Render"
-]
-}
-]
-},
-"root/education": {
-name: "Education",
-parent: "root",
-items: [
-{
-id: "edu-btech",
-type: "file",
-icon: "🎓",
-title: "BTech_CSE.edu",
-subtitle: "Tadipatri Engineering College (JNTUA)",
-badge: "2022–2026",
-description:
-"Bachelor of Technology in Computer Science and Engineering.",
-highlights: [
-"Institution: Tadipatri Engineering College (Affiliated to JNTUA)",
-"Duration: 2022 – 2026",
-"Key Focus: Data Structures, Cloud Computing, Full-Stack & AI Systems"
-]
-},
-{
-id: "edu-inter",
-type: "file",
-icon: "🏫",
-title: "Intermediate_MPC.edu",
-subtitle: "Narayana Junior College, Anantapur",
-badge: "2019–2021",
-description:
-"Higher Secondary Education in Mathematics, Physics, and Chemistry (MPC).",
-highlights: [
-"Institution: Narayana Junior College, Anantapur",
-"Duration: 2019 – 2021"
-]
-},
-{
-id: "edu-ssc",
-type: "file",
-icon: "📘",
-title: "Secondary_SSC.edu",
-subtitle: "Narayana E-Techno School, Tadipatri",
-badge: "2018–2019",
-description: "Secondary School Certificate (10th Grade).",
-highlights: [
-"Institution: Narayana E-Techno School, Tadipatri",
-"Duration: 2018 – 2019"
-]
-}
-]
-},
-"root/achievements": {
-name: "Certifications & Achievements",
-parent: "root",
-items: [
-{
-id: "cert-nptel",
-type: "file",
-icon: "☁️",
-title: "NPTEL_Cloud_Computing.cert",
-subtitle: "Cloud Architecture & Virtualization",
-badge: "CERT",
-description:
-"Completed NPTEL certification covering cloud architecture, virtualization, and distributed systems."
-},
-{
-id: "ach-hackathon",
-type: "file",
-icon: "⚡",
-title: "InterCollege_Hackathon.log",
-subtitle: "Collaboration Web Portal Prototype",
-badge: "EVENT",
-description:
-"Built an interactive web portal prototype for inter-college student collaboration and project sharing."
-},
-{
-id: "ach-dsa",
-type: "file",
-icon: "🧩",
-title: "DSA_Problem_Solving.stats",
-subtitle: "50+ Problems on LeetCode & HackerRank",
-badge: "50+",
-description:
-"Solved 50+ data structures and algorithm challenges across LeetCode and HackerRank."
-},
-{
-id: "ach-oss",
-type: "file",
-icon: "🌐",
-title: "Open_Source_Workflows.git",
-subtitle: "GitHub Deployments & CI/CD",
-badge: "GIT",
-description:
-"Building and deploying full-stack web and AI projects on GitHub using branching, PRs, and GitHub Actions."
-}
-]
-}
+        subtitle: "Python, JavaScript (ES6+), SQL, C",
+        badge: "CORE",
+        description:
+          "Primary programming languages used across backend APIs, frontend interfaces, and database queries.",
+        tags: ["Python", "JavaScript (ES6+)", "SQL", "C"]
+      },
+      {
+        id: "skill-ai",
+        type: "file",
+        kindLabel: "JSON",
+        title: "AI_and_LLM.json",
+        subtitle: "Groq API, Structured JSON, LangChain",
+        badge: "AI",
+        description:
+          "Building reliable LLM pipelines with schema validation and deterministic fallbacks.",
+        tags: [
+          "Groq API",
+          "Prompt Engineering",
+          "Structured JSON Outputs",
+          "Output Validation",
+          "LangChain"
+        ]
+      },
+      {
+        id: "skill-backend",
+        type: "file",
+        kindLabel: "JSON",
+        title: "Backend_APIs.json",
+        subtitle: "FastAPI, Pydantic, Node.js, Supabase",
+        badge: "API",
+        description:
+          "Designing modular REST APIs, realtime backends, and authentication workflows.",
+        tags: ["FastAPI", "Pydantic", "Node.js", "Express.js", "REST APIs", "Supabase"]
+      },
+      {
+        id: "skill-frontend",
+        type: "file",
+        kindLabel: "JSON",
+        title: "Frontend_UI.json",
+        subtitle: "React.js, Vite, HTML5, CSS3",
+        badge: "UI",
+        description:
+          "Creating clean, responsive, component-driven web interfaces.",
+        tags: ["React.js", "Vite", "HTML5", "CSS3", "Bootstrap", "Responsive Layouts"]
+      },
+      {
+        id: "skill-db",
+        type: "file",
+        kindLabel: "JSON",
+        title: "Databases.json",
+        subtitle: "PostgreSQL, MongoDB, RLS",
+        badge: "DB",
+        description:
+          "Relational and document data modeling with Row-Level Security enforcement.",
+        tags: ["PostgreSQL", "SQL", "MongoDB", "Row-Level Security (RLS)"]
+      },
+      {
+        id: "skill-devops",
+        type: "file",
+        kindLabel: "JSON",
+        title: "DevOps_and_Tools.json",
+        subtitle: "Docker, GitHub Actions, pytest, Render",
+        badge: "OPS",
+        description:
+          "Automated testing, containerization, version control, and cloud deployment.",
+        tags: [
+          "pytest",
+          "Git",
+          "GitHub",
+          "GitHub Actions",
+          "Docker",
+          "Postman",
+          "Linux CLI",
+          "Render"
+        ]
+      }
+    ]
+  },
+
+  "root/education": {
+    name: "Education",
+    parent: "root",
+    items: [
+      {
+        id: "edu-btech",
+        type: "file",
+        kindLabel: "EDU",
+        title: "BTech_CSE.edu",
+        subtitle: "Tadipatri Engineering College (JNTUA)",
+        badge: "2022–2026",
+        description:
+          "Bachelor of Technology in Computer Science and Engineering.",
+        highlights: [
+          "Institution: Tadipatri Engineering College (Affiliated to JNTUA)",
+          "Duration: 2022 – 2026",
+          "Key Focus: Data Structures, Cloud Computing, Full-Stack & AI Systems"
+        ]
+      },
+      {
+        id: "edu-inter",
+        type: "file",
+        kindLabel: "EDU",
+        title: "Intermediate_MPC.edu",
+        subtitle: "Narayana Junior College, Anantapur",
+        badge: "2019–2021",
+        description:
+          "Higher Secondary Education in Mathematics, Physics, and Chemistry (MPC).",
+        highlights: [
+          "Institution: Narayana Junior College, Anantapur",
+          "Duration: 2019 – 2021"
+        ]
+      },
+      {
+        id: "edu-ssc",
+        type: "file",
+        kindLabel: "EDU",
+        title: "Secondary_SSC.edu",
+        subtitle: "Narayana E-Techno School, Tadipatri",
+        badge: "2018–2019",
+        description: "Secondary School Certificate (10th Grade).",
+        highlights: [
+          "Institution: Narayana E-Techno School, Tadipatri",
+          "Duration: 2018 – 2019"
+        ]
+      }
+    ]
+  },
+
+  "root/achievements": {
+    name: "Certifications & Achievements",
+    parent: "root",
+    items: [
+      {
+        id: "cert-nptel",
+        type: "file",
+        kindLabel: "CERT",
+        title: "NPTEL_Cloud_Computing.cert",
+        subtitle: "Cloud Architecture & Virtualization",
+        badge: "NPTEL",
+        description:
+          "Completed NPTEL certification covering cloud architecture, virtualization, and distributed systems."
+      },
+      {
+        id: "ach-hackathon",
+        type: "file",
+        kindLabel: "LOG",
+        title: "InterCollege_Hackathon.log",
+        subtitle: "Collaboration Web Portal Prototype",
+        badge: "EVENT",
+        description:
+          "Built an interactive web portal prototype for inter-college student collaboration and project sharing."
+      },
+      {
+        id: "ach-dsa",
+        type: "file",
+        kindLabel: "STAT",
+        title: "DSA_Problem_Solving.stats",
+        subtitle: "50+ Problems on LeetCode & HackerRank",
+        badge: "50+",
+        description:
+          "Solved 50+ data structures and algorithm challenges across LeetCode and HackerRank."
+      },
+      {
+        id: "ach-oss",
+        type: "file",
+        kindLabel: "GIT",
+        title: "Open_Source_Workflows.git",
+        subtitle: "GitHub Deployments & CI/CD",
+        badge: "OSS",
+        description:
+          "Building and deploying full-stack web and AI projects on GitHub using branching, PRs, and GitHub Actions."
+      }
+    ]
+  }
 };
+
 let currentPath = "root";
 let historyStack = ["root"];
 let selectedItem = null;
+
 const tileGrid = document.getElementById("tileGrid");
 const breadcrumbs = document.getElementById("breadcrumbs");
 const folderTitle = document.getElementById("folderTitle");
@@ -440,235 +445,242 @@ const inspectorPanel = document.getElementById("inspectorPanel");
 const searchInput = document.getElementById("searchInput");
 const backBtn = document.getElementById("backBtn");
 const upBtn = document.getElementById("upBtn");
+
 function navigateTo(path, pushHistory = true) {
-if (!FILE_SYSTEM[path]) return;
-currentPath = path;
-selectedItem = null;
-if (searchInput) searchInput.value = "";
-if (pushHistory && historyStack[historyStack.length - 1] !== path) {
-historyStack.push(path);
+  if (!FILE_SYSTEM[path]) return;
+  currentPath = path;
+  selectedItem = null;
+  if (searchInput) searchInput.value = "";
+
+  if (pushHistory && historyStack[historyStack.length - 1] !== path) {
+    historyStack.push(path);
+  }
+
+  updateNavButtons();
+  updateSidebarActive();
+  renderBreadcrumbs();
+  renderTiles();
+  renderEmptyInspector();
 }
-updateNavButtons();
-updateSidebarActive();
-renderBreadcrumbs();
-renderTiles();
-renderEmptyInspector();
-}
+
 function updateNavButtons() {
-if (backBtn) backBtn.disabled = historyStack.length <= 1;
-if (upBtn) upBtn.disabled = !FILE_SYSTEM[currentPath].parent;
+  if (backBtn) backBtn.disabled = historyStack.length <= 1;
+  if (upBtn) upBtn.disabled = !FILE_SYSTEM[currentPath].parent;
 }
+
 function updateSidebarActive() {
-document.querySelectorAll(".nav-item").forEach((btn) => {
-const target = btn.dataset.path;
-btn.classList.toggle(
-"active",
-currentPath === target || currentPath.startsWith(target + "/")
-);
-});
+  document.querySelectorAll(".nav-item").forEach((btn) => {
+    const target = btn.dataset.path;
+    btn.classList.toggle(
+      "active",
+      currentPath === target || currentPath.startsWith(target + "/")
+    );
+  });
 }
+
 function renderBreadcrumbs() {
-if (!breadcrumbs) return;
-const parts = currentPath.split("/");
-let acc = "";
-breadcrumbs.innerHTML = parts
-.map((part, idx) => {
-acc = idx === 0 ? part : ${acc}/${part};
-const label = FILE_SYSTEM[acc]?.name || part;
-const isLast = idx === parts.length - 1;
-return <span class="crumb ${isLast ? "current" : ""}" data-path="${acc}">${label}</span> ${!isLast ? "<span>/</span>" : ""};
-})
-.join("");
-breadcrumbs.querySelectorAll(".crumb").forEach((el) => {
-el.addEventListener("click", () => navigateTo(el.dataset.path));
-});
-if (statusPath) {
-statusPath.textContent = ~/${currentPath.replace("root", "Gmkr542")};
+  if (!breadcrumbs) return;
+  const parts = currentPath.split("/");
+  let acc = "";
+  breadcrumbs.innerHTML = parts
+    .map((part, idx) => {
+      acc = idx === 0 ? part : `${acc}/${part}`;
+      const label = FILE_SYSTEM[acc]?.name || part;
+      const isLast = idx === parts.length - 1;
+      return `
+        <span class="crumb ${isLast ? "current" : ""}" data-path="${acc}">${label}</span>
+        ${!isLast ? "<span>/</span>" : ""}
+      `;
+    })
+    .join("");
+
+  breadcrumbs.querySelectorAll(".crumb").forEach((el) => {
+    el.addEventListener("click", () => navigateTo(el.dataset.path));
+  });
+
+  if (statusPath) {
+    statusPath.textContent = `~/${currentPath.replace("root", "Gmkr542")}`;
+  }
 }
-}
+
 function renderTiles(filterQuery = "") {
-if (!tileGrid) return;
-const folder = FILE_SYSTEM[currentPath];
-if (folderTitle) folderTitle.textContent = folder.name;
-const q = filterQuery.trim().toLowerCase();
-const filtered = folder.items.filter((item) => {
-if (!q) return true;
-const tagText = (item.tags || []).join(" ").toLowerCase();
-return (
-item.title.toLowerCase().includes(q) ||
-item.subtitle.toLowerCase().includes(q) ||
-tagText.includes(q)
-);
-});
-if (itemCount) {
-itemCount.textContent = ${filtered.length} item${filtered.length === 1 ? "" : "s"};
+  if (!tileGrid) return;
+  const folder = FILE_SYSTEM[currentPath];
+  if (folderTitle) folderTitle.textContent = folder.name;
+
+  const q = filterQuery.trim().toLowerCase();
+  const filtered = folder.items.filter((item) => {
+    if (!q) return true;
+    const tagText = (item.tags || []).join(" ").toLowerCase();
+    return (
+      item.title.toLowerCase().includes(q) ||
+      item.subtitle.toLowerCase().includes(q) ||
+      tagText.includes(q)
+    );
+  });
+
+  if (itemCount) {
+    itemCount.textContent = `${filtered.length} item${filtered.length === 1 ? "" : "s"}`;
+  }
+
+  tileGrid.innerHTML = filtered
+    .map(
+      (item) => `
+      <div class="tile ${selectedItem?.id === item.id ? "selected" : ""}" data-id="${item.id}" role="listitem" tabindex="0">
+        <div>
+          <div class="tile-top">
+            <span class="tile-kind ${item.type === "folder" ? "is-folder" : ""}">[${item.kindLabel}]</span>
+            <span class="tile-badge ${item.live ? "live" : ""}">${item.badge}</span>
+          </div>
+          <div class="tile-title">${item.title}</div>
+          <div class="tile-subtitle">${item.subtitle}</div>
+        </div>
+        ${
+          item.tags
+            ? `<div class="tile-tags">${item.tags
+                .slice(0, 3)
+                .map((t) => `<span class="mini-tag">${t}</span>`)
+                .join("")}</div>`
+            : ""
+        }
+      </div>
+    `
+    )
+    .join("");
+
+  tileGrid.querySelectorAll(".tile").forEach((tileEl) => {
+    const item = filtered.find((i) => i.id === tileEl.dataset.id);
+
+    tileEl.addEventListener("click", () => {
+      selectedItem = item;
+      renderTiles(searchInput ? searchInput.value : "");
+      renderInspector(item);
+    });
+
+    tileEl.addEventListener("dblclick", () => {
+      if (item.type === "folder" && item.targetPath) {
+        navigateTo(item.targetPath);
+      }
+    });
+
+    tileEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        if (item.type === "folder" && item.targetPath) {
+          navigateTo(item.targetPath);
+        } else {
+          selectedItem = item;
+          renderTiles(searchInput ? searchInput.value : "");
+          renderInspector(item);
+        }
+      }
+    });
+  });
 }
-tileGrid.innerHTML = filtered
-.map(
-(item) => <div class="tile ${selectedItem?.id === item.id ? "selected" : ""}" data-id="${item.id}"> <div> <div class="tile-top"> <span class="tile-icon">${item.icon}</span> <span class="tile-badge ${item.live ? "live" : ""}">${item.badge}</span> </div> <div class="tile-title">${item.title}</div> <div class="tile-subtitle">${item.subtitle}</div> </div> ${ item.tags ?${item.tags
-.slice(0, 3)
-.map((t) => <span class="mini-tag">${t}</span>)
-.join("")}: "" } </div>
-)
-.join("");
-tileGrid.querySelectorAll(".tile").forEach((tileEl) => {
-const item = filtered.find((i) => i.id === tileEl.dataset.id);
-tileEl.addEventListener("click", () => {
-selectedItem = item;
-renderTiles(searchInput ? searchInput.value : "");
-renderInspector(item);
-});
-tileEl.addEventListener("dblclick", () => {
-if (item.type === "folder" && item.targetPath) {
-navigateTo(item.targetPath);
-}
-});
-});
-}
+
 function renderEmptyInspector() {
-if (!inspectorPanel) return;
-inspectorPanel.innerHTML = `
-
-🗂️
-Select a File or Folder
-Click any tile to inspect details, or double-click folders to explore inside.
-`;
+  if (!inspectorPanel) return;
+  inspectorPanel.innerHTML = `
+    <div class="inspector-empty">
+      <h3>Select a File or Folder</h3>
+      <p>Click any tile to inspect details, or double-click folders to explore inside.</p>
+    </div>
+  `;
 }
+
 function renderInspector(item) {
-if (!inspectorPanel) return;
-inspectorPanel.innerHTML = `
+  if (!inspectorPanel) return;
+  inspectorPanel.innerHTML = `
+    <div class="inspector-header">
+      <div class="inspector-title">${item.title}</div>
+      <div class="inspector-type">${item.type.toUpperCase()} • ${item.badge}</div>
+    </div>
 
-${item.icon}
+    <p class="inspector-desc">${item.description || item.subtitle}</p>
 
-${item.title}
-${item.type.toUpperCase()} • ${item.badge}
+    ${
+      item.highlights
+        ? `
+      <div class="inspector-section">
+        <h4>Key Highlights</h4>
+        <ul class="bullet-list">
+          ${item.highlights.map((h) => `<li>${h}</li>`).join("")}
+        </ul>
+      </div>`
+        : ""
+    }
 
-${item.description || item.subtitle}
-${
-item.highlights
-? `
+    ${
+      item.tags
+        ? `
+      <div class="inspector-section">
+        <h4>Tech Stack</h4>
+        <div class="chip-wrap">
+          ${item.tags.map((t) => `<span class="chip">${t}</span>`).join("")}
+        </div>
+      </div>`
+        : ""
+    }
 
-Key Highlights
-{item.highlights.map((h) => `<li>{h}`).join("")}
-`
-: ""
-}
-${
-item.tags
-? <div class="inspector-section"> <h4>Tech Stack</h4> <div class="chip-wrap"> ${item.tags.map((t) =>${t}).join("")} </div> </div>
-: ""
-}
-${
-item.type === "folder" && item.targetPath
-? <button class="btn btn-primary" id="openFolderAction">Open Folder →</button>
-: ""
-}
-${
-item.liveUrl
-? <a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Live App ↗</a>
-: ""
-}
-${
-item.githubUrl
-? <a href="${item.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View GitHub Source ↗</a>
-: ""
+    <div class="inspector-actions">
+      ${
+        item.type === "folder" && item.targetPath
+          ? `<button type="button" class="btn btn-primary" id="openFolderAction">Open Folder &#8594;</button>`
+          : ""
+      }
+      ${
+        item.liveUrl
+          ? `<a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Live App ↗</a>`
+          : ""
+      }
+      ${
+        item.githubUrl
+          ? `<a href="${item.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View GitHub Source ↗</a>`
+          : ""
+      }
+    </div>
+  `;
+
+  const openBtn = document.getElementById("openFolderAction");
+  if (openBtn) {
+    openBtn.addEventListener("click", () => navigateTo(item.targetPath));
+  }
 }
 
-`;
-const openBtn = document.getElementById("openFolderAction");
-if (openBtn) {
-openBtn.addEventListener("click", () => navigateTo(item.targetPath));
-}
-}
 if (backBtn) {
-backBtn.addEventListener("click", () => {
-if (historyStack.length > 1) {
-historyStack.pop();
-navigateTo(historyStack[historyStack.length - 1], false);
+  backBtn.addEventListener("click", () => {
+    if (historyStack.length > 1) {
+      historyStack.pop();
+      navigateTo(historyStack[historyStack.length - 1], false);
+    }
+  });
 }
-});
-}
+
 if (upBtn) {
-upBtn.addEventListener("click", () => {
-const parent = FILE_SYSTEM[currentPath].parent;
-if (parent) navigateTo(parent);
-});
+  upBtn.addEventListener("click", () => {
+    const parent = FILE_SYSTEM[currentPath].parent;
+    if (parent) navigateTo(parent);
+  });
 }
+
 if (searchInput) {
-searchInput.addEventListener("input", (e) => {
-renderTiles(e.target.value);
-});
+  searchInput.addEventListener("input", (e) => {
+    renderTiles(e.target.value);
+  });
 }
+
 document.querySelectorAll(".nav-item").forEach((btn) => {
-btn.addEventListener("click", () => navigateTo(btn.dataset.path));
+  btn.addEventListener("click", () => navigateTo(btn.dataset.path));
 });
+
 const openResumeBtn = document.getElementById("openResumeBtn");
 if (openResumeBtn) {
-openResumeBtn.addEventListener("click", () => {
-navigateTo("root");
-const resume = FILE_SYSTEM.root.items.find((i) => i.id === "resume-file");
-selectedItem = resume;
-renderTiles();
-renderInspector(resume);
-});
+  openResumeBtn.addEventListener("click", () => {
+    navigateTo("root");
+    const resume = FILE_SYSTEM.root.items.find((i) => i.id === "resume-file");
+    selectedItem = resume;
+    renderTiles();
+    renderInspector(resume);
+  });
 }
+
 navigateTo("root", false);
-
-
-<div class="app-shell">
-  <aside class="profile-sidebar">
-    <div class="profile-card">
-      <div class="status-badge"><span class="status-dot"></span> Open to Software & AI Roles</div>
-      <div class="avatar-ring"><div class="avatar">GR</div></div>
-      <h1 class="dev-name">Gangi Reddy Malli Karjuna Reddy</h1>
-      <p class="dev-handle">@Gmkr542 • B.Tech CSE (2022–2026)</p>
-      <p class="dev-bio">Computer Science graduate building full-stack web apps, modular FastAPI backends, and hallucination-resistant AI workflows.</p>
-      <div class="meta-list">
-        <div class="meta-item"><span>📍</span><span>Tadipatri, Andhra Pradesh, India</span></div>
-        <div class="meta-item"><span>🎓</span><span>Tadipatri Engineering College (JNTUA)</span></div>
-        <div class="meta-item"><span>✉️</span><a href="mailto:gmkrs2003@gmail.com">gmkrs2003@gmail.com</a></div>
-        <div class="meta-item"><span>📞</span><a href="tel:+919392476668">+91 9392476668</a></div>
-      </div>
-      <div class="quick-links">
-        <a href="https://github.com/Gmkr542" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub ↗</a>
-        <button id="openResumeBtn" class="btn btn-secondary">Quick Resume</button>
-      </div>
-    </div>
-    <div class="quick-nav">
-      <div class="nav-title">QUICK ACCESS</div>
-      <button class="nav-item active" data-path="root">🏠 Home Directory</button>
-      <button class="nav-item" data-path="root/projects">📁 Projects (3)</button>
-      <button class="nav-item" data-path="root/skills">📁 Technical Skills</button>
-      <button class="nav-item" data-path="root/education">📁 Education</button>
-      <button class="nav-item" data-path="root/achievements">📁 Certifications & Awards</button>
-    </div>
-  </aside>
-
-  <main class="explorer-window">
-    <header class="explorer-toolbar">
-      <div class="nav-controls">
-        <button id="backBtn" class="icon-btn" title="Back" disabled>←</button>
-        <button id="upBtn" class="icon-btn" title="Up" disabled>↑</button>
-      </div>
-      <div id="breadcrumbs" class="breadcrumbs"></div>
-      <div class="search-box">
-        <span>🔍</span>
-        <input type="text" id="searchInput" placeholder="Filter tiles, stacks, files..." />
-      </div>
-    </header>
-    <div class="explorer-body">
-      <section class="tile-viewport">
-        <div class="section-header">
-          <h2 id="folderTitle">Home Directory</h2>
-          <span id="itemCount" class="item-count">5 items</span>
-        </div>
-        <div id="tileGrid" class="tile-grid"></div>
-      </section>
-      <aside id="inspectorPanel" class="inspector-panel"></aside>
-    </div>
-    <footer class="status-bar">
-      <span id="statusPath">~/Gmkr542</span>
-      <span>Double-click folders to open • Click files to inspect</span>
-    </footer>
-  </main>
-</div>
