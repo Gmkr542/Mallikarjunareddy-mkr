@@ -68,60 +68,9 @@
 
   <a href="#mainCanvas" class="skip-link">Skip to main content</a>
 
-  <div class="app-shell">
-    <aside class="profile-sidebar" aria-label="Personal Profile and Explorer">
-      <div class="sidebar-inner">
-        <div class="sidebar-top-row">
-          <div class="status-badge">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span id="sidebarAvailability">Open to Software &amp; AI Roles</span>
-          </div>
-          <button
-            id="themeToggleBtn"
-            type="button"
-            class="icon-btn"
-            title="Toggle Mica Glass theme"
-            aria-label="Toggle color theme"
-          >
-            <span id="themeIcon" aria-hidden="true">&#9788;</span>
-          </button>
-        </div>
-
-        <div class="profile-identity">
-          <button type="button" class="identity-home-btn" id="overviewBtn" aria-current="page">
-            <div class="avatar-ring" aria-hidden="true">
-              <div class="avatar" id="sidebarMonogram">GR</div>
-            </div>
-            <div class="identity-text">
-              <h1 class="dev-name" id="sidebarName">Gangi Reddy Malli Karjuna Reddy</h1>
-              <p class="dev-role" id="sidebarRole">Software &amp; AI Developer &bull; @Gmkr542</p>
-            </div>
-          </button>
-          <p class="dev-tagline" id="sidebarTagline"></p>
-        </div>
-
-        <nav class="sidebar-section" aria-label="Projects">
-          <div class="sidebar-section-head">
-            <h2 class="sidebar-heading">Projects</h2>
-            <span class="sidebar-hint">Click to explore</span>
-          </div>
-          <ul class="project-nav-list" id="sidebarProjectsList"></ul>
-        </nav>
-
-        <nav class="sidebar-section" aria-label="Skills">
-          <div class="sidebar-section-head">
-            <h2 class="sidebar-heading">Skills</h2>
-            <span class="sidebar-hint">Click to explore</span>
-          </div>
-          <div class="skill-word-cloud" id="sidebarSkillsList"></div>
-        </nav>
-
-        <div class="sidebar-footer">
-          <button type="button" class="btn btn-glass btn-full" id="backToOverviewFooterBtn">
-            Personal Overview
-          </button>
-        </div>
-      </div>
+  <div id="appShell" class="app-shell is-landing">
+    <aside id="profileSidebar" class="profile-sidebar" aria-label="Docked Personal Profile" aria-hidden="true">
+      <div class="sidebar-inner" id="sidebarContent"></div>
     </aside>
 
     <main id="mainCanvas" class="main-canvas" aria-live="polite"></main>

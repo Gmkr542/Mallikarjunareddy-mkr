@@ -1,22 +1,30 @@
 "use strict";
 
+const ICONS = {
+  pin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  cap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+  phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+  mail: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+  github: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>`,
+  linkedin: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>`
+};
+
 const PORTFOLIO_DATA = {
   personal: {
     monogram: "GR",
+    avatarUrl: "", // Optional: set to e.g. "avatar.jpg" to display a profile photo
     name: "Gangi Reddy Malli Karjuna Reddy",
     role: "Software & AI Developer • @Gmkr542",
     availability: "Open to Software & AI Roles",
-    sidebarTagline:
-      "B.Tech CSE • Building deterministic AI workflows, modular FastAPI backends & React apps.",
-    heroHeadline: "Full-Stack & AI Engineer Building Deterministic LLM Systems",
+    location: "Tadipatri, Andhra Pradesh",
+    latestQualification: "B.Tech CSE • Tadipatri Engineering College (JNTUA)",
     bio:
       "Computer Science and Engineering developer experienced in Python, FastAPI, React, REST APIs, PostgreSQL, Supabase, and Groq LLM services with validated structured JSON outputs and deterministic fallback scoring.",
-    location: "Tadipatri, Andhra Pradesh",
-    email: "gmkrs2003@gmail.com",
     phone: "+91 9392476668",
-    githubHandle: "github.com/Gmkr542",
+    email: "gmkrs2003@gmail.com",
+    githubLabel: "github.com/Gmkr542",
     githubUrl: "https://github.com/Gmkr542",
-    linkedinLabel: "mallikarjunareddy-g",
+    linkedinLabel: "LinkedIn Profile",
     linkedinUrl: "https://www.linkedin.com/in/mallikarjunareddy-g-245748223",
     education: [
       {
@@ -270,24 +278,20 @@ function sanitizeUrl(url) {
   return null;
 }
 
-class ProfileExplorerApp {
+class ProgressivePortfolioApp {
   constructor(data) {
     this.data = data;
     this.state = {
-      viewType: "overview",
+      viewType: "overview", // "overview" | "project" | "skill"
       activeId: null,
       theme: this.resolveInitialTheme()
     };
 
     this.dom = {
-      sidebarTagline: document.getElementById("sidebarTagline"),
-      sidebarProjectsList: document.getElementById("sidebarProjectsList"),
-      sidebarSkillsList: document.getElementById("sidebarSkillsList"),
+      appShell: document.getElementById("appShell"),
+      profileSidebar: document.getElementById("profileSidebar"),
+      sidebarContent: document.getElementById("sidebarContent"),
       mainCanvas: document.getElementById("mainCanvas"),
-      overviewBtn: document.getElementById("overviewBtn"),
-      backToOverviewFooterBtn: document.getElementById("backToOverviewFooterBtn"),
-      themeToggleBtn: document.getElementById("themeToggleBtn"),
-      themeIcon: document.getElementById("themeIcon"),
       toastRegion: document.getElementById("toastRegion")
     };
   }
@@ -307,14 +311,19 @@ class ProfileExplorerApp {
   applyTheme(theme) {
     this.state.theme = theme;
     document.documentElement.setAttribute("data-theme", theme);
-    if (this.dom.themeIcon) {
-      this.dom.themeIcon.innerHTML = theme === "dark" ? "&#9788;" : "&#9790;";
-    }
     try {
       localStorage.setItem("gmkr_portfolio_theme", theme);
     } catch (_) {
       // Ignore storage restrictions
     }
+    this.updateThemeIcons();
+  }
+
+  updateThemeIcons() {
+    const iconHtml = this.state.theme === "dark" ? "&#9788;" : "&#9790;";
+    document.querySelectorAll("[data-theme-icon]").forEach((el) => {
+      el.innerHTML = iconHtml;
+    });
   }
 
   init() {
@@ -325,61 +334,141 @@ class ProfileExplorerApp {
     this.render();
   }
 
-  renderSidebar() {
-    if (this.dom.sidebarTagline) {
-      this.dom.sidebarTagline.textContent = this.data.personal.sidebarTagline;
+  renderAvatarMarkup(personal) {
+    const safeImg = sanitizeUrl(personal.avatarUrl);
+    if (safeImg) {
+      return `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(personal.name)}" />`;
     }
+    return escapeHtml(personal.monogram);
+  }
 
-    if (this.dom.sidebarProjectsList) {
-      this.dom.sidebarProjectsList.innerHTML = this.data.projects
-        .map((proj) => {
-          const liveHref = sanitizeUrl(proj.liveUrl);
-          return `
-            <li class="project-nav-item" data-project-row="${escapeHtml(proj.id)}">
+  renderSidebar() {
+    if (!this.dom.sidebarContent) return;
+    const p = this.data.personal;
+    const githubHref = sanitizeUrl(p.githubUrl) || "#";
+    const linkedinHref = sanitizeUrl(p.linkedinUrl) || "#";
+    const iconHtml = this.state.theme === "dark" ? "&#9788;" : "&#9790;";
+
+    this.dom.sidebarContent.innerHTML = `
+      <div class="sidebar-top-row">
+        <div class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>${escapeHtml(p.availability)}</span>
+        </div>
+        <button
+          type="button"
+          class="icon-btn"
+          data-toggle-theme="true"
+          title="Toggle Mica Glass theme"
+          aria-label="Toggle color theme"
+        >
+          <span data-theme-icon="true" aria-hidden="true">${iconHtml}</span>
+        </button>
+      </div>
+
+      <div class="sidebar-profile-card">
+        <div class="sidebar-identity-row">
+          <div class="sidebar-avatar-ring" aria-hidden="true">
+            <div class="sidebar-avatar-inner">${this.renderAvatarMarkup(p)}</div>
+          </div>
+          <div>
+            <div class="sidebar-dev-name">${escapeHtml(p.name)}</div>
+            <div class="sidebar-dev-edu">${escapeHtml(p.latestQualification)}</div>
+          </div>
+        </div>
+
+        <div class="sidebar-dev-loc">
+          ${ICONS.pin}
+          <span>${escapeHtml(p.location)}</span>
+        </div>
+
+        <div class="sidebar-contact-bar" aria-label="Quick Contact Links">
+          <a href="tel:${escapeHtml(p.phone.replace(/\s+/g, ""))}" class="sidebar-contact-icon" title="Call ${escapeHtml(p.phone)}" aria-label="Call ${escapeHtml(p.phone)}">
+            ${ICONS.phone}
+            <span>Call</span>
+          </a>
+          <a href="mailto:${escapeHtml(p.email)}" class="sidebar-contact-icon" title="Email ${escapeHtml(p.email)}" aria-label="Email ${escapeHtml(p.email)}">
+            ${ICONS.mail}
+            <span>Email</span>
+          </a>
+          <a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" class="sidebar-contact-icon" title="GitHub Profile" aria-label="GitHub Profile">
+            ${ICONS.github}
+            <span>Git</span>
+          </a>
+          <a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener noreferrer" class="sidebar-contact-icon" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+            ${ICONS.linkedin}
+            <span>In</span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="sidebar-section" aria-label="Projects">
+        <div class="sidebar-section-head">
+          <h2 class="sidebar-heading">Projects</h2>
+        </div>
+        <ul class="project-nav-list">
+          ${this.data.projects
+            .map((proj) => {
+              const liveHref = sanitizeUrl(proj.liveUrl);
+              return `
+                <li class="project-nav-item" data-project-row="${escapeHtml(proj.id)}">
+                  <button
+                    type="button"
+                    class="project-nav-btn"
+                    data-view="project"
+                    data-id="${escapeHtml(proj.id)}"
+                  >
+                    <span>
+                      <span class="project-nav-title">${escapeHtml(proj.title)}</span>
+                      <span class="project-nav-sub">${escapeHtml(proj.subtitle)}</span>
+                    </span>
+                    <span class="project-nav-arrow" aria-hidden="true">&#8594;</span>
+                  </button>
+                  ${
+                    liveHref
+                      ? `<a
+                          href="${escapeHtml(liveHref)}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="project-ext-link"
+                          title="Launch ${escapeHtml(proj.title)} live"
+                          aria-label="Launch ${escapeHtml(proj.title)} in new tab"
+                        >&#8599;</a>`
+                      : ""
+                  }
+                </li>
+              `;
+            })
+            .join("")}
+        </ul>
+      </nav>
+
+      <nav class="sidebar-section" aria-label="Skills">
+        <div class="sidebar-section-head">
+          <h2 class="sidebar-heading">Currently Skilled In</h2>
+        </div>
+        <div class="skill-word-cloud">
+          ${this.data.skills
+            .map(
+              (skill) => `
               <button
                 type="button"
-                class="project-nav-btn"
-                data-view="project"
-                data-id="${escapeHtml(proj.id)}"
-              >
-                <span>
-                  <span class="project-nav-title">${escapeHtml(proj.title)}</span>
-                  <span class="project-nav-sub">${escapeHtml(proj.subtitle)}</span>
-                </span>
-                <span class="project-nav-arrow" aria-hidden="true">&#8594;</span>
-              </button>
-              ${
-                liveHref
-                  ? `<a
-                      href="${escapeHtml(liveHref)}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="project-ext-link"
-                      title="Launch ${escapeHtml(proj.title)} live"
-                      aria-label="Launch ${escapeHtml(proj.title)} in new tab"
-                    >&#8599;</a>`
-                  : ""
-              }
-            </li>
-          `;
-        })
-        .join("");
-    }
+                class="skill-word-btn"
+                data-view="skill"
+                data-id="${escapeHtml(skill.id)}"
+              >${escapeHtml(skill.name)}</button>
+            `
+            )
+            .join("")}
+        </div>
+      </nav>
 
-    if (this.dom.sidebarSkillsList) {
-      this.dom.sidebarSkillsList.innerHTML = this.data.skills
-        .map(
-          (skill) => `
-          <button
-            type="button"
-            class="skill-word-btn"
-            data-view="skill"
-            data-id="${escapeHtml(skill.id)}"
-          >${escapeHtml(skill.name)}</button>
-        `
-        )
-        .join("");
-    }
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-glass btn-full" data-view="overview">
+          &#8592; Back to Profile
+        </button>
+      </div>
+    `;
   }
 
   applyHashState() {
@@ -459,10 +548,16 @@ class ProfileExplorerApp {
     }
   }
 
-  updateSidebarActiveStates() {
-    const isOverview = this.state.viewType === "overview";
-    if (this.dom.overviewBtn) {
-      this.dom.overviewBtn.setAttribute("aria-current", isOverview ? "page" : "false");
+  updateShellModeAndSidebar() {
+    const isLanding = this.state.viewType === "overview";
+
+    if (this.dom.appShell) {
+      this.dom.appShell.classList.toggle("is-landing", isLanding);
+      this.dom.appShell.classList.toggle("is-exploring", !isLanding);
+    }
+
+    if (this.dom.profileSidebar) {
+      this.dom.profileSidebar.setAttribute("aria-hidden", isLanding ? "true" : "false");
     }
 
     document.querySelectorAll(".project-nav-item").forEach((row) => {
@@ -482,7 +577,7 @@ class ProfileExplorerApp {
   }
 
   render() {
-    this.updateSidebarActiveStates();
+    this.updateShellModeAndSidebar();
 
     if (this.state.viewType === "project") {
       const project = this.data.projects.find((p) => p.id === this.state.activeId);
@@ -500,77 +595,143 @@ class ProfileExplorerApp {
       }
     }
 
-    this.renderPersonalOverview();
+    this.renderLandingProfile();
   }
 
-  renderPersonalOverview() {
+  renderLandingProfile() {
     if (!this.dom.mainCanvas) return;
     const p = this.data.personal;
-    const githubHref = sanitizeUrl(p.githubUrl);
-    const linkedinHref = sanitizeUrl(p.linkedinUrl);
+    const githubHref = sanitizeUrl(p.githubUrl) || "#";
+    const linkedinHref = sanitizeUrl(p.linkedinUrl) || "#";
+    const iconHtml = this.state.theme === "dark" ? "&#9788;" : "&#9790;";
 
     this.dom.mainCanvas.innerHTML = `
       <div class="canvas-container">
         <section class="hero-card">
-          <div class="hero-top-split">
-            <div class="hero-copy">
-              <div class="eyebrow">Personal Overview</div>
-              <h2 class="hero-title">${escapeHtml(p.heroHeadline)}</h2>
-              <p class="hero-subtitle">${escapeHtml(p.bio)}</p>
+          <div class="landing-top-bar">
+            <div class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>${escapeHtml(p.availability)}</span>
             </div>
-            <div class="hero-actions">
-              ${
-                linkedinHref
-                  ? `<a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">LinkedIn &#8599;</a>`
-                  : ""
-              }
-              ${
-                githubHref
-                  ? `<a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub &#8599;</a>`
-                  : ""
-              }
-              <button type="button" class="btn btn-glass" data-view="project" data-id="factygo">Projects &#8594;</button>
+            <button
+              type="button"
+              class="icon-btn"
+              data-toggle-theme="true"
+              title="Toggle Mica Glass theme"
+              aria-label="Toggle color theme"
+            >
+              <span data-theme-icon="true" aria-hidden="true">${iconHtml}</span>
+            </button>
+          </div>
+
+          <div class="profile-hero-header">
+            <div class="profile-pic-frame" aria-hidden="true">
+              <div class="profile-pic-inner">${this.renderAvatarMarkup(p)}</div>
+            </div>
+            <div class="profile-headline-block">
+              <h1 class="landing-name">${escapeHtml(p.name)}</h1>
+              <div class="landing-sub-meta">
+                <span class="meta-inline-item">
+                  ${ICONS.pin}
+                  <span>${escapeHtml(p.location)}</span>
+                </span>
+                <span class="meta-inline-item">
+                  ${ICONS.cap}
+                  <span>${escapeHtml(p.latestQualification)}</span>
+                </span>
+              </div>
+              <p class="landing-bio">${escapeHtml(p.bio)}</p>
             </div>
           </div>
 
-          <div class="hero-meta-strip" aria-label="Contact and Social Details">
-            <div class="meta-cell">
-              <span class="meta-label">Location</span>
-              <div class="meta-value-row">
-                <span class="meta-value-text" title="${escapeHtml(p.location)}">${escapeHtml(p.location)}</span>
-              </div>
+          <div class="contact-pill-row" aria-label="Direct Contact and Social Profiles">
+            <div class="contact-pill">
+              <a href="tel:${escapeHtml(p.phone.replace(/\s+/g, ""))}" class="contact-pill-link">
+                ${ICONS.phone}
+                <span class="contact-pill-text">${escapeHtml(p.phone)}</span>
+              </a>
+              <button type="button" class="copy-chip" data-copy="${escapeHtml(p.phone)}" data-label="phone">Copy</button>
             </div>
 
-            <div class="meta-cell">
-              <span class="meta-label">Email</span>
-              <div class="meta-value-row">
-                <a href="mailto:${escapeHtml(p.email)}" title="${escapeHtml(p.email)}">${escapeHtml(p.email)}</a>
-                <button type="button" class="copy-chip" data-copy="${escapeHtml(p.email)}" data-label="email">Copy</button>
-              </div>
+            <div class="contact-pill">
+              <a href="mailto:${escapeHtml(p.email)}" class="contact-pill-link" title="${escapeHtml(p.email)}">
+                ${ICONS.mail}
+                <span class="contact-pill-text">${escapeHtml(p.email)}</span>
+              </a>
+              <button type="button" class="copy-chip" data-copy="${escapeHtml(p.email)}" data-label="email">Copy</button>
             </div>
 
-            <div class="meta-cell">
-              <span class="meta-label">Phone</span>
-              <div class="meta-value-row">
-                <a href="tel:${escapeHtml(p.phone.replace(/\s+/g, ""))}">${escapeHtml(p.phone)}</a>
-                <button type="button" class="copy-chip" data-copy="${escapeHtml(p.phone)}" data-label="phone">Copy</button>
-              </div>
+            <div class="contact-pill">
+              <a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" class="contact-pill-link">
+                ${ICONS.github}
+                <span class="contact-pill-text">${escapeHtml(p.githubLabel)} &#8599;</span>
+              </a>
             </div>
 
-            <div class="meta-cell">
-              <span class="meta-label">LinkedIn</span>
-              <div class="meta-value-row">
-                <a href="${escapeHtml(linkedinHref || "#")}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(p.linkedinUrl)}">${escapeHtml(p.linkedinLabel)} &#8599;</a>
-                <button type="button" class="copy-chip" data-copy="${escapeHtml(p.linkedinUrl)}" data-label="LinkedIn URL">Copy</button>
-              </div>
+            <div class="contact-pill">
+              <a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener noreferrer" class="contact-pill-link">
+                ${ICONS.linkedin}
+                <span class="contact-pill-text">${escapeHtml(p.linkedinLabel)} &#8599;</span>
+              </a>
             </div>
+          </div>
+
+          <div class="landing-skills-block">
+            <div class="block-label-row">
+              <span class="block-label">Currently Skilled In</span>
+              <span class="block-hint">Click any skill to explore</span>
+            </div>
+            <div class="skill-word-cloud">
+              ${this.data.skills
+                .map(
+                  (skill) => `
+                  <button
+                    type="button"
+                    class="skill-word-btn"
+                    data-view="skill"
+                    data-id="${escapeHtml(skill.id)}"
+                  >${escapeHtml(skill.name)}</button>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-card">
+          <div class="card-header-row">
+            <h2 class="section-heading">Featured Projects</h2>
+            <span class="section-count">Click any project to explore</span>
+          </div>
+          <div class="landing-projects-grid">
+            ${this.data.projects
+              .map(
+                (proj) => `
+                <button
+                  type="button"
+                  class="landing-project-tile"
+                  data-view="project"
+                  data-id="${escapeHtml(proj.id)}"
+                >
+                  <div>
+                    <div class="project-tile-top">
+                      <span class="project-tile-title">${escapeHtml(proj.title)}</span>
+                      <span class="timeline-badge live">${escapeHtml(proj.status)}</span>
+                    </div>
+                    <p class="project-tile-sub">${escapeHtml(proj.subtitle)}</p>
+                  </div>
+                  <span class="project-tile-cta">Explore Case Study &#8594;</span>
+                </button>
+              `
+              )
+              .join("")}
           </div>
         </section>
 
         <div class="bento-two-col">
           <section class="detail-card">
             <div class="card-header-row">
-              <h3 class="section-heading">Education</h3>
+              <h2 class="section-heading">Education</h2>
               <span class="section-count">${p.education.length} records</span>
             </div>
             <div class="timeline-list">
@@ -592,7 +753,7 @@ class ProfileExplorerApp {
 
           <section class="detail-card">
             <div class="card-header-row">
-              <h3 class="section-heading">Certifications &amp; Milestones</h3>
+              <h2 class="section-heading">Certifications &amp; Milestones</h2>
               <span class="section-count">${p.achievements.length} items</span>
             </div>
             <div class="timeline-list">
@@ -623,7 +784,7 @@ class ProfileExplorerApp {
     this.dom.mainCanvas.innerHTML = `
       <div class="canvas-container">
         <div class="top-nav-crumb">
-          <button type="button" class="back-btn" data-view="overview">&#8592; Back to Personal Overview</button>
+          <button type="button" class="back-btn" data-view="overview">&#8592; Back to Profile</button>
           <span class="timeline-badge live">${escapeHtml(project.status)}</span>
         </div>
 
@@ -691,7 +852,7 @@ class ProfileExplorerApp {
     this.dom.mainCanvas.innerHTML = `
       <div class="canvas-container">
         <div class="top-nav-crumb">
-          <button type="button" class="back-btn" data-view="overview">&#8592; Back to Personal Overview</button>
+          <button type="button" class="back-btn" data-view="overview">&#8592; Back to Profile</button>
           <span class="timeline-badge">${escapeHtml(skill.category)}</span>
         </div>
 
@@ -744,21 +905,14 @@ class ProfileExplorerApp {
   }
 
   bindEvents() {
-    this.dom.themeToggleBtn?.addEventListener("click", () => {
-      const next = this.state.theme === "dark" ? "light" : "dark";
-      this.applyTheme(next);
-      this.showToast(`Switched to ${next} glass theme`);
-    });
-
-    this.dom.overviewBtn?.addEventListener("click", () => {
-      this.navigate("overview", null);
-    });
-
-    this.dom.backToOverviewFooterBtn?.addEventListener("click", () => {
-      this.navigate("overview", null);
-    });
-
     document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-toggle-theme]")) {
+        const next = this.state.theme === "dark" ? "light" : "dark";
+        this.applyTheme(next);
+        this.showToast(`Switched to ${next} glass theme`);
+        return;
+      }
+
       const navTrigger = e.target.closest("[data-view]");
       if (navTrigger) {
         const view = navTrigger.dataset.view;
@@ -787,6 +941,6 @@ class ProfileExplorerApp {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const app = new ProfileExplorerApp(PORTFOLIO_DATA);
+  const app = new ProgressivePortfolioApp(PORTFOLIO_DATA);
   app.init();
 });

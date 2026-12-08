@@ -1,12 +1,12 @@
 :root {
   /* Windows 11 Fluent Acrylic & Mica Dark Glass Tokens */
   --bg-desktop: #070b14;
-  --glass-sidebar: rgba(15, 23, 42, 0.58);
-  --glass-card: rgba(20, 30, 52, 0.54);
-  --glass-card-elevated: rgba(30, 44, 74, 0.66);
-  --glass-tile: rgba(12, 19, 34, 0.52);
+  --glass-sidebar: rgba(15, 23, 42, 0.62);
+  --glass-card: rgba(20, 30, 52, 0.56);
+  --glass-card-elevated: rgba(30, 44, 74, 0.72);
+  --glass-tile: rgba(12, 19, 34, 0.54);
   --glass-control: rgba(255, 255, 255, 0.06);
-  --glass-control-hover: rgba(255, 255, 255, 0.12);
+  --glass-control-hover: rgba(255, 255, 255, 0.13);
 
   /* Specular Top-Edge & Frosted Rim Borders */
   --border-glass: rgba(255, 255, 255, 0.12);
@@ -35,7 +35,7 @@
 
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --sidebar-width: clamp(320px, 26vw, 375px);
+  --sidebar-width: clamp(325px, 26vw, 375px);
   --radius-window: 16px;
   --radius-card: 12px;
   --radius-sm: 8px;
@@ -44,10 +44,10 @@
 [data-theme="light"] {
   /* Windows 11 Fluent Acrylic & Mica Light Glass Tokens */
   --bg-desktop: #e6eef8;
-  --glass-sidebar: rgba(255, 255, 255, 0.66);
-  --glass-card: rgba(255, 255, 255, 0.62);
-  --glass-card-elevated: rgba(255, 255, 255, 0.82);
-  --glass-tile: rgba(248, 250, 252, 0.68);
+  --glass-sidebar: rgba(255, 255, 255, 0.68);
+  --glass-card: rgba(255, 255, 255, 0.64);
+  --glass-card-elevated: rgba(255, 255, 255, 0.85);
+  --glass-tile: rgba(248, 250, 252, 0.72);
   --glass-control: rgba(15, 23, 42, 0.05);
   --glass-control-hover: rgba(15, 23, 42, 0.1);
 
@@ -113,7 +113,7 @@ body {
   left: 12px;
 }
 
-/* Windows Bloom-Style Ambient Wallpaper Backdrop */
+/* Windows Bloom Ambient Wallpaper */
 .ambient-wallpaper {
   position: fixed;
   inset: 0;
@@ -172,7 +172,10 @@ body {
   min-height: 100vh;
 }
 
-/* Fixed Full-Screen Left Mica Glass Sidebar */
+/* =========================================================
+   STAGE 1 (LANDING): Centered Full-Body Personal Overview
+   STAGE 2 (EXPLORING): Docked Left Profile + Detail Body
+   ========================================================= */
 .profile-sidebar {
   position: fixed;
   top: 0;
@@ -184,36 +187,90 @@ body {
   backdrop-filter: var(--blur-mica);
   -webkit-backdrop-filter: var(--blur-mica);
   border-right: 1px solid var(--border-glass);
-  box-shadow: 6px 0 32px rgba(2, 6, 23, 0.25), inset -1px 0 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 6px 0 32px rgba(2, 6, 23, 0.28), inset -1px 0 0 rgba(255, 255, 255, 0.08);
   overflow-y: auto;
   z-index: 20;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
 }
 
-.sidebar-inner {
-  min-height: 100%;
-  padding: 18px 18px 20px;
+.app-shell.is-landing .profile-sidebar {
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-shell.is-exploring .profile-sidebar {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.main-canvas {
+  min-height: 100vh;
+  padding: 24px 28px 36px;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-shell.is-landing .main-canvas {
+  margin-left: 0;
+}
+
+.app-shell.is-exploring .main-canvas {
+  margin-left: var(--sidebar-width);
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.canvas-container {
+  width: 100%;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  animation: viewFadeIn 0.2s ease-out;
 }
 
-.sidebar-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.app-shell.is-landing .canvas-container {
+  max-width: 1120px;
+}
+
+.app-shell.is-exploring .canvas-container {
+  max-width: 1220px;
+}
+
+/* Shared Glass Window Surfaces */
+.hero-card,
+.detail-card {
+  background: var(--glass-card);
+  backdrop-filter: var(--blur-acrylic);
+  -webkit-backdrop-filter: var(--blur-acrylic);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-window);
+  box-shadow: var(--shadow-window);
+  padding: 22px 24px;
 }
 
 .status-badge {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.71rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--accent-emerald);
   background: var(--emerald-soft);
   border: 1px solid var(--emerald-border);
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 999px;
 }
 
@@ -226,8 +283,8 @@ body {
 }
 
 .icon-btn {
-  width: 31px;
-  height: 31px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-glass);
   background: var(--glass-control);
@@ -245,75 +302,421 @@ body {
   transform: translateY(-1px);
 }
 
-.profile-identity {
+/* =========================================================
+   LANDING PROFILE HERO (Profile Pic, Name, Location, Edu, Contact Row)
+   ========================================================= */
+.landing-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.profile-hero-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.profile-pic-frame {
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  padding: 2.5px;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo), var(--accent-violet));
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+  flex-shrink: 0;
+}
+
+.profile-pic-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 17.5px;
+  background: rgba(11, 17, 32, 0.9);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--accent-cyan);
+}
+
+[data-theme="light"] .profile-pic-inner {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.profile-pic-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-headline-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.landing-name {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.22;
+  background: linear-gradient(95deg, var(--text-primary) 55%, var(--accent-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.landing-sub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.meta-inline-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta-inline-item svg {
+  width: 15px;
+  height: 15px;
+  color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+.landing-bio {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  max-width: 82ch;
+}
+
+/* Contact & Social Icon Row (Phone, Email, GitHub, LinkedIn) */
+.contact-pill-row {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-glass);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.contact-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-tile);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-tile);
+  min-width: 0;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.contact-pill:hover {
+  border-color: var(--border-accent);
+  background: var(--glass-card-elevated);
+  transform: translateY(-1px);
+}
+
+.contact-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.81rem;
+  font-weight: 600;
+}
+
+.contact-pill-link:hover {
+  color: var(--accent-cyan);
+}
+
+.contact-pill-link svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+.contact-pill-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.copy-chip {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-glass);
+  background: var(--glass-control);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.copy-chip:hover {
+  background: var(--glass-control-hover);
+  color: var(--text-primary);
+  border-color: var(--border-accent);
+}
+
+/* Currently Skilled In Bar inside Landing Hero */
+.landing-skills-block {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-glass);
+}
+
+.block-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.block-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan);
+}
+
+.block-hint {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--text-muted);
+}
+
+.skill-word-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.skill-word-btn {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--glass-tile);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.skill-word-btn:hover {
+  border-color: var(--border-accent);
+  background: var(--glass-control-hover);
+  color: var(--accent-cyan);
+  transform: translateY(-1px);
+}
+
+.skill-word-btn.active {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  border-color: transparent;
+  color: var(--accent-contrast);
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.32);
+}
+
+/* Featured Explorable Projects Strip on Landing */
+.landing-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.landing-project-tile {
+  background: var(--glass-tile);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-tile);
+  padding: 15px 16px;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.landing-project-tile:hover {
+  border-color: var(--border-accent);
+  background: var(--glass-card-elevated);
+  transform: translateY(-2px);
+}
+
+.project-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.project-tile-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.project-tile-sub {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.42;
+}
+
+.project-tile-cta {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--accent-cyan);
+}
+
+/* =========================================================
+   DOCKED LEFT SIDEBAR (Shown when exploring Skill/Project)
+   ========================================================= */
+.sidebar-inner {
+  min-height: 100%;
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sidebar-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sidebar-profile-card {
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border-glass);
 }
 
-.identity-home-btn {
+.sidebar-identity-row {
   display: flex;
   align-items: center;
   gap: 11px;
-  width: 100%;
-  background: transparent;
-  border: none;
-  padding: 5px;
-  margin: -5px -5px 8px;
-  border-radius: var(--radius-card);
-  text-align: left;
-  cursor: pointer;
-  color: inherit;
-  transition: background-color 0.16s ease;
+  margin-bottom: 10px;
 }
 
-.identity-home-btn:hover {
-  background: var(--glass-control);
-}
-
-.avatar-ring {
+.sidebar-avatar-ring {
   width: 48px;
   height: 48px;
   border-radius: 13px;
   padding: 2px;
   background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo), var(--accent-violet));
-  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.28);
   flex-shrink: 0;
 }
 
-.avatar {
+.sidebar-avatar-inner {
   width: 100%;
   height: 100%;
   border-radius: 11px;
-  background: rgba(11, 17, 32, 0.88);
+  background: rgba(11, 17, 32, 0.9);
   display: grid;
   place-items: center;
+  overflow: hidden;
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 0.98rem;
   color: var(--accent-cyan);
 }
 
-[data-theme="light"] .avatar {
-  background: rgba(255, 255, 255, 0.92);
+[data-theme="light"] .sidebar-avatar-inner {
+  background: rgba(255, 255, 255, 0.94);
 }
 
-.dev-name {
-  font-size: 0.96rem;
+.sidebar-avatar-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sidebar-dev-name {
+  font-size: 0.95rem;
   line-height: 1.3;
   font-weight: 700;
 }
 
-.dev-role {
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
+.sidebar-dev-edu {
+  font-size: 0.72rem;
   color: var(--accent-cyan);
   margin-top: 2px;
+  font-weight: 500;
 }
 
-.dev-tagline {
-  font-size: 0.78rem;
+.sidebar-dev-loc {
+  font-size: 0.73rem;
   color: var(--text-secondary);
-  line-height: 1.45;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.sidebar-dev-loc svg {
+  width: 13px;
+  height: 13px;
+  color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+.sidebar-contact-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.sidebar-contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-tile);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.sidebar-contact-icon:hover {
+  border-color: var(--border-accent);
+  background: var(--glass-card-elevated);
+  color: var(--accent-cyan);
+}
+
+.sidebar-contact-icon svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-cyan);
 }
 
 .sidebar-section {
@@ -331,20 +734,13 @@ body {
 
 .sidebar-heading {
   font-family: var(--font-mono);
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-muted);
 }
 
-.sidebar-hint {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  color: var(--text-muted);
-}
-
-/* Acrylic Glass Project Rows */
 .project-nav-list {
   list-style: none;
   display: flex;
@@ -358,7 +754,6 @@ body {
   border-radius: var(--radius-sm);
   background: var(--glass-tile);
   border: 1px solid var(--border-glass);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
   transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
 }
@@ -372,7 +767,7 @@ body {
 .project-nav-item.active {
   border-color: var(--accent-cyan);
   background: var(--accent-soft);
-  box-shadow: 0 0 0 1px var(--border-accent), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 0 1px var(--border-accent);
 }
 
 .project-nav-btn {
@@ -391,13 +786,13 @@ body {
 }
 
 .project-nav-title {
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   font-weight: 700;
   display: block;
 }
 
 .project-nav-sub {
-  font-size: 0.71rem;
+  font-size: 0.7rem;
   color: var(--text-secondary);
   display: block;
   white-space: nowrap;
@@ -431,120 +826,14 @@ body {
   color: var(--accent-contrast);
 }
 
-/* Fluent Glass Skill Pills */
-.skill-word-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.skill-word-btn {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--glass-tile);
-  border: 1px solid var(--border-glass);
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
-}
-
-.skill-word-btn:hover {
-  border-color: var(--border-accent);
-  background: var(--glass-control-hover);
-  color: var(--accent-cyan);
-  transform: translateY(-1px);
-}
-
-.skill-word-btn.active {
-  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
-  border-color: transparent;
-  color: var(--accent-contrast);
-  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.32);
-}
-
 .sidebar-footer {
   margin-top: auto;
   padding-top: 6px;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  border: 1px solid transparent;
-  transition: filter 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-}
-
-.btn-full {
-  width: 100%;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
-  color: var(--accent-contrast);
-  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-
-.btn-primary:hover {
-  filter: brightness(1.07);
-}
-
-.btn-glass {
-  background: var(--glass-control);
-  color: var(--text-primary);
-  border-color: var(--border-glass);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.btn-glass:hover {
-  background: var(--glass-control-hover);
-  border-color: var(--border-accent);
-}
-
-/* Main Body Acrylic Glass Workspace */
-.main-canvas {
-  margin-left: var(--sidebar-width);
-  min-height: 100vh;
-  padding: 20px 24px 28px;
-  display: flex;
-  flex-direction: column;
-}
-
-@keyframes viewFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.canvas-container {
-  width: 100%;
-  max-width: 1260px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  animation: viewFadeIn 0.18s ease-out;
-}
-
+/* =========================================================
+   DETAIL VIEW & SHARED BENTO CARDS
+   ========================================================= */
 .top-nav-crumb {
   display: flex;
   align-items: center;
@@ -563,7 +852,7 @@ body {
   border: 1px solid var(--border-glass);
   box-shadow: var(--shadow-tile);
   color: var(--text-primary);
-  padding: 7px 13px;
+  padding: 7px 14px;
   border-radius: var(--radius-sm);
   font-size: 0.8rem;
   font-weight: 600;
@@ -574,18 +863,6 @@ body {
 .back-btn:hover {
   border-color: var(--border-accent);
   background: var(--glass-card-elevated);
-}
-
-/* Windows 11 Frosted Acrylic Window Cards */
-.hero-card,
-.detail-card {
-  background: var(--glass-card);
-  backdrop-filter: var(--blur-acrylic);
-  -webkit-backdrop-filter: var(--blur-acrylic);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-window);
-  box-shadow: var(--shadow-window);
-  padding: 20px 22px;
 }
 
 .hero-top-split {
@@ -636,92 +913,51 @@ body {
   padding-top: 4px;
 }
 
-/* Integrated 4-Column Contact & Social Strip */
-.hero-meta-strip {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-glass);
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.meta-cell {
-  background: var(--glass-tile);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-tile);
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 3px;
-  min-width: 0;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
-}
-
-.meta-cell:hover {
-  border-color: var(--border-accent);
-  background: var(--glass-card-elevated);
-}
-
-.meta-label {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-}
-
-.meta-value-row {
-  display: flex;
+.btn {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 6px;
-  font-size: 0.81rem;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
   font-weight: 600;
-  color: var(--text-primary);
-}
-
-.meta-value-text {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.meta-value-row a {
-  color: var(--accent-cyan);
-  text-decoration: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.meta-value-row a:hover {
-  text-decoration: underline;
-}
-
-.copy-chip {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  padding: 2px 6px;
-  border-radius: 4px;
-  border: 1px solid var(--border-glass);
-  background: var(--glass-control);
-  color: var(--text-secondary);
   cursor: pointer;
-  flex-shrink: 0;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: filter 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
 }
 
-.copy-chip:hover {
-  background: var(--glass-control-hover);
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  color: var(--accent-contrast);
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.07);
+}
+
+.btn-glass {
+  background: var(--glass-control);
   color: var(--text-primary);
+  border-color: var(--border-glass);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.btn-glass:hover {
+  background: var(--glass-control-hover);
   border-color: var(--border-accent);
 }
 
-/* Symmetrical 2-Column Acrylic Bento Grid */
 .bento-two-col {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -919,18 +1155,20 @@ body {
   }
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 1120px) {
+  .contact-pill-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .landing-projects-grid {
+    grid-template-columns: 1fr;
+  }
+
   .hero-top-split {
     flex-direction: column;
     gap: 14px;
   }
 
-  .hero-meta-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 1060px) {
   .bento-two-col {
     grid-template-columns: 1fr;
   }
@@ -945,56 +1183,28 @@ body {
     border-bottom: 1px solid var(--border-glass);
   }
 
-  .main-canvas {
+  .app-shell.is-landing .profile-sidebar {
+    display: none;
+  }
+
+  .app-shell.is-exploring .main-canvas {
     margin-left: 0;
+  }
+
+  .main-canvas {
     padding: 18px 16px 32px;
   }
 
-  .hero-meta-strip {
+  .profile-hero-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact-pill-row {
     grid-template-columns: 1fr;
   }
 
-  .hero-card,
-  .detail-card {
-    padding: 18px;
-  }
-
-  .hero-title {
-    font-size: 1.24rem;
-  }
-}
-
-@media print {
-  .ambient-wallpaper,
-  .profile-sidebar,
-  .hero-actions,
-  .copy-chip,
-  .skip-link,
-  .toast-region {
-    display: none !important;
-  }
-
-  .main-canvas {
-    margin-left: 0;
-    padding: 0;
-  }
-
-  .hero-card,
-  .detail-card,
-  .meta-cell {
-    background: #ffffff !important;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
-    border-color: #cccccc !important;
-  }
-
-  .hero-title {
-    background: none !important;
-    color: #111111 !important;
-  }
-
-  body {
-    background: #ffffff;
-    color: #111111;
+  .landing-name {
+    font-size: 1.3rem;
   }
 }
