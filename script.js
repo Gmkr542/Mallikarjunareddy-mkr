@@ -59,24 +59,6 @@ const PORTFOLIO_TILES = [
     githubUrl: "https://github.com/Gmkr542/Bugfalse"
   },
   {
-    id: "resume",
-    category: "all",
-    categoryLabel: "Resume",
-    title: "Gangi Reddy Malli Karjuna Reddy",
-    subtitle: "Software & AI Developer Curriculum Vitae",
-    badge: "CV",
-    description:
-      "Computer Science and Engineering developer experienced in Python, FastAPI, React, REST APIs, PostgreSQL, Supabase, and Groq LLM services with structured JSON outputs.",
-    highlights: [
-      "Full Name: Gangi Reddy Malli Karjuna Reddy",
-      "Degree: B.Tech in Computer Science and Engineering, Tadipatri Engineering College (JNTUA)",
-      "Email: gmkrs2003@gmail.com | Phone: +91 9392476668",
-      "Location: Tadipatri, Andhra Pradesh, India"
-    ],
-    tags: ["Python", "FastAPI", "React", "Supabase", "Groq API", "PostgreSQL", "Docker"],
-    githubUrl: "https://github.com/Gmkr542"
-  },
-  {
     id: "skill-lang",
     category: "skills",
     categoryLabel: "Skill",
@@ -302,7 +284,8 @@ class TilePortfolioApp {
       itemCount: document.getElementById("itemCount"),
       inspectorPanel: document.getElementById("inspectorPanel"),
       searchInput: document.getElementById("searchInput"),
-      openResumeBtn: document.getElementById("openResumeBtn"),
+      printResumeBtn: document.getElementById("printResumeBtn"),
+      printResumeFooterBtn: document.getElementById("printResumeFooterBtn"),
       themeToggleBtn: document.getElementById("themeToggleBtn"),
       themeIcon: document.getElementById("themeIcon"),
       toastRegion: document.getElementById("toastRegion"),
@@ -402,11 +385,11 @@ class TilePortfolioApp {
     const visibleTiles = this.renderTiles();
     const selected =
       visibleTiles.find((t) => t.id === this.state.selectedId) ||
-      this.tiles.find((t) => t.id === this.state.selectedId) ||
       visibleTiles[0] ||
       null;
 
     if (selected) {
+      this.state.selectedId = selected.id;
       this.renderInspector(selected);
     } else {
       this.renderEmptyInspector();
@@ -447,9 +430,13 @@ class TilePortfolioApp {
       return items;
     }
 
+    const activeId = items.some((t) => t.id === this.state.selectedId)
+      ? this.state.selectedId
+      : items[0].id;
+
     this.dom.tileGrid.innerHTML = items
       .map((item) => {
-        const isSelected = this.state.selectedId === item.id;
+        const isSelected = activeId === item.id;
         const liveUrl = sanitizeUrl(item.liveUrl);
         const githubUrl = sanitizeUrl(item.githubUrl);
 
@@ -577,6 +564,10 @@ class TilePortfolioApp {
       this.showToast(`Switched to ${next} theme`);
     });
 
+    const handlePrint = () => window.print();
+    this.dom.printResumeBtn?.addEventListener("click", handlePrint);
+    this.dom.printResumeFooterBtn?.addEventListener("click", handlePrint);
+
     this.dom.pillButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         if (btn.dataset.category) {
@@ -648,14 +639,6 @@ class TilePortfolioApp {
           this.selectTile(nextTile.dataset.id);
         }
       }
-    });
-
-    this.dom.openResumeBtn?.addEventListener("click", () => {
-      this.state.category = "all";
-      this.state.searchQuery = "";
-      if (this.dom.searchInput) this.dom.searchInput.value = "";
-      this.selectTile("resume");
-      this.dom.inspectorPanel?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
     this.dom.copyButtons.forEach((btn) => {
