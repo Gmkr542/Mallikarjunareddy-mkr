@@ -4,38 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark light" />
-  <title>Gangi Reddy Malli Karjuna Reddy (@Gmkr542) — Developer OS Portfolio</title>
+  <title>Gangi Reddy Malli Karjuna Reddy (@Gmkr542) — Portfolio</title>
   <meta
     name="description"
-    content="Interactive Developer OS file and folder explorer portfolio of Gangi Reddy Malli Karjuna Reddy — B.Tech CSE, Full-Stack & AI Engineer."
+    content="Interactive tile-based portfolio of Gangi Reddy Malli Karjuna Reddy — B.Tech CSE, Full-Stack & AI Engineer."
   />
-  <meta property="og:title" content="Gangi Reddy Malli Karjuna Reddy — Developer OS Portfolio" />
+  <meta property="og:title" content="Gangi Reddy Malli Karjuna Reddy — Portfolio" />
   <meta
     property="og:description"
-    content="Explore production-deployed AI & full-stack apps (Factygo, Chatly, BugFalse), technical skills, education, and resume."
+    content="Explore live projects (Factygo, Chatly, BugFalse), technical skills, education, certifications, and resume."
   />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <a href="#tileGrid" class="skip-link">Skip to file explorer</a>
-
-  <header class="live-deployments-bar" aria-label="Live Project Deployments">
-    <div class="bar-left">
-      <span class="live-dot" aria-hidden="true"></span>
-      <span class="bar-path">~/Gmkr542/live-deployments</span>
-    </div>
-    <nav class="bar-links" aria-label="Deployed Applications">
-      <a href="https://factygo-web.onrender.com/" target="_blank" rel="noopener noreferrer">Factygo <span aria-hidden="true">↗</span></a>
-      <a href="https://chatly-vc54.onrender.com/" target="_blank" rel="noopener noreferrer">Chatly <span aria-hidden="true">↗</span></a>
-      <a href="https://bugfalse.github.io/" target="_blank" rel="noopener noreferrer">BugFalse <span aria-hidden="true">↗</span></a>
-      <a href="https://github.com/Gmkr542" target="_blank" rel="noopener noreferrer" class="github-link">GitHub (@Gmkr542) <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
+  <a href="#tileGrid" class="skip-link">Skip to portfolio tiles</a>
 
   <div class="app-shell">
-    <aside class="profile-sidebar" aria-label="Developer Profile and Directory Shortcuts">
-      <section class="profile-card">
+    <aside class="profile-sidebar" aria-label="Developer Profile">
+      <div class="profile-card">
         <div class="profile-top-row">
           <div class="status-badge">
             <span class="status-dot" aria-hidden="true"></span>
@@ -44,7 +31,7 @@
           <button
             id="themeToggleBtn"
             type="button"
-            class="icon-btn theme-btn"
+            class="icon-btn"
             title="Toggle color theme"
             aria-label="Toggle color theme"
           >
@@ -107,85 +94,49 @@
           </div>
         </dl>
 
-        <div class="quick-links">
-          <a href="https://github.com/Gmkr542" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Profile <span aria-hidden="true">↗</span></a>
-          <button id="openResumeBtn" type="button" class="btn btn-secondary">Inspect Resume</button>
+        <div class="profile-footer">
+          <div class="quick-links">
+            <a href="https://github.com/Gmkr542" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub <span aria-hidden="true">↗</span></a>
+            <button id="openResumeBtn" type="button" class="btn btn-secondary">Resume</button>
+          </div>
         </div>
-      </section>
-
-      <nav class="quick-nav" aria-label="Directory Quick Access">
-        <div class="nav-title">QUICK ACCESS</div>
-        <button type="button" class="nav-item active" data-path="root">
-          <span>Home Directory</span>
-          <span class="nav-count">5</span>
-        </button>
-        <button type="button" class="nav-item" data-path="root/projects">
-          <span>Projects</span>
-          <span class="nav-count">3</span>
-        </button>
-        <button type="button" class="nav-item" data-path="root/skills">
-          <span>Technical Skills</span>
-          <span class="nav-count">6</span>
-        </button>
-        <button type="button" class="nav-item" data-path="root/education">
-          <span>Education</span>
-          <span class="nav-count">3</span>
-        </button>
-        <button type="button" class="nav-item" data-path="root/achievements">
-          <span>Certifications &amp; Awards</span>
-          <span class="nav-count">4</span>
-        </button>
-      </nav>
+      </div>
     </aside>
 
-    <main class="explorer-window">
-      <div class="explorer-toolbar">
-        <div class="nav-controls" role="group" aria-label="History and Directory Navigation">
-          <button id="backBtn" type="button" class="icon-btn" title="Back (Alt + Left)" aria-label="Navigate back" disabled>&#8592;</button>
-          <button id="forwardBtn" type="button" class="icon-btn" title="Forward (Alt + Right)" aria-label="Navigate forward" disabled>&#8594;</button>
-          <button id="upBtn" type="button" class="icon-btn" title="Up one level (Backspace)" aria-label="Navigate up one directory" disabled>&#8593;</button>
+    <main class="workspace">
+      <div class="workspace-toolbar">
+        <div class="category-pills" role="tablist" aria-label="Portfolio Categories">
+          <button type="button" class="pill-btn active" data-category="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="pill-btn" data-category="projects" role="tab" aria-selected="false">Projects</button>
+          <button type="button" class="pill-btn" data-category="skills" role="tab" aria-selected="false">Skills</button>
+          <button type="button" class="pill-btn" data-category="education" role="tab" aria-selected="false">Education</button>
+          <button type="button" class="pill-btn" data-category="achievements" role="tab" aria-selected="false">Achievements</button>
         </div>
 
-        <nav id="breadcrumbs" class="breadcrumbs" aria-label="Breadcrumb navigation"></nav>
-
-        <div class="toolbar-actions">
-          <label class="scope-toggle" title="Search across all directories or current folder only">
-            <input type="checkbox" id="globalSearchToggle" checked />
-            <span>Global</span>
-          </label>
-          <div class="search-box">
-            <input
-              type="search"
-              id="searchInput"
-              placeholder="Filter or press / to search..."
-              aria-label="Filter files and folders"
-              autocomplete="off"
-              spellcheck="false"
-            />
-            <kbd class="kbd-hint" aria-hidden="true">/</kbd>
-          </div>
+        <div class="search-box">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search tiles, stacks, apps..."
+            aria-label="Search portfolio tiles"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <kbd class="kbd-hint" aria-hidden="true">/</kbd>
         </div>
       </div>
 
-      <div class="explorer-body">
-        <section class="tile-viewport" aria-labelledby="folderTitle">
+      <div class="workspace-body">
+        <section class="tile-viewport" aria-labelledby="sectionTitle">
           <div class="section-header">
-            <div class="section-title-group">
-              <h2 id="folderTitle">Home Directory</h2>
-              <span id="searchBadge" class="search-badge" hidden>Global Search</span>
-            </div>
-            <span id="itemCount" class="item-count" aria-live="polite">5 items</span>
+            <h2 id="sectionTitle">All Portfolio Tiles</h2>
+            <span id="itemCount" class="item-count" aria-live="polite">17 tiles</span>
           </div>
-          <div id="tileGrid" class="tile-grid" role="listbox" aria-label="Directory contents"></div>
+          <div id="tileGrid" class="tile-grid" role="listbox" aria-label="Portfolio items"></div>
         </section>
 
-        <aside id="inspectorPanel" class="inspector-panel" aria-label="Item Details Inspector" aria-live="polite"></aside>
+        <aside id="inspectorPanel" class="inspector-panel" aria-label="Tile Inspector" aria-live="polite"></aside>
       </div>
-
-      <footer class="status-bar">
-        <span id="statusPath">~/Gmkr542</span>
-        <span class="status-hints">Arrows: Navigate &bull; Enter: Open/Inspect &bull; /: Search &bull; Esc: Clear</span>
-      </footer>
     </main>
   </div>
 
