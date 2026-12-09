@@ -140,7 +140,6 @@ body {
   opacity: 0.55;
 }
 
-/* Orb 1 converted from blue to deep black/charcoal, Orbs 2 & 3 keep purple/violet/emerald */
 .orb-1 {
   width: 420px;
   height: 420px;
@@ -302,7 +301,7 @@ body {
 }
 
 /* =========================================================
-   LANDING PROFILE HERO
+   LANDING PROFILE HERO (Identity + Contact Row)
    ========================================================= */
 .landing-top-bar {
   display: flex;
@@ -474,47 +473,54 @@ body {
   border-color: var(--border-accent);
 }
 
-/* Skills Bar inside Landing Hero */
-.landing-skills-block {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-glass);
+/* =========================================================
+   4-BOX BENTO GRID (Skilled In, Projects, Education, Certifications)
+   ========================================================= */
+.bento-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
 }
 
-.block-label-row {
+.detail-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-glass);
 }
 
-.block-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+.section-heading {
+  font-size: 0.96rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-violet);
 }
 
-.block-hint {
+.section-count {
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: 0.68rem;
   color: var(--text-muted);
 }
 
+/* Skill Word Cloud inside Box 1 */
 .skill-word-cloud {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
 }
 
 .skill-word-btn {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 600;
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 999px;
   background: var(--glass-tile);
   border: 1px solid var(--border-glass);
@@ -537,59 +543,117 @@ body {
   box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
 }
 
-/* Featured Explorable Projects Strip on Landing */
-.landing-projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+/* Interactive Project Rows inside Box 2 (Matching Timeline List Style) */
+.project-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.landing-project-tile {
+.project-list-btn {
+  width: 100%;
   background: var(--glass-tile);
   border: 1px solid var(--border-glass);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-tile);
-  padding: 15px 16px;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
   text-align: left;
   cursor: pointer;
   color: inherit;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 3px;
   transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
 }
 
-.landing-project-tile:hover {
+.project-list-btn:hover {
   border-color: var(--border-accent);
   background: var(--glass-card-elevated);
-  transform: translateY(-2px);
+  transform: translateX(2px);
 }
 
-.project-tile-top {
+.project-list-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 4px;
 }
 
-.project-tile-title {
-  font-size: 0.94rem;
+.project-list-title {
+  font-size: 0.87rem;
   font-weight: 700;
+  color: var(--text-primary);
 }
 
-.project-tile-sub {
-  font-size: 0.78rem;
+.project-list-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-open-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-violet);
+}
+
+.project-list-sub {
+  font-size: 0.79rem;
   color: var(--text-secondary);
   line-height: 1.42;
 }
 
-.project-tile-cta {
+/* Timeline Items inside Education & Certifications Boxes */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.timeline-item {
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.timeline-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.timeline-title {
+  font-size: 0.87rem;
+  font-weight: 700;
+}
+
+.timeline-badge {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--accent-violet);
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--glass-control);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+}
+
+.timeline-badge.live {
+  background: var(--emerald-soft);
+  color: var(--accent-emerald);
+  border: 1px solid var(--emerald-border);
+}
+
+.timeline-sub {
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  line-height: 1.42;
 }
 
 /* =========================================================
@@ -832,7 +896,7 @@ body {
 }
 
 /* =========================================================
-   DETAIL VIEW & SHARED BENTO CARDS
+   DETAIL VIEW CONTROLS
    ========================================================= */
 .top-nav-crumb {
   display: flex;
@@ -959,91 +1023,6 @@ body {
   border-color: var(--border-accent);
 }
 
-.bento-two-col {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  align-items: stretch;
-}
-
-.detail-card {
-  display: flex;
-  flex-direction: column;
-}
-
-.card-header-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-bottom: 10px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid var(--border-glass);
-}
-
-.section-heading {
-  font-size: 0.96rem;
-  font-weight: 700;
-}
-
-.section-count {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--text-muted);
-}
-
-.timeline-list {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-
-.timeline-item {
-  padding-bottom: 11px;
-  border-bottom: 1px solid var(--border-glass);
-}
-
-.timeline-item:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.timeline-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 2px;
-}
-
-.timeline-title {
-  font-size: 0.87rem;
-  font-weight: 700;
-}
-
-.timeline-badge {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: var(--glass-control);
-  border: 1px solid var(--border-glass);
-  color: var(--text-secondary);
-}
-
-.timeline-badge.live {
-  background: var(--emerald-soft);
-  color: var(--accent-emerald);
-  border: 1px solid var(--emerald-border);
-}
-
-.timeline-sub {
-  font-size: 0.79rem;
-  color: var(--text-secondary);
-  line-height: 1.42;
-}
-
 .bullet-list {
   padding-left: 18px;
   display: flex;
@@ -1160,10 +1139,6 @@ body {
 @media (max-width: 1120px) {
   .contact-pill-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .landing-projects-grid {
-    grid-template-columns: 1fr;
   }
 
   .hero-top-split {

@@ -674,11 +674,14 @@ class ProgressivePortfolioApp {
               </a>
             </div>
           </div>
+        </section>
 
-          <div class="landing-skills-block">
-            <div class="block-label-row">
-              <span class="block-label">Skilled In</span>
-              <span class="block-hint">Click any skill to open</span>
+        <!-- 4 Symmetrical Bento Boxes: Skilled In, Featured Projects, Education, Certifications & Milestones -->
+        <div class="bento-two-col">
+          <section class="detail-card">
+            <div class="card-header-row">
+              <h2 class="section-heading">Skilled In</h2>
+              <span class="section-count">${this.data.skills.length} skills</span>
             </div>
             <div class="skill-word-cloud">
               ${this.data.skills
@@ -694,40 +697,38 @@ class ProgressivePortfolioApp {
                 )
                 .join("")}
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section class="detail-card">
-          <div class="card-header-row">
-            <h2 class="section-heading">Featured Projects</h2>
-            <span class="section-count">Click any project to open</span>
-          </div>
-          <div class="landing-projects-grid">
-            ${this.data.projects
-              .map(
-                (proj) => `
-                <button
-                  type="button"
-                  class="landing-project-tile"
-                  data-view="project"
-                  data-id="${escapeHtml(proj.id)}"
-                >
-                  <div>
-                    <div class="project-tile-top">
-                      <span class="project-tile-title">${escapeHtml(proj.title)}</span>
-                      <span class="timeline-badge live">${escapeHtml(proj.status)}</span>
+          <section class="detail-card">
+            <div class="card-header-row">
+              <h2 class="section-heading">Featured Projects</h2>
+              <span class="section-count">${this.data.projects.length} live apps</span>
+            </div>
+            <div class="project-card-list">
+              ${this.data.projects
+                .map(
+                  (proj) => `
+                  <button
+                    type="button"
+                    class="project-list-btn"
+                    data-view="project"
+                    data-id="${escapeHtml(proj.id)}"
+                  >
+                    <div class="project-list-top">
+                      <span class="project-list-title">${escapeHtml(proj.title)}</span>
+                      <span class="project-list-meta">
+                        <span class="timeline-badge live">${escapeHtml(proj.status)}</span>
+                        <span class="project-open-label">Open &#8594;</span>
+                      </span>
                     </div>
-                    <p class="project-tile-sub">${escapeHtml(proj.subtitle)}</p>
-                  </div>
-                  <span class="project-tile-cta">Open &#8594;</span>
-                </button>
-              `
-              )
-              .join("")}
-          </div>
-        </section>
+                    <p class="project-list-sub">${escapeHtml(proj.subtitle)}</p>
+                  </button>
+                `
+                )
+                .join("")}
+            </div>
+          </section>
 
-        <div class="bento-two-col">
           <section class="detail-card">
             <div class="card-header-row">
               <h2 class="section-heading">Education</h2>
