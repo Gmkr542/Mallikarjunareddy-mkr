@@ -821,50 +821,47 @@ class ProgressivePortfolioApp {
           </div>
         </section>
 
-        <!-- 2-Tile Window with Hover/Click Back & Front Navigation -->
+        <!-- 2-Tile Window with Compact Edge Hover/Click Controls -->
         <section class="tiles-carousel-wrapper" aria-label="Profile Highlights">
-          <div class="carousel-controls-bar">
-            <button
-              type="button"
-              id="tilesPrevBtn"
-              class="carousel-nav-btn"
-              data-tile-dir="prev"
-              aria-label="Show previous two tiles"
-              ${this.state.tilePage === 0 ? "disabled" : ""}
-            >&#8592; Back</button>
-
-            <div class="carousel-status-group">
-              <div class="carousel-dots" role="group" aria-label="Tile page indicators">
-                <button
-                  type="button"
-                  class="carousel-dot ${this.state.tilePage === 0 ? "active" : ""}"
-                  data-tile-dot="0"
-                  aria-label="Education and Projects"
-                  aria-pressed="${this.state.tilePage === 0 ? "true" : "false"}"
-                ></button>
-                <button
-                  type="button"
-                  class="carousel-dot ${this.state.tilePage === 1 ? "active" : ""}"
-                  data-tile-dot="1"
-                  aria-label="Skilled In and Certifications"
-                  aria-pressed="${this.state.tilePage === 1 ? "true" : "false"}"
-                ></button>
-              </div>
-              <span id="tilesPageLabel" class="carousel-page-label">${this.state.tilePage + 1} / 2</span>
-            </div>
-
-            <button
-              type="button"
-              id="tilesNextBtn"
-              class="carousel-nav-btn"
-              data-tile-dir="next"
-              aria-label="Show next two tiles"
-              ${this.state.tilePage === 1 ? "disabled" : ""}
-            >Next &#8594;</button>
-          </div>
+          <button
+            type="button"
+            id="tilesPrevBtn"
+            class="carousel-edge-btn edge-prev"
+            data-tile-dir="prev"
+            title="Back (Education & Projects)"
+            aria-label="Show previous two tiles"
+            ${this.state.tilePage === 0 ? "disabled" : ""}
+          >&#8249;</button>
 
           <div id="landingTilesGrid" class="bento-two-col">
             ${this.buildLandingTileCards()}
+          </div>
+
+          <button
+            type="button"
+            id="tilesNextBtn"
+            class="carousel-edge-btn edge-next"
+            data-tile-dir="next"
+            title="Next (Skilled In & Certifications)"
+            aria-label="Show next two tiles"
+            ${this.state.tilePage === 1 ? "disabled" : ""}
+          >&#8250;</button>
+
+          <div class="carousel-dots-footer" role="group" aria-label="Tile page indicators">
+            <button
+              type="button"
+              class="carousel-dot ${this.state.tilePage === 0 ? "active" : ""}"
+              data-tile-dot="0"
+              aria-label="Education and Projects"
+              aria-pressed="${this.state.tilePage === 0 ? "true" : "false"}"
+            ></button>
+            <button
+              type="button"
+              class="carousel-dot ${this.state.tilePage === 1 ? "active" : ""}"
+              data-tile-dot="1"
+              aria-label="Skilled In and Certifications"
+              aria-pressed="${this.state.tilePage === 1 ? "true" : "false"}"
+            ></button>
           </div>
         </section>
       </div>

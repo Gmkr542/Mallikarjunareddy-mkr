@@ -474,71 +474,68 @@ body {
 }
 
 /* =========================================================
-   2-TILE HOVER CAROUSEL SECTION
+   2-TILE HOVER CAROUSEL (Zero Extra Top Bar — Edge Arrows)
    ========================================================= */
 .tiles-carousel-wrapper {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
-.carousel-controls-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 14px;
-  border-radius: var(--radius-card);
-  background: var(--glass-card);
+.carousel-edge-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 34px;
+  height: 54px;
+  border-radius: 10px;
+  background: var(--glass-card-elevated);
   backdrop-filter: var(--blur-acrylic);
   -webkit-backdrop-filter: var(--blur-acrylic);
   border: 1px solid var(--border-glass);
   box-shadow: var(--shadow-tile);
-}
-
-.carousel-nav-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 13px;
-  border-radius: var(--radius-sm);
-  background: var(--glass-control);
-  border: 1px solid var(--border-glass);
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
   cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, opacity 0.16s ease, transform 0.16s ease;
 }
 
-.carousel-nav-btn:not(:disabled):hover {
+.carousel-edge-btn.edge-prev {
+  left: -14px;
+}
+
+.carousel-edge-btn.edge-next {
+  right: -14px;
+}
+
+.carousel-edge-btn:not(:disabled):hover {
   border-color: var(--border-accent);
   background: var(--accent-soft);
   color: var(--accent-violet);
-  transform: translateY(-1px);
+  transform: translateY(-50%) scale(1.05);
 }
 
-.carousel-nav-btn:disabled {
-  opacity: 0.36;
-  cursor: default;
+.carousel-edge-btn:disabled {
+  opacity: 0;
+  pointer-events: none;
 }
 
-.carousel-status-group {
+.carousel-dots-footer {
   display: flex;
   align-items: center;
-  gap: 10px;
-}
-
-.carousel-dots {
-  display: inline-flex;
-  align-items: center;
+  justify-content: center;
   gap: 6px;
 }
 
 .carousel-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 999px;
   border: none;
   background: var(--text-muted);
@@ -548,14 +545,17 @@ body {
 }
 
 .carousel-dot.active {
-  width: 22px;
+  width: 20px;
   background: var(--accent-violet);
 }
 
-.carousel-page-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-secondary);
+@media (max-width: 920px) {
+  .carousel-edge-btn.edge-prev {
+    left: 6px;
+  }
+  .carousel-edge-btn.edge-next {
+    right: 6px;
+  }
 }
 
 .bento-two-col {
