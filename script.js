@@ -283,8 +283,10 @@ class ProgressivePortfolioApp {
     this.state = {
       viewType: "overview",
       activeId: null,
+      tilePage: 0, // 0: [Education, Featured Projects], 1: [Skilled In, Certifications & Milestones]
       theme: this.resolveInitialTheme()
     };
+    this.hoverTimer = null;
 
     this.dom = {
       appShell: document.getElementById("appShell"),
@@ -511,6 +513,13 @@ class ProgressivePortfolioApp {
     }
   }
 
+  setTilePage(pageIndex) {
+    const clamped = Math.max(0, Math.min(1, pageIndex));
+    if (this.state.tilePage === clamped) return;
+    this.state.tilePage = clamped;
+    this.renderLandingTiles();
+  }
+
   findSkillByName(name) {
     const target = String(name || "").trim().toLowerCase();
     return this.data.skills.find((s) => s.name.toLowerCase() === target) || null;
@@ -597,6 +606,142 @@ class ProgressivePortfolioApp {
     this.renderLandingProfile();
   }
 
+  buildLandingTileCards() {
+    const p = this.data.personal;
+
+    const educationCard = `
+      <section class="detail-card">
+        <div class="card-header-row">
+          <h2 class="section-heading">Education</h2>
+          <span class="section-count">${p.education.length} records</span>
+        </div>
+        <div class="timeline-list">
+          ${p.education
+            .map(
+              (edu) => `
+              <div class="timeline-item">
+                <div class="timeline-head">
+                  <span class="timeline-title">${escapeHtml(edu.degree)}</span>
+                  <span class="timeline-badge">${escapeHtml(edu.period)}</span>
+                </div>
+                <p class="timeline-sub">${escapeHtml(edu.institution)} &bull; ${escapeHtml(edu.details)}</p>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      </section>
+    `;
+
+    const projectsCard = `
+      <section class="detail-card">
+        <div class="card-header-row">
+          <h2 class="section-heading">Featured Projects</h2>
+          <span class="section-count">${this.data.projects.length} live apps</span>
+        </div>
+        <div class="project-card-list">
+          ${this.data.projects
+            .map(
+              (proj) => `
+              <button
+                type="button"
+                class="project-list-btn"
+                data-view="project"
+                data-id="${escapeHtml(proj.id)}"
+              >
+                <div class="project-list-top">
+                  <span class="project-list-title">${escapeHtml(proj.title)}</span>
+                  <span class="project-list-meta">
+                    <span class="timeline-badge live">${escapeHtml(proj.status)}</span>
+                    <span class="project-open-label">Open &#8594;</span>
+                  </span>
+                </div>
+                <p class="project-list-sub">${escapeHtml(proj.subtitle)}</p>
+              </button>
+            `
+            )
+            .join("")}
+        </div>
+      </section>
+    `;
+
+    const skillsCard = `
+      <section class="detail-card">
+        <div class="card-header-row">
+          <h2 class="section-heading">Skilled In</h2>
+          <span class="section-count">${this.data.skills.length} skills</span>
+        </div>
+        <div class="skill-word-cloud">
+          ${this.data.skills
+            .map(
+              (skill) => `
+              <button
+                type="button"
+                class="skill-word-btn"
+                data-view="skill"
+                data-id="${escapeHtml(skill.id)}"
+              >${escapeHtml(skill.name)}</button>
+            `
+            )
+            .join("")}
+        </div>
+      </section>
+    `;
+
+    const achievementsCard = `
+      <section class="detail-card">
+        <div class="card-header-row">
+          <h2 class="section-heading">Certifications &amp; Milestones</h2>
+          <span class="section-count">${p.achievements.length} items</span>
+        </div>
+        <div class="timeline-list">
+          ${p.achievements
+            .map(
+              (ach) => `
+              <div class="timeline-item">
+                <div class="timeline-head">
+                  <span class="timeline-title">${escapeHtml(ach.title)}</span>
+                </div>
+                <p class="timeline-sub">${escapeHtml(ach.subtitle)}</p>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      </section>
+    `;
+
+    return this.state.tilePage === 0
+      ? `${educationCard}${projectsCard}`
+      : `${skillsCard}${achievementsCard}`;
+  }
+
+  renderLandingTiles() {
+    const grid = document.getElementById("landingTilesGrid");
+    const prevBtn = document.getElementById("tilesPrevBtn");
+    const nextBtn = document.getElementById("tilesNextBtn");
+    const pageLabel = document.getElementById("tilesPageLabel");
+    const dots = document.querySelectorAll("[data-tile-dot]");
+
+    if (grid) {
+      grid.innerHTML = this.buildLandingTileCards();
+    }
+    if (prevBtn) {
+      prevBtn.disabled = this.state.tilePage === 0;
+    }
+    if (nextBtn) {
+      nextBtn.disabled = this.state.tilePage === 1;
+    }
+    if (pageLabel) {
+      pageLabel.textContent = `${this.state.tilePage + 1} / 2`;
+    }
+    dots.forEach((dot) => {
+      const idx = Number(dot.dataset.tileDot);
+      dot.classList.toggle("active", idx === this.state.tilePage);
+      dot.setAttribute("aria-pressed", idx === this.state.tilePage ? "true" : "false");
+    });
+  }
+
   renderLandingProfile() {
     if (!this.dom.mainCanvas) return;
     const p = this.data.personal;
@@ -676,102 +821,52 @@ class ProgressivePortfolioApp {
           </div>
         </section>
 
-        <!-- 4 Symmetrical Bento Boxes: Skilled In, Featured Projects, Education, Certifications & Milestones -->
-        <div class="bento-two-col">
-          <section class="detail-card">
-            <div class="card-header-row">
-              <h2 class="section-heading">Skilled In</h2>
-              <span class="section-count">${this.data.skills.length} skills</span>
-            </div>
-            <div class="skill-word-cloud">
-              ${this.data.skills
-                .map(
-                  (skill) => `
-                  <button
-                    type="button"
-                    class="skill-word-btn"
-                    data-view="skill"
-                    data-id="${escapeHtml(skill.id)}"
-                  >${escapeHtml(skill.name)}</button>
-                `
-                )
-                .join("")}
-            </div>
-          </section>
+        <!-- 2-Tile Window with Hover/Click Back & Front Navigation -->
+        <section class="tiles-carousel-wrapper" aria-label="Profile Highlights">
+          <div class="carousel-controls-bar">
+            <button
+              type="button"
+              id="tilesPrevBtn"
+              class="carousel-nav-btn"
+              data-tile-dir="prev"
+              aria-label="Show previous two tiles"
+              ${this.state.tilePage === 0 ? "disabled" : ""}
+            >&#8592; Back</button>
 
-          <section class="detail-card">
-            <div class="card-header-row">
-              <h2 class="section-heading">Featured Projects</h2>
-              <span class="section-count">${this.data.projects.length} live apps</span>
+            <div class="carousel-status-group">
+              <div class="carousel-dots" role="group" aria-label="Tile page indicators">
+                <button
+                  type="button"
+                  class="carousel-dot ${this.state.tilePage === 0 ? "active" : ""}"
+                  data-tile-dot="0"
+                  aria-label="Education and Projects"
+                  aria-pressed="${this.state.tilePage === 0 ? "true" : "false"}"
+                ></button>
+                <button
+                  type="button"
+                  class="carousel-dot ${this.state.tilePage === 1 ? "active" : ""}"
+                  data-tile-dot="1"
+                  aria-label="Skilled In and Certifications"
+                  aria-pressed="${this.state.tilePage === 1 ? "true" : "false"}"
+                ></button>
+              </div>
+              <span id="tilesPageLabel" class="carousel-page-label">${this.state.tilePage + 1} / 2</span>
             </div>
-            <div class="project-card-list">
-              ${this.data.projects
-                .map(
-                  (proj) => `
-                  <button
-                    type="button"
-                    class="project-list-btn"
-                    data-view="project"
-                    data-id="${escapeHtml(proj.id)}"
-                  >
-                    <div class="project-list-top">
-                      <span class="project-list-title">${escapeHtml(proj.title)}</span>
-                      <span class="project-list-meta">
-                        <span class="timeline-badge live">${escapeHtml(proj.status)}</span>
-                        <span class="project-open-label">Open &#8594;</span>
-                      </span>
-                    </div>
-                    <p class="project-list-sub">${escapeHtml(proj.subtitle)}</p>
-                  </button>
-                `
-                )
-                .join("")}
-            </div>
-          </section>
 
-          <section class="detail-card">
-            <div class="card-header-row">
-              <h2 class="section-heading">Education</h2>
-              <span class="section-count">${p.education.length} records</span>
-            </div>
-            <div class="timeline-list">
-              ${p.education
-                .map(
-                  (edu) => `
-                  <div class="timeline-item">
-                    <div class="timeline-head">
-                      <span class="timeline-title">${escapeHtml(edu.degree)}</span>
-                      <span class="timeline-badge">${escapeHtml(edu.period)}</span>
-                    </div>
-                    <p class="timeline-sub">${escapeHtml(edu.institution)} &bull; ${escapeHtml(edu.details)}</p>
-                  </div>
-                `
-                )
-                .join("")}
-            </div>
-          </section>
+            <button
+              type="button"
+              id="tilesNextBtn"
+              class="carousel-nav-btn"
+              data-tile-dir="next"
+              aria-label="Show next two tiles"
+              ${this.state.tilePage === 1 ? "disabled" : ""}
+            >Next &#8594;</button>
+          </div>
 
-          <section class="detail-card">
-            <div class="card-header-row">
-              <h2 class="section-heading">Certifications &amp; Milestones</h2>
-              <span class="section-count">${p.achievements.length} items</span>
-            </div>
-            <div class="timeline-list">
-              ${p.achievements
-                .map(
-                  (ach) => `
-                  <div class="timeline-item">
-                    <div class="timeline-head">
-                      <span class="timeline-title">${escapeHtml(ach.title)}</span>
-                    </div>
-                    <p class="timeline-sub">${escapeHtml(ach.subtitle)}</p>
-                  </div>
-                `
-                )
-                .join("")}
-            </div>
-          </section>
-        </div>
+          <div id="landingTilesGrid" class="bento-two-col">
+            ${this.buildLandingTileCards()}
+          </div>
+        </section>
       </div>
     `;
   }
@@ -913,6 +1008,19 @@ class ProgressivePortfolioApp {
         return;
       }
 
+      const tileDirBtn = e.target.closest("[data-tile-dir]");
+      if (tileDirBtn && !tileDirBtn.disabled) {
+        const dir = tileDirBtn.dataset.tileDir;
+        this.setTilePage(dir === "next" ? this.state.tilePage + 1 : this.state.tilePage - 1);
+        return;
+      }
+
+      const tileDotBtn = e.target.closest("[data-tile-dot]");
+      if (tileDotBtn) {
+        this.setTilePage(Number(tileDotBtn.dataset.tileDot));
+        return;
+      }
+
       const navTrigger = e.target.closest("[data-view]");
       if (navTrigger) {
         const view = navTrigger.dataset.view;
@@ -927,6 +1035,26 @@ class ProgressivePortfolioApp {
       }
     });
 
+    // Hover-to-advance Back & Next buttons with brief debounce to prevent accidental sweeps
+    document.addEventListener("mouseover", (e) => {
+      const tileDirBtn = e.target.closest("[data-tile-dir]");
+      if (!tileDirBtn || tileDirBtn.disabled) return;
+      if (tileDirBtn.contains(e.relatedTarget)) return;
+
+      window.clearTimeout(this.hoverTimer);
+      this.hoverTimer = window.setTimeout(() => {
+        const dir = tileDirBtn.dataset.tileDir;
+        this.setTilePage(dir === "next" ? this.state.tilePage + 1 : this.state.tilePage - 1);
+      }, 180);
+    });
+
+    document.addEventListener("mouseout", (e) => {
+      const tileDirBtn = e.target.closest("[data-tile-dir]");
+      if (!tileDirBtn) return;
+      if (tileDirBtn.contains(e.relatedTarget)) return;
+      window.clearTimeout(this.hoverTimer);
+    });
+
     window.addEventListener("hashchange", () => {
       this.applyHashState();
       this.render();
@@ -935,6 +1063,15 @@ class ProgressivePortfolioApp {
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && this.state.viewType !== "overview") {
         this.navigate("overview", null, false);
+        return;
+      }
+
+      if (this.state.viewType === "overview") {
+        if (e.key === "ArrowRight") {
+          this.setTilePage(this.state.tilePage + 1);
+        } else if (e.key === "ArrowLeft") {
+          this.setTilePage(this.state.tilePage - 1);
+        }
       }
     });
   }

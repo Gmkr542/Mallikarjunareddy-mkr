@@ -474,8 +474,90 @@ body {
 }
 
 /* =========================================================
-   4-BOX BENTO GRID (Skilled In, Projects, Education, Certifications)
+   2-TILE HOVER CAROUSEL SECTION
    ========================================================= */
+.tiles-carousel-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.carousel-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: var(--radius-card);
+  background: var(--glass-card);
+  backdrop-filter: var(--blur-acrylic);
+  -webkit-backdrop-filter: var(--blur-acrylic);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-tile);
+}
+
+.carousel-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-control);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+}
+
+.carousel-nav-btn:not(:disabled):hover {
+  border-color: var(--border-accent);
+  background: var(--accent-soft);
+  color: var(--accent-violet);
+  transform: translateY(-1px);
+}
+
+.carousel-nav-btn:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.carousel-status-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carousel-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  background: var(--text-muted);
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel-dot.active {
+  width: 22px;
+  background: var(--accent-violet);
+}
+
+.carousel-page-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
 .bento-two-col {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -509,7 +591,7 @@ body {
   color: var(--text-muted);
 }
 
-/* Skill Word Cloud inside Box 1 */
+/* Skill Word Cloud inside Box */
 .skill-word-cloud {
   display: flex;
   flex-wrap: wrap;
@@ -543,7 +625,7 @@ body {
   box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
 }
 
-/* Interactive Project Rows inside Box 2 (Matching Timeline List Style) */
+/* Interactive Project Rows inside Box */
 .project-card-list {
   display: flex;
   flex-direction: column;
