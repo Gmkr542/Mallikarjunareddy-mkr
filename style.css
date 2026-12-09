@@ -1267,3 +1267,114 @@ body {
     font-size: 1.3rem;
   }
 }
+
+
+/* =========================================================
+   PRACTICED LAB — LIVE WEBVIEW, SCRIPT & OUTPUT VIEWER
+   ========================================================= */
+.lab-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.lab-tab-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--glass-tile);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-glass);
+}
+
+.lab-tab-btn {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.lab-tab-btn:hover {
+  color: var(--text-primary);
+  background: var(--glass-control);
+}
+
+.lab-tab-btn.active {
+  background: linear-gradient(135deg, var(--accent-indigo), var(--accent-violet));
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
+}
+
+.lab-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lab-code-block {
+  background: rgba(5, 5, 7, 0.86);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #e4e4e7;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+[data-theme="light"] .lab-code-block {
+  background: #18181b;
+  color: #f4f4f5;
+}
+
+.lab-output-box {
+  background: rgba(6, 12, 10, 0.85);
+  border: 1px solid var(--emerald-border);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #a7f3d0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+[data-theme="light"] .lab-output-box {
+  background: #064e3b;
+  color: #ecfdf5;
+}
+
+.lab-webview-frame {
+  width: 100%;
+  height: 360px;
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-card);
+  background: #09090b;
+}
+
+.lab-webview-fallback {
+  background: var(--glass-tile);
+  border: 1px dashed var(--border-accent);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}

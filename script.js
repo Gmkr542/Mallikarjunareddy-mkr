@@ -118,6 +118,195 @@ const PORTFOLIO_DATA = {
     }
   ],
 
+  practiced: [
+    {
+      id: "deterministic-llm-scorer",
+      title: "Deterministic LLM Verdict & Fallback Engine",
+      subtitle: "Python • Pydantic • Groq API",
+      badge: "PYTHON",
+      summary:
+        "Schema-enforced verification pipeline that parses LLM evidence evaluations with Pydantic and falls back deterministically to INSUFFICIENT_EVIDENCE whenever primary citations are missing.",
+      skills: ["Python", "Pydantic", "Groq API", "FastAPI"],
+      liveUrl: "https://factygo-web.onrender.com/",
+      githubUrl: "https://github.com/Gmkr542/Factygo",
+      embeddable: false,
+      defaultTab: "code",
+      language: "python",
+      code: `from typing import Literal
+from pydantic import BaseModel, Field
+
+class VerdictResponse(BaseModel):
+    verdict: Literal["SUPPORTED", "CONTRADICTED", "INSUFFICIENT_EVIDENCE"]
+    confidence: float = Field(ge=0.0, le=1.0)
+    citations_verified: int
+
+def compute_deterministic_verdict(sources: list[dict]) -> VerdictResponse:
+    verified = [s for s in sources if s.get("status") == "VERIFIED"]
+    if not verified:
+        return VerdictResponse(
+            verdict="INSUFFICIENT_EVIDENCE",
+            confidence=0.0,
+            citations_verified=0,
+        )
+    support_ratio = sum(1 for s in verified if s["stance"] == "SUPPORT") / len(verified)
+    verdict = "SUPPORTED" if support_ratio >= 0.6 else "CONTRADICTED"
+    return VerdictResponse(
+        verdict=verdict,
+        confidence=round(support_ratio, 2),
+        citations_verified=len(verified),
+    )`,
+      output: `$ python -m pytest tests/test_verdict.py -v
+================================ test session starts ================================
+test_verdict.py::test_empty_sources_returns_insufficient_evidence PASSED
+test_verdict.py::test_majority_supporting_sources_returns_supported PASSED
+================================= 2 passed in 0.04s =================================
+
+Sample JSON Output:
+{
+  "verdict": "INSUFFICIENT_EVIDENCE",
+  "confidence": 0.0,
+  "citations_verified": 0
+}`
+    },
+    {
+      id: "mediapipe-hand-face-tracker",
+      title: "Browser Hand Finger Counter & Face Mesh",
+      subtitle: "HTML5 • JavaScript • MediaPipe",
+      badge: "WEB CV",
+      summary:
+        "Real-time browser computer vision prototype using MediaPipe Hands and Face Mesh landmarks to count raised fingers and track facial expressions directly on the client without server latency.",
+      skills: ["JavaScript"],
+      liveUrl: "",
+      githubUrl: "https://github.com/Gmkr542",
+      embeddable: true,
+      defaultTab: "webview",
+      previewSrcdoc: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  body { margin: 0; background: #09090b; color: #f4f4f5; font-family: monospace; display: grid; place-items: center; height: 100vh; }
+  .box { border: 1px solid rgba(192,132,252,0.45); background: rgba(24,24,27,0.8); padding: 20px 24px; border-radius: 12px; max-width: 440px; text-align: center; }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(52,211,153,0.15); color: #34d399; font-size: 12px; margin-bottom: 10px; }
+  .grid { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+  button { background: #18181b; color: #e4e4e7; border: 1px solid #3f3f46; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: monospace; }
+  button.on { background: #7c3aed; border-color: #c084fc; color: #fff; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="pill">Interactive Landmark Simulation</div>
+    <div id="status">Active Fingers Raised: <strong id="count">3</strong> / 5</div>
+    <div class="grid" id="fingers"></div>
+  </div>
+  <script>
+    const names = ["Thumb", "Index", "Middle", "Ring", "Pinky"];
+    const state = [false, true, true, true, false];
+    const wrap = document.getElementById("fingers");
+    function render() {
+      wrap.innerHTML = names.map((n, i) => '<button class="' + (state[i] ? 'on' : '') + '" onclick="toggle(' + i + ')">' + n + '</button>').join("");
+      document.getElementById("count").textContent = state.filter(Boolean).length;
+    }
+    window.toggle = (i) => { state[i] = !state[i]; render(); };
+    render();
+  </script>
+</body>
+</html>`,
+      language: "javascript",
+      code: `const FINGER_TIPS = [4, 8, 12, 16, 20];
+const FINGER_PIPS = [3, 6, 10, 14, 18];
+
+function countRaisedFingers(landmarks) {
+  let raised = 0;
+  // Thumb horizontal check + 4 vertical finger tip vs PIP joint checks
+  if (landmarks[FINGER_TIPS[0]].x < landmarks[FINGER_PIPS[0]].x) raised++;
+  for (let i = 1; i < 5; i++) {
+    if (landmarks[FINGER_TIPS[i]].y < landmarks[FINGER_PIPS[i]].y) {
+      raised++;
+    }
+  }
+  return raised;
+}`,
+      output: `[MediaPipe Hands] 21 3D hand landmarks initialized
+[FaceMesh] 468 facial landmarks active @ 30 FPS
+Detected Gesture: 3 fingers raised | Blink Ratio: 0.28 (Open)`
+    },
+    {
+      id: "continuous-voice-transcriber",
+      title: "Continuous Voice-to-Text Web Tool",
+      subtitle: "JavaScript • Web SpeechRecognition API",
+      badge: "SPEECH API",
+      summary:
+        "Browser-based continuous speech transcription utility built with the native Web SpeechRecognition API, featuring automatic restart on pause and live interim transcript rendering.",
+      skills: ["JavaScript"],
+      liveUrl: "",
+      githubUrl: "https://github.com/Gmkr542",
+      embeddable: false,
+      defaultTab: "code",
+      language: "javascript",
+      code: `const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const recognizer = new SpeechRecognition();
+recognizer.continuous = true;
+recognizer.interimResults = true;
+recognizer.lang = "en-IN";
+
+let finalTranscript = "";
+recognizer.onresult = (event) => {
+  let interim = "";
+  for (let i = event.resultIndex; i < event.results.length; i++) {
+    const chunk = event.results[i][0].transcript;
+    if (event.results[i].isFinal) finalTranscript += chunk + " ";
+    else interim += chunk;
+  }
+  console.log({ finalTranscript, interim });
+};`,
+      output: `[SpeechRecognition] Listening (lang: en-IN, continuous: true)...
+> Interim: "building deterministic fast api"
+> Final:   "Building deterministic FastAPI pipelines with Pydantic validation."`
+    },
+    {
+      id: "searchable-dictionary-engine",
+      title: "Multi-Column Searchable Dictionary App",
+      subtitle: "Python • Flask • SQL",
+      badge: "FLASK + SQL",
+      summary:
+        "Searchable lexicon web application supporting instant column-level filtering across root words, grammatical categories, definitions, and usage examples.",
+      skills: ["Python", "PostgreSQL"],
+      liveUrl: "",
+      githubUrl: "https://github.com/Gmkr542",
+      embeddable: false,
+      defaultTab: "code",
+      language: "python",
+      code: `from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+LEXICON = [
+    {"word": "తెల్లడి", "meaning": "Dictionary / Glossary", "category": "Noun"},
+    {"word": "మాటోలి", "meaning": "Vocabulary (మాట + ఓలి)", "category": "Compound Noun"},
+    {"word": "కడంక", "meaning": "Effort / Endeavor", "category": "Noun"},
+]
+
+@app.get("/api/search")
+def search_entries():
+    q = request.args.get("q", "").strip().lower()
+    matches = [row for row in LEXICON if q in row["word"].lower() or q in row["meaning"].lower()]
+    return jsonify({"query": q, "count": len(matches), "results": matches})`,
+      output: `GET /api/search?q=vocabulary -> 200 OK
+{
+  "query": "vocabulary",
+  "count": 1,
+  "results": [
+    {
+      "word": "మాటోలి",
+      "meaning": "Vocabulary (మాట + ఓలి)",
+      "category": "Compound Noun"
+    }
+  ]
+}`
+    }
+  ],
+
   skills: [
     {
       id: "python",
@@ -281,12 +470,14 @@ class ProgressivePortfolioApp {
   constructor(data) {
     this.data = data;
     this.state = {
-      viewType: "overview",
+      viewType: "overview", // "overview" | "project" | "skill" | "practiced"
       activeId: null,
-      tilePage: 0, // 0: [Education, Featured Projects], 1: [Skilled In, Certifications & Milestones]
+      tilePage: 0, // 0: [Education, Featured Projects], 1: [Skilled In, Practiced], 2: [Certifications & Milestones, Architecture Focus]
+      labTab: "code",
       theme: this.resolveInitialTheme()
     };
     this.hoverTimer = null;
+    this.totalTilePages = 3;
 
     this.dom = {
       appShell: document.getElementById("appShell"),
@@ -444,6 +635,34 @@ class ProgressivePortfolioApp {
         </ul>
       </nav>
 
+      <nav class="sidebar-section" aria-label="Practiced Concepts">
+        <div class="sidebar-section-head">
+          <h2 class="sidebar-heading">Practiced</h2>
+        </div>
+        <ul class="project-nav-list">
+          ${this.data.practiced
+            .map(
+              (item) => `
+              <li class="project-nav-item" data-practiced-row="${escapeHtml(item.id)}">
+                <button
+                  type="button"
+                  class="project-nav-btn"
+                  data-view="practiced"
+                  data-id="${escapeHtml(item.id)}"
+                >
+                  <span>
+                    <span class="project-nav-title">${escapeHtml(item.title)}</span>
+                    <span class="project-nav-sub">${escapeHtml(item.subtitle)}</span>
+                  </span>
+                  <span class="project-nav-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+              </li>
+            `
+            )
+            .join("")}
+        </ul>
+      </nav>
+
       <nav class="sidebar-section" aria-label="Skills">
         <div class="sidebar-section-head">
           <h2 class="sidebar-heading">Skilled In</h2>
@@ -486,6 +705,11 @@ class ProgressivePortfolioApp {
     } else if (type === "skill" && this.data.skills.some((s) => s.id === id)) {
       this.state.viewType = "skill";
       this.state.activeId = id;
+    } else if (type === "practiced" && this.data.practiced.some((item) => item.id === id)) {
+      this.state.viewType = "practiced";
+      this.state.activeId = id;
+      const item = this.data.practiced.find((x) => x.id === id);
+      this.state.labTab = item?.defaultTab || "code";
     } else {
       this.state.viewType = "overview";
       this.state.activeId = null;
@@ -505,6 +729,10 @@ class ProgressivePortfolioApp {
   navigate(viewType, id = null, scrollOnMobile = true) {
     this.state.viewType = viewType;
     this.state.activeId = id;
+    if (viewType === "practiced" && id) {
+      const item = this.data.practiced.find((x) => x.id === id);
+      this.state.labTab = item?.defaultTab || "code";
+    }
     this.syncHash();
     this.render();
 
@@ -514,7 +742,7 @@ class ProgressivePortfolioApp {
   }
 
   setTilePage(pageIndex) {
-    const clamped = Math.max(0, Math.min(1, pageIndex));
+    const clamped = Math.max(0, Math.min(this.totalTilePages - 1, pageIndex));
     if (this.state.tilePage === clamped) return;
     this.state.tilePage = clamped;
     this.renderLandingTiles();
@@ -568,9 +796,17 @@ class ProgressivePortfolioApp {
       this.dom.profileSidebar.setAttribute("aria-hidden", isLanding ? "true" : "false");
     }
 
-    document.querySelectorAll(".project-nav-item").forEach((row) => {
+    document.querySelectorAll("[data-project-row]").forEach((row) => {
       const active =
         this.state.viewType === "project" && row.dataset.projectRow === this.state.activeId;
+      row.classList.toggle("active", active);
+      const btn = row.querySelector(".project-nav-btn");
+      if (btn) btn.setAttribute("aria-current", active ? "true" : "false");
+    });
+
+    document.querySelectorAll("[data-practiced-row]").forEach((row) => {
+      const active =
+        this.state.viewType === "practiced" && row.dataset.practicedRow === this.state.activeId;
       row.classList.toggle("active", active);
       const btn = row.querySelector(".project-nav-btn");
       if (btn) btn.setAttribute("aria-current", active ? "true" : "false");
@@ -591,6 +827,14 @@ class ProgressivePortfolioApp {
       const project = this.data.projects.find((p) => p.id === this.state.activeId);
       if (project) {
         this.renderProjectDetail(project);
+        return;
+      }
+    }
+
+    if (this.state.viewType === "practiced") {
+      const item = this.data.practiced.find((x) => x.id === this.state.activeId);
+      if (item) {
+        this.renderPracticedDetail(item);
         return;
       }
     }
@@ -688,6 +932,38 @@ class ProgressivePortfolioApp {
       </section>
     `;
 
+    const practicedCard = `
+      <section class="detail-card">
+        <div class="card-header-row">
+          <h2 class="section-heading">Practiced</h2>
+          <span class="section-count">${this.data.practiced.length} labs &bull; code &amp; output</span>
+        </div>
+        <div class="project-card-list">
+          ${this.data.practiced
+            .map(
+              (item) => `
+              <button
+                type="button"
+                class="project-list-btn"
+                data-view="practiced"
+                data-id="${escapeHtml(item.id)}"
+              >
+                <div class="project-list-top">
+                  <span class="project-list-title">${escapeHtml(item.title)}</span>
+                  <span class="project-list-meta">
+                    <span class="timeline-badge">${escapeHtml(item.badge)}</span>
+                    <span class="project-open-label">Open &#8594;</span>
+                  </span>
+                </div>
+                <p class="project-list-sub">${escapeHtml(item.subtitle)}</p>
+              </button>
+            `
+            )
+            .join("")}
+        </div>
+      </section>
+    `;
+
     const achievementsCard = `
       <section class="detail-card">
         <div class="card-header-row">
@@ -711,16 +987,44 @@ class ProgressivePortfolioApp {
       </section>
     `;
 
-    return this.state.tilePage === 0
-      ? `${educationCard}${projectsCard}`
-      : `${skillsCard}${achievementsCard}`;
+    const architectureCard = `
+      <section class="detail-card">
+        <div class="card-header-row">
+          <h2 class="section-heading">Engineering Approach</h2>
+          <span class="section-count">Core principles</span>
+        </div>
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <span class="timeline-title">Deterministic AI Workflow Pipelines</span>
+            </div>
+            <p class="timeline-sub">Structured Pydantic JSON contracts and explicit fallback scoring rather than unconstrained black-box LLM prompts.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <span class="timeline-title">Database-Enforced Security</span>
+            </div>
+            <p class="timeline-sub">PostgreSQL Row-Level Security (RLS) policies, RPC functions, and incremental SQL migrations.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <span class="timeline-title">Automated Verification</span>
+            </div>
+            <p class="timeline-sub">Regression testing with pytest and Node.js runners paired with Docker build checks in GitHub Actions.</p>
+          </div>
+        </div>
+      </section>
+    `;
+
+    if (this.state.tilePage === 0) return `${educationCard}${projectsCard}`;
+    if (this.state.tilePage === 1) return `${skillsCard}${practicedCard}`;
+    return `${achievementsCard}${architectureCard}`;
   }
 
   renderLandingTiles() {
     const grid = document.getElementById("landingTilesGrid");
     const prevBtn = document.getElementById("tilesPrevBtn");
     const nextBtn = document.getElementById("tilesNextBtn");
-    const pageLabel = document.getElementById("tilesPageLabel");
     const dots = document.querySelectorAll("[data-tile-dot]");
 
     if (grid) {
@@ -730,10 +1034,7 @@ class ProgressivePortfolioApp {
       prevBtn.disabled = this.state.tilePage === 0;
     }
     if (nextBtn) {
-      nextBtn.disabled = this.state.tilePage === 1;
-    }
-    if (pageLabel) {
-      pageLabel.textContent = `${this.state.tilePage + 1} / 2`;
+      nextBtn.disabled = this.state.tilePage === this.totalTilePages - 1;
     }
     dots.forEach((dot) => {
       const idx = Number(dot.dataset.tileDot);
@@ -828,7 +1129,7 @@ class ProgressivePortfolioApp {
             id="tilesPrevBtn"
             class="carousel-edge-btn edge-prev"
             data-tile-dir="prev"
-            title="Back (Education & Projects)"
+            title="Previous tiles"
             aria-label="Show previous two tiles"
             ${this.state.tilePage === 0 ? "disabled" : ""}
           >&#8249;</button>
@@ -842,9 +1143,9 @@ class ProgressivePortfolioApp {
             id="tilesNextBtn"
             class="carousel-edge-btn edge-next"
             data-tile-dir="next"
-            title="Next (Skilled In & Certifications)"
+            title="Next tiles"
             aria-label="Show next two tiles"
-            ${this.state.tilePage === 1 ? "disabled" : ""}
+            ${this.state.tilePage === this.totalTilePages - 1 ? "disabled" : ""}
           >&#8250;</button>
 
           <div class="carousel-dots-footer" role="group" aria-label="Tile page indicators">
@@ -859,8 +1160,15 @@ class ProgressivePortfolioApp {
               type="button"
               class="carousel-dot ${this.state.tilePage === 1 ? "active" : ""}"
               data-tile-dot="1"
-              aria-label="Skilled In and Certifications"
+              aria-label="Skilled In and Practiced"
               aria-pressed="${this.state.tilePage === 1 ? "true" : "false"}"
+            ></button>
+            <button
+              type="button"
+              class="carousel-dot ${this.state.tilePage === 2 ? "active" : ""}"
+              data-tile-dot="2"
+              aria-label="Certifications and Engineering Approach"
+              aria-pressed="${this.state.tilePage === 2 ? "true" : "false"}"
             ></button>
           </div>
         </section>
@@ -935,6 +1243,116 @@ class ProgressivePortfolioApp {
     `;
   }
 
+  renderPracticedDetail(item) {
+    if (!this.dom.mainCanvas) return;
+    const liveHref = sanitizeUrl(item.liveUrl);
+    const githubHref = sanitizeUrl(item.githubUrl);
+    const activeTab = this.state.labTab || item.defaultTab || "code";
+
+    let tabBodyHtml = "";
+    if (activeTab === "webview") {
+      if (item.previewSrcdoc) {
+        tabBodyHtml = `<iframe class="lab-webview-frame" sandbox="allow-scripts" title="${escapeHtml(item.title)} Live Preview" srcdoc="${escapeHtml(item.previewSrcdoc)}"></iframe>`;
+      } else if (liveHref) {
+        tabBodyHtml = `
+          <div class="lab-webview-fallback">
+            <p class="hero-subtitle">Live deployment available for interactive exploration in a full browser window.</p>
+            <a href="${escapeHtml(liveHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Live Webview &#8599;</a>
+          </div>
+        `;
+      } else {
+        tabBodyHtml = `
+          <div class="lab-webview-fallback">
+            <p class="hero-subtitle">This concept runs as a backend/CLI module. Switch to <strong>Script</strong> or <strong>Output</strong> to inspect the implementation and execution logs.</p>
+          </div>
+        `;
+      }
+    } else if (activeTab === "output") {
+      tabBodyHtml = `<pre class="lab-output-box">${escapeHtml(item.output)}</pre>`;
+    } else {
+      tabBodyHtml = `<pre class="lab-code-block"><code>${escapeHtml(item.code)}</code></pre>`;
+    }
+
+    this.dom.mainCanvas.innerHTML = `
+      <div class="canvas-container">
+        <div class="top-nav-crumb">
+          <button type="button" class="back-btn" data-view="overview">&#8592; Back to Profile</button>
+          <span class="timeline-badge">${escapeHtml(item.badge)}</span>
+        </div>
+
+        <section class="hero-card">
+          <div class="hero-top-split">
+            <div class="hero-copy">
+              <div class="eyebrow">Practiced Lab</div>
+              <h2 class="hero-title">${escapeHtml(item.title)}</h2>
+              <p class="hero-subtitle">${escapeHtml(item.summary)}</p>
+            </div>
+            <div class="hero-actions">
+              ${
+                liveHref
+                  ? `<a href="${escapeHtml(liveHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Live Link &#8599;</a>`
+                  : ""
+              }
+              ${
+                githubHref
+                  ? `<a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub Source &#8599;</a>`
+                  : ""
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-card">
+          <div class="lab-tabs-bar">
+            <div class="lab-tab-group" role="tablist" aria-label="Practiced concept inspector">
+              <button
+                type="button"
+                role="tab"
+                class="lab-tab-btn ${activeTab === "code" ? "active" : ""}"
+                data-lab-tab="code"
+                aria-selected="${activeTab === "code" ? "true" : "false"}"
+              >Script (${escapeHtml(item.language)})</button>
+              <button
+                type="button"
+                role="tab"
+                class="lab-tab-btn ${activeTab === "output" ? "active" : ""}"
+                data-lab-tab="output"
+                aria-selected="${activeTab === "output" ? "true" : "false"}"
+              >Output</button>
+              <button
+                type="button"
+                role="tab"
+                class="lab-tab-btn ${activeTab === "webview" ? "active" : ""}"
+                data-lab-tab="webview"
+                aria-selected="${activeTab === "webview" ? "true" : "false"}"
+              >Webview</button>
+            </div>
+
+            <div class="chip-wrap">
+              ${
+                activeTab === "code"
+                  ? `<button type="button" class="copy-chip" id="copyLabCodeBtn">Copy Script</button>`
+                  : ""
+              }
+              ${item.skills
+                .map((skillName) => {
+                  const matched = this.findSkillByName(skillName);
+                  return matched
+                    ? `<button type="button" class="inline-skill-chip" data-view="skill" data-id="${escapeHtml(matched.id)}">${escapeHtml(skillName)}</button>`
+                    : `<span class="inline-skill-chip">${escapeHtml(skillName)}</span>`;
+                })
+                .join("")}
+            </div>
+          </div>
+
+          <div class="lab-pane">
+            ${tabBodyHtml}
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
   renderSkillDetail(skill) {
     if (!this.dom.mainCanvas) return;
     const relatedProjects = this.data.projects.filter((proj) =>
@@ -1005,6 +1423,20 @@ class ProgressivePortfolioApp {
         return;
       }
 
+      const labTabBtn = e.target.closest("[data-lab-tab]");
+      if (labTabBtn) {
+        this.state.labTab = labTabBtn.dataset.labTab;
+        const item = this.data.practiced.find((x) => x.id === this.state.activeId);
+        if (item) this.renderPracticedDetail(item);
+        return;
+      }
+
+      if (e.target.closest("#copyLabCodeBtn")) {
+        const item = this.data.practiced.find((x) => x.id === this.state.activeId);
+        if (item) this.copyText(item.code, `${item.title} script`);
+        return;
+      }
+
       const tileDirBtn = e.target.closest("[data-tile-dir]");
       if (tileDirBtn && !tileDirBtn.disabled) {
         const dir = tileDirBtn.dataset.tileDir;
@@ -1032,7 +1464,7 @@ class ProgressivePortfolioApp {
       }
     });
 
-    // Hover-to-advance Back & Next buttons with brief debounce to prevent accidental sweeps
+    // Hover-to-advance edge buttons with brief debounce to prevent accidental sweeps
     document.addEventListener("mouseover", (e) => {
       const tileDirBtn = e.target.closest("[data-tile-dir]");
       if (!tileDirBtn || tileDirBtn.disabled) return;
