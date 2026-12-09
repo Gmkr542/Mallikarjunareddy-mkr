@@ -14,17 +14,16 @@ const PORTFOLIO_DATA = {
     monogram: "GR",
     avatarUrl: "", // Optional: set to e.g. "avatar.jpg" to display a profile photo
     name: "Gangi Reddy Malli Karjuna Reddy",
-    role: "Software & AI Developer • @Gmkr542",
     availability: "Open to Software & AI Roles",
     location: "Tadipatri, Andhra Pradesh",
     latestQualification: "B.Tech CSE • Tadipatri Engineering College (JNTUA)",
     bio:
-      "Computer Science and Engineering developer experienced in Python, FastAPI, React, REST APIs, PostgreSQL, Supabase, and Groq LLM services with validated structured JSON outputs and deterministic fallback scoring.",
+      "Computer Science and Engineering graduate experienced in Python, FastAPI, React, REST APIs, PostgreSQL, Supabase, and Groq LLM services with validated structured JSON outputs and deterministic fallback scoring.",
     phone: "+91 9392476668",
     email: "gmkrs2003@gmail.com",
     githubLabel: "github.com/Gmkr542",
     githubUrl: "https://github.com/Gmkr542",
-    linkedinLabel: "LinkedIn Profile",
+    linkedinLabel: "Gangi Reddy Malli Karjuna Reddy",
     linkedinUrl: "https://www.linkedin.com/in/mallikarjunareddy-g-245748223",
     education: [
       {
@@ -104,10 +103,10 @@ const PORTFOLIO_DATA = {
     {
       id: "bugfalse",
       title: "BugFalse — ErrorHunter",
-      subtitle: "AI-Powered Developer Debugging Workspace",
+      subtitle: "AI-Powered Debugging Workspace",
       status: "LIVE",
       summary:
-        "Developer debugging workspace that analyzes Python code, explains runtime failures, generates corrected code, and surfaces practical code improvements.",
+        "Interactive debugging workspace that analyzes Python code, explains runtime failures, generates corrected code, and surfaces practical code improvements.",
       highlights: [
         "Structured 5-step debugging loop: Detect -> Understand -> Diagnose -> Fix -> Verify.",
         "FastAPI endpoints supporting runtime code execution, GitHub repository URL imports, and Groq LLM inference.",
@@ -282,7 +281,7 @@ class ProgressivePortfolioApp {
   constructor(data) {
     this.data = data;
     this.state = {
-      viewType: "overview", // "overview" | "project" | "skill"
+      viewType: "overview",
       activeId: null,
       theme: this.resolveInitialTheme()
     };
@@ -359,7 +358,7 @@ class ProgressivePortfolioApp {
           type="button"
           class="icon-btn"
           data-toggle-theme="true"
-          title="Toggle Mica Glass theme"
+          title="Toggle glass theme"
           aria-label="Toggle color theme"
         >
           <span data-theme-icon="true" aria-hidden="true">${iconHtml}</span>
@@ -391,11 +390,11 @@ class ProgressivePortfolioApp {
             ${ICONS.mail}
             <span>Email</span>
           </a>
-          <a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" class="sidebar-contact-icon" title="GitHub Profile" aria-label="GitHub Profile">
+          <a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener noreferrer" class="sidebar-contact-icon" title="GitHub" aria-label="GitHub">
             ${ICONS.github}
             <span>Git</span>
           </a>
-          <a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener noreferrer" class="sidebar-contact-icon" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+          <a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener noreferrer" class="sidebar-contact-icon" title="${escapeHtml(p.linkedinLabel)}" aria-label="${escapeHtml(p.linkedinLabel)}">
             ${ICONS.linkedin}
             <span>In</span>
           </a>
@@ -431,8 +430,8 @@ class ProgressivePortfolioApp {
                           target="_blank"
                           rel="noopener noreferrer"
                           class="project-ext-link"
-                          title="Launch ${escapeHtml(proj.title)} live"
-                          aria-label="Launch ${escapeHtml(proj.title)} in new tab"
+                          title="Open ${escapeHtml(proj.title)} live"
+                          aria-label="Open ${escapeHtml(proj.title)} in new tab"
                         >&#8599;</a>`
                       : ""
                   }
@@ -445,7 +444,7 @@ class ProgressivePortfolioApp {
 
       <nav class="sidebar-section" aria-label="Skills">
         <div class="sidebar-section-head">
-          <h2 class="sidebar-heading">Currently Skilled In</h2>
+          <h2 class="sidebar-heading">Skilled In</h2>
         </div>
         <div class="skill-word-cloud">
           ${this.data.skills
@@ -617,7 +616,7 @@ class ProgressivePortfolioApp {
               type="button"
               class="icon-btn"
               data-toggle-theme="true"
-              title="Toggle Mica Glass theme"
+              title="Toggle glass theme"
               aria-label="Toggle color theme"
             >
               <span data-theme-icon="true" aria-hidden="true">${iconHtml}</span>
@@ -669,7 +668,7 @@ class ProgressivePortfolioApp {
             </div>
 
             <div class="contact-pill">
-              <a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener noreferrer" class="contact-pill-link">
+              <a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener noreferrer" class="contact-pill-link" title="${escapeHtml(p.linkedinLabel)}">
                 ${ICONS.linkedin}
                 <span class="contact-pill-text">${escapeHtml(p.linkedinLabel)} &#8599;</span>
               </a>
@@ -678,8 +677,8 @@ class ProgressivePortfolioApp {
 
           <div class="landing-skills-block">
             <div class="block-label-row">
-              <span class="block-label">Currently Skilled In</span>
-              <span class="block-hint">Click any skill to explore</span>
+              <span class="block-label">Skilled In</span>
+              <span class="block-hint">Click any skill to open</span>
             </div>
             <div class="skill-word-cloud">
               ${this.data.skills
@@ -701,7 +700,7 @@ class ProgressivePortfolioApp {
         <section class="detail-card">
           <div class="card-header-row">
             <h2 class="section-heading">Featured Projects</h2>
-            <span class="section-count">Click any project to explore</span>
+            <span class="section-count">Click any project to open</span>
           </div>
           <div class="landing-projects-grid">
             ${this.data.projects
@@ -720,7 +719,7 @@ class ProgressivePortfolioApp {
                     </div>
                     <p class="project-tile-sub">${escapeHtml(proj.subtitle)}</p>
                   </div>
-                  <span class="project-tile-cta">Explore Case Study &#8594;</span>
+                  <span class="project-tile-cta">Open &#8594;</span>
                 </button>
               `
               )
@@ -791,14 +790,14 @@ class ProgressivePortfolioApp {
         <section class="hero-card">
           <div class="hero-top-split">
             <div class="hero-copy">
-              <div class="eyebrow">Project Case Study</div>
+              <div class="eyebrow">Project Overview</div>
               <h2 class="hero-title">${escapeHtml(project.title)}</h2>
               <p class="hero-subtitle">${escapeHtml(project.summary)}</p>
             </div>
             <div class="hero-actions">
               ${
                 liveHref
-                  ? `<a href="${escapeHtml(liveHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Live App &#8599;</a>`
+                  ? `<a href="${escapeHtml(liveHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Live App &#8599;</a>`
                   : ""
               }
               ${
@@ -824,7 +823,7 @@ class ProgressivePortfolioApp {
           <section class="detail-card">
             <div class="card-header-row">
               <h3 class="section-heading">Technologies Used</h3>
-              <span class="section-count">Click skill to inspect</span>
+              <span class="section-count">Click skill to open</span>
             </div>
             <div class="chip-wrap">
               ${project.skills
@@ -890,7 +889,7 @@ class ProgressivePortfolioApp {
                         <div class="related-card-title">${escapeHtml(proj.title)}</div>
                         <p class="related-card-desc">${escapeHtml(proj.subtitle)}</p>
                       </div>
-                      <span class="related-card-cta">Open Case Study &#8594;</span>
+                      <span class="related-card-cta">Open &#8594;</span>
                     </button>
                   `
                   )
