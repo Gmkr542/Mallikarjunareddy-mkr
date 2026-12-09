@@ -12,7 +12,7 @@ const ICONS = {
 const PORTFOLIO_DATA = {
   personal: {
     monogram: "GR",
-    avatarUrl: "", // Optional: set to e.g. "avatar.jpg" to display a profile photo
+    avatarUrl: "mkr1.jpg",
     name: "Gangi Reddy Malli Karjuna Reddy",
     availability: "Open to Software & AI Roles",
     location: "Tadipatri, Andhra Pradesh",
@@ -338,7 +338,7 @@ class ProgressivePortfolioApp {
   renderAvatarMarkup(personal) {
     const safeImg = sanitizeUrl(personal.avatarUrl);
     if (safeImg) {
-      return `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(personal.name)}" />`;
+      return `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(personal.name)}" onerror="this.replaceWith(document.createTextNode('${escapeHtml(personal.monogram)}'))" />`;
     }
     return escapeHtml(personal.monogram);
   }
